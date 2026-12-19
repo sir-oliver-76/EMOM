@@ -56,6 +56,17 @@
   scrollbar-width:none;
   -ms-overflow-style:none;
 }
+html,body,*,*::before,*::after{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+}
+input,textarea,select,[contenteditable="true"],[data-allow-copy="true"],[contenteditable="true"] *,[data-allow-copy="true"] *{
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
 *::-webkit-scrollbar{
   display:none;
   width:0;
@@ -8130,6 +8141,19 @@ applyTheme();
 GamificationEngine.renderStatusBar();
 GamificationEngine.renderAthleteCard();
 render();
+(function(){
+  const ALLOW_SEL='input, textarea, select, [contenteditable="true"], [data-allow-copy="true"]';
+  const isAllowedTarget=t=>{
+    const el=t&&t.nodeType===1?t:(t&&t.parentElement?t.parentElement:null);
+    return Boolean(el&&typeof el.closest==='function'&&el.closest(ALLOW_SEL));
+  };
+  ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>{
+    document.addEventListener(ev,e=>{
+      if(isAllowedTarget(e.target))return;
+      e.preventDefault();
+    },{capture:true});
+  });
+})();
 </script>
 </body>
 </html>
