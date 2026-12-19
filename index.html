@@ -1575,43 +1575,126 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .gam-bar-top{
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-start;
   gap:8px;
 }
+.gam-bar-center{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  min-width:44px;
+  min-height:44px;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:transform .15s;
+}
+.gam-bar-center:active{transform:scale(.95)}
+.gam-bar-right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-width:0;
+  padding:2px 0;
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:transform .15s;
+}
+.gam-bar-right:active{transform:scale(.97)}
 .gam-bar-left{
   display:flex;
   align-items:center;
+  justify-content:flex-end;
+  margin-left:auto;
   gap:6px;
-  min-width:0;
+  white-space:nowrap;
+  flex-shrink:0;
 }
+.gam-bar-top .gam-rank-meta{
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  white-space:nowrap;
+}
+.gam-bar-top .gam-rank-ico{
+  width:66px;
+  height:53px;
+}
+.gam-bar-top .gam-lvl{
+  font-size:.96rem;
+  line-height:1.15;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.gam-bar-top .gam-rank-badge{
+  padding:4px 10px;
+  font-size:.8rem;
+  line-height:1.15;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.gam-bar-top .gam-lvl-short{display:none}
 .gam-streak-pill{
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:5px;
-  padding:5px 10px;
+  min-height:34px;
+  padding:6px 10px;
   border-radius:999px;
   background:color-mix(in srgb,var(--acc) 12%,var(--card2));
-  font-size:.82rem;
+  font-size:.84rem;
   font-weight:800;
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  flex-shrink:0;
   color:var(--fg);
 }
-.gam-streak-pill svg{width:15px;height:15px;color:var(--rank-c,var(--acc));flex-shrink:0}
+.gam-streak-pill svg{width:17px;height:17px;color:var(--rank-c,var(--acc));flex-shrink:0;display:block;transform:scale(1.05);transform-origin:center}
 .gam-streak-pill.idle{color:var(--mut)}
 .gam-streak-pill.idle svg{color:var(--mut)}
 .gam-freeze-pill{
   display:inline-flex;
   align-items:center;
-  gap:4px;
-  padding:5px 9px;
+  justify-content:center;
+  gap:5px;
+  min-height:34px;
+  padding:6px 10px;
   border-radius:999px;
   background:color-mix(in srgb,var(--fg) 7%,var(--card2));
   color:var(--mut);
-  font-size:.76rem;
+  font-size:.84rem;
   font-weight:800;
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  flex-shrink:0;
 }
-.gam-freeze-pill svg{width:13px;height:13px;flex-shrink:0}
+.gam-freeze-pill svg{width:17px;height:17px;flex-shrink:0}
+@media (max-width:420px){
+  .gam-bar-top{gap:6px}
+  .gam-bar-top .gam-rank-ico{width:58px;height:46px}
+  .gam-bar-top .gam-rank-meta{gap:5px}
+  .gam-bar-top .gam-lvl{font-size:.88rem}
+  .gam-bar-top .gam-rank-badge{padding:3.5px 8px;font-size:.74rem;gap:4px}
+  .gam-bar-top .gam-lvl-long{display:none}
+  .gam-bar-top .gam-lvl-short{display:inline}
+  .gam-bar-top .gam-bar-left{gap:5px}
+  .gam-bar-top .gam-streak-pill,
+  .gam-bar-top .gam-freeze-pill{min-height:32px;padding:5px 8px;font-size:.8rem;gap:4px}
+  .gam-bar-top .gam-streak-pill svg,
+  .gam-bar-top .gam-freeze-pill svg{width:15px;height:15px}
+}
 .gam-rank-btn{
   display:flex;
   align-items:center;
@@ -1994,7 +2077,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.ath-streak svg{width:15px;height:15px;color:var(--rank-c,var(--acc));flex-shrink:0}
+.ath-streak svg{width:13px;height:13px;color:var(--rank-c,var(--acc));flex-shrink:0;display:block;transform:scale(1.05);transform-origin:center}
 .ath-streak.idle{color:var(--mut)}
 .ath-streak.idle svg{color:var(--mut)}
 .ath-freezes{
@@ -2906,7 +2989,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   place-items:center;
   flex-shrink:0;
 }
-.gam-flame svg{width:22px;height:22px}
+.gam-flame svg{width:15px;height:15px;flex-shrink:0;display:block;transform:scale(1.05);transform-origin:center}
 .gam-smain{font-size:1rem;font-weight:800}
 .gam-ssub{font-size:.76rem;color:var(--mut);margin-top:2px;line-height:1.3}
 .gam-shields{
@@ -3326,7 +3409,6 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
     <button id="mute" aria-label="Stimme"></button>
     <button id="stop">STOPP</button>
   </div>
-  <div id="wake-ind" class="wake-ind" aria-live="polite" hidden></div>
 </div>
 
 <div id="gam-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gam-mtitle">
@@ -3374,7 +3456,7 @@ const START_SND_KEY='emom_start_sound';
 const FINAL_SND_KEY='emom_final_sound';
 const DEF=()=>({
   font:'grotesk',vol:1,signalVol:1,tick:false,snd:'orig',startSnd:'classic',finalSnd:'tada_modern',layout:'ring',voiceName:'',rate:1.05,
-  phaseSplit:true,roundRestCue:true,roundCountCue:false,cdLevel:0.6,audioPunch:true,
+  phaseSplit:false,roundRestCue:true,roundCountCue:false,cdLevel:0.6,
   theme:'dark',acc:'#8b5cf6',num:'bold',intro:true,wakelock:true,
   pc:{work:'#22C55E',rest:'#F43F5E',prep:'#F59E0B'},
   mode:'emom',prep:10,voice:false,beep:true,
@@ -4288,8 +4370,7 @@ function playStartSound(kind='work',style,force,opts){
   if(!cfg.beep&&!force)return;
   const o=opts&&typeof opts==='object'?opts:{};
   const st=startSndId(style||cfg.startSnd);
-  const splitOn=cfg.phaseSplit!==false;
-  const punchOn=cfg.audioPunch!==false;
+  const splitOn=cfg.phaseSplit===true;
   const rrOn=cfg.roundRestCue!==false;
   const rcOn=!!cfg.roundCountCue;
   const isPreview=kind==='preview';
@@ -4299,8 +4380,7 @@ function playStartSound(kind='work',style,force,opts){
   const isWork=kind==='work'||kind==='start'||kind==='phase'||isPreview;
   const isInitial=kind==='start'||!!o.isInitial||isPreview;
   const cdScale=clampCdLevel(cfg.cdLevel);
-  const cdDuck=(punchOn&&isCd&&o.sec===1)?0.84:1;
-  const gainMul=isCd?(cdScale*cdDuck):(isWork&&punchOn?1.16:1);
+  const gainMul=isCd?cdScale:1;
   const playRoundTicks=(V,baseDelay)=>{
     if(!rcOn||!o.isNewRound)return;
     const n=Math.max(1,Math.min(3,Math.round(Number(o.round)||1)));
@@ -4312,11 +4392,10 @@ function playStartSound(kind='work',style,force,opts){
   };
   runAudio((V,N)=>{
     if(isRoundRest&&rrOn){
-      const mul=punchOn?1.08:1;
       [0,.165].forEach((dl,i)=>{
         const fr=i===0?220:174.61;
-        V({type:'triangle',fr,to:fr*.9,dur:.14,vol:.27*mul,atk:.007,decay:1,dl,fl:[['lowpass',900]]});
-        V({type:'sine',fr:fr*.75,to:fr*.68,dur:.145,vol:.22*mul,atk:.008,decay:1,dl});
+        V({type:'triangle',fr,to:fr*.9,dur:.14,vol:.27,atk:.007,decay:1,dl,fl:[['lowpass',900]]});
+        V({type:'sine',fr:fr*.75,to:fr*.68,dur:.145,vol:.22,atk:.008,decay:1,dl});
       });
       return;
     }
@@ -5196,6 +5275,15 @@ const GamificationEngine=(()=>{
     el.style.setProperty('--rank-c',rank.color);
     el.innerHTML=`
       <div class="gam-bar-top">
+        <button type="button" class="gam-bar-center" data-rankmodal="1" aria-label="Ränge und Wappen anzeigen">
+          <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,43,'bar')}</span>
+        </button>
+        <button type="button" class="gam-bar-right" data-rankmodal="1" aria-label="Ränge und Level anzeigen">
+          <span class="gam-rank-meta">
+            <span class="gam-lvl"><span class="gam-lvl-long">Level</span><span class="gam-lvl-short">Lv.</span> ${lv.level}</span>
+            <span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span>
+          </span>
+        </button>
         <div class="gam-bar-left">
           <span class="gam-streak-pill ${sv.status}" title="${esc(sv.note)}">
             ${FLAME_SVG}
@@ -5206,13 +5294,6 @@ const GamificationEngine=(()=>{
             <span>${sv.freezes}</span>
           </span>
         </div>
-        <button type="button" class="gam-rank-btn" data-rankmodal="1" aria-label="Ränge und Wappen anzeigen">
-          <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,43,'bar')}</span>
-          <span class="gam-rank-meta">
-            <span class="gam-lvl">Lv. ${lv.level}</span>
-            <span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span>
-          </span>
-        </button>
       </div>
       <div class="gam-xp-row">
         <div class="gam-xp-track" aria-label="XP-Fortschritt">
@@ -5655,35 +5736,12 @@ function flushPhaseTiming(completedNaturally){
 }
 const WakeLockManager=(()=>{
   let wakeLockSentinel=null,acquiring=false,unavailable=false;
-  const SUN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
   const isSupported=()=>Boolean(typeof navigator!=='undefined'&&'wakeLock' in navigator&&navigator.wakeLock&&typeof navigator.wakeLock.request==='function');
   const isEnabled=()=>cfg.wakelock!==false;
   const isActive=()=>Boolean(iv&&!paused&&!finished&&isEnabled());
   const hasLock=()=>Boolean(wakeLockSentinel&&!wakeLockSentinel.released);
 
-  function updateIndicator(){
-    const el=$('#wake-ind');
-    if(!el)return;
-    if(!iv||finished){
-      el.hidden=true;
-      el.innerHTML='';
-      return;
-    }
-    el.hidden=false;
-    if(!isSupported()){
-      el.innerHTML=`${SUN_SVG}<span>Display an nicht unterstützt</span>`;
-    }else if(!isEnabled()){
-      el.innerHTML=`${SUN_SVG}<span>Display an: Aus</span>`;
-    }else if(paused){
-      el.innerHTML=`${SUN_SVG}<span>Display an pausiert</span>`;
-    }else if(hasLock()){
-      el.innerHTML=`${SUN_SVG}<span>Display bleibt an</span>`;
-    }else if(unavailable){
-      el.innerHTML=`${SUN_SVG}<span>Display an nicht verfügbar</span>`;
-    }else{
-      el.innerHTML=`${SUN_SVG}<span>Display an aktiv …</span>`;
-    }
-  }
+  function updateIndicator(){}
 
   async function acquireWakeLock(){
     if(!isSupported()||!isActive()){
@@ -7910,11 +7968,10 @@ function renderSet(){
         +goRow('sound','Sounds & Signale',`${sLbl} · ${fLbl}`)
         +volCard('svol','Lautstärke','Grundlautstärke für alle Timer-Signale und Klicks.',volPct,0,100,1,'volstep',10)
         +volCard('ssigvol','Signal-Lautstärke','Gesamtpegel der Cues relativ zur Musik – hebt Signale über laufende Hintergrundmusik.',sigPct,20,150,5,'sigvolstep',10)
-        +tog('phaseSplit',cfg.phaseSplit!==false,'Phasen-Signale trennen','Übungsstart hell/aufsteigend, Pause tiefer/abfallend')
+        +tog('phaseSplit',cfg.phaseSplit===true,'Phasen-Signale trennen','Übungsstart hell/aufsteigend, Pause tiefer/abfallend')
         +tog('roundRestCue',cfg.roundRestCue!==false,'Satzpause extra markieren','Längere Satzpause als Doppel-Tiefimpuls')
         +tog('roundCountCue',!!cfg.roundCountCue,'Runden-Zählton','Am Rundenbeginn 1×/2×/3× kurzer Takt-Impuls (max. 3×)')
         +volCard('scdlvl','Phasenpegel (Countdown)','Lautstärke der 3–2–1-Countdowns im Verhältnis zu Start- und Pausen-Signalen.',cdPct,40,80,5,'cdlvlstep',5)
-        +tog('audioPunch',cfg.audioPunch!==false,'Web-Audio-Punch','Countdown kurz vor Wechsel leiser, Start-Impuls prägnanter')
         +tog('voice',false,'Stimmassistent','Sprachansagen sind aktuell pausiert',VOICE_DISABLED,'Bald verfügbar')
         +goRow('voice','Stimme',VOICE_DISABLED?'Deaktiviert':(vo?vlabel(vo):'Automatisch'),VOICE_DISABLED)
         +goRow('rate','Sprechtempo',VOICE_DISABLED?'Deaktiviert':(RATES.find(r=>r[0]===cfg.rate)||RATES[1])[1],VOICE_DISABLED)
@@ -7970,10 +8027,10 @@ function toggleSet(k){
     save();renderSet();WakeLockManager.sync();
     return;
   }
-  if(k==='phaseSplit'||k==='roundRestCue'||k==='audioPunch'){
+  if(k==='phaseSplit'||k==='roundRestCue'){
     unlockAudio();
     triggerHaptic('medium');
-    cfg[k]=cfg[k]===false?true:false;
+    cfg[k]=k==='phaseSplit'?(cfg.phaseSplit===true?false:true):(cfg.roundRestCue===false?true:false);
     save();renderSet();
     if(cfg.beep&&cfg[k])playStartSound(k==='roundRestCue'?'roundRest':'work',startSndId(),true,{isInitial:true});
     return;
