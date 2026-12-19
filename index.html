@@ -1419,6 +1419,7 @@ button.wdel svg{width:16px;height:16px}
   text-overflow:ellipsis;
 }
 .snote{padding:14px 4px;color:var(--mut);font-size:13.5px;text-align:center;line-height:1.4;text-transform:none}
+.lays.l3 + .snote{font-size:.78rem;line-height:1.35}
 .inf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 8px 18px}
 .inf-emblem{width:112px;height:112px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .inf-emblem svg{width:100%;height:100%}
@@ -3520,19 +3521,22 @@ if(VOICE_DISABLED)cfg.voice=false;
 
 const $=s=>document.querySelector(s);
 
+function supportsVibration(){
+  return typeof navigator!=='undefined'&&typeof navigator.vibrate==='function';
+}
 const HapticEngine=(()=>{
   const KEY='emom_haptics';
-  let enabled=true;
+  let hapticsEnabled=true;
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw!==null)enabled=raw!=='false'&&raw!=='0';
+    if(raw!==null)hapticsEnabled=raw!=='false'&&raw!=='0';
   }catch(e){}
-  function isEnabled(){return enabled;}
+  function isEnabled(){return hapticsEnabled;}
   function setEnabled(val,silent){
-    enabled=Boolean(val);
-    try{localStorage.setItem(KEY,enabled?'true':'false');}catch(e){}
-    if(enabled&&!silent)triggerHaptic('medium');
-    return enabled;
+    hapticsEnabled=Boolean(val);
+    try{localStorage.setItem(KEY,hapticsEnabled?'true':'false');}catch(e){}
+    if(hapticsEnabled&&!silent)triggerHaptic('medium',hapticsEnabled);
+    return hapticsEnabled;
   }
   function pulseIos(){
     try{
@@ -3540,28 +3544,33 @@ const HapticEngine=(()=>{
       if(lbl)lbl.click();
     }catch(e){}
   }
-  function triggerHaptic(type='tick'){
-    if(!enabled)return;
-    const pattern=type==='success'?[15,40,25]:(type==='medium'?18:8);
+  function triggerHaptic(pattern='tick',enabled){
+    const activeEnabled=enabled===undefined?hapticsEnabled:Boolean(enabled);
+    if(!activeEnabled)return false;
+    const isSuccess=pattern==='success';
+    const vibPattern=typeof pattern==='string'?(isSuccess?[15,40,25]:(pattern==='medium'?18:8)):pattern;
     let vibrated=false;
     try{
-      if(navigator&&typeof navigator.vibrate==='function'){
-        vibrated=Boolean(navigator.vibrate(pattern));
+      if(supportsVibration()){
+        vibrated=Boolean(navigator.vibrate(vibPattern));
       }
     }catch(e){}
-    const isIos=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const isIos=typeof navigator!=='undefined'&&(/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
     if(!vibrated||isIos){
-      if(type==='success'){
-        pulseIos();
-        setTimeout(pulseIos,75);
-      }else{
-        pulseIos();
-      }
+      try{
+        if(isSuccess||(Array.isArray(vibPattern)&&vibPattern.length>1)){
+          pulseIos();
+          setTimeout(pulseIos,75);
+        }else{
+          pulseIos();
+        }
+      }catch(e){}
     }
+    return vibrated;
   }
-  return {isEnabled,setEnabled,triggerHaptic};
+  return {isEnabled,setEnabled,triggerHaptic,supportsVibration};
 })();
-function triggerHaptic(type){HapticEngine.triggerHaptic(type);}
+function triggerHaptic(pattern,enabled){return HapticEngine.triggerHaptic(pattern,enabled);}
 const save=()=>{try{localStorage.setItem('cal-timer2',JSON.stringify(cfg));}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const fmt=s=>Math.floor(s/60)+':'+pad(s%60);
@@ -7939,7 +7948,7 @@ const NOTE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><cir
 const SPK1='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/></svg>';
 const SPK2='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const vlabel=o=>o.base+(o.q===2?' (Premium)':o.q===1?' (Erweitert)':o.dup?' (Standard)':'')+(o.q?' ★':'');
-const tog=(k,on,label,sub,disabled,badge)=>`<div class="srow ${disabled?'is-disabled':''}"><span>${label}${badge?`<span class="sbadge">${badge}</span>`:''}${sub?`<small>${sub}</small>`:''}</span><button class="tg ${!disabled&&on?'on':''}" data-tg="${k}" role="switch" aria-checked="${!disabled&&!!on}" ${disabled?'disabled aria-disabled="true" tabindex="-1"':''} aria-label="${label}"></button></div>`;
+const tog=(k,on,label,sub,disabled,badge)=>`<div class="srow ${disabled?'is-disabled':''}"${disabled?' aria-disabled="true"':''}><span>${label}${badge?`<span class="sbadge">${badge}</span>`:''}${sub?`<small>${sub}</small>`:''}</span><button class="tg ${!disabled&&on?'on':''}" data-tg="${k}" role="switch" aria-checked="${!disabled&&!!on}" ${disabled?'disabled aria-disabled="true" tabindex="-1"':''} aria-label="${label}"></button></div>`;
 const goRow=(page,label,val,disabled)=>`<button class="srow ${disabled?'is-disabled':''}" data-go="${page}" ${disabled?'disabled aria-disabled="true" tabindex="-1"':''}><span>${label}</span><span class="sv">${val}</span><i class="chev"></i></button>`;
 const li=(attr,text,on,icon)=>`<button class="li ${on?'on':''}" ${attr}>${icon||''}<span>${text}</span></button>`;
 
@@ -8007,8 +8016,11 @@ function renderSet(){
     }else if(sp.tab==='info')h+=infoHtml();
     else{
       const wlSup=WakeLockManager.isSupported();
+      const vibSup=supportsVibration();
       h+=goRow('prep','Vorbereitung',cfg.prep?cfg.prep+' s':'Aus')
-        +tog('haptics',HapticEngine.isEnabled(),'Haptisches Feedback','Taptic Engine & Vibration bei Taps')
+        +(vibSup
+          ?tog('haptics',HapticEngine.isEnabled(),'Haptisches Feedback','Taptic Engine & Vibration bei Taps')
+          :tog('haptics',false,'Haptisches Feedback','Wird von diesem Browser/Gerät nicht unterstützt',true))
         +(wlSup
           ?tog('wakelock',cfg.wakelock!==false,'Display an','Bildschirm bleibt während des Trainings aktiv')
           :tog('wakelock',false,'Display an','Wird von diesem Browser/Gerät nicht unterstützt',true,'Nicht unterstützt'));
@@ -8035,6 +8047,7 @@ function closeSettings(){showView('train');}
 function toggleSet(k){
   if(VOICE_DISABLED&&k==='voice')return;
   if(k==='haptics'){
+    if(!supportsVibration())return;
     HapticEngine.setEnabled(!HapticEngine.isEnabled());
     renderSet();
     return;
