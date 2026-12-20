@@ -29,6 +29,7 @@
   --card:var(--surface);
   --card2:var(--surface-elevated);
   --mut:var(--text-muted);
+  --cal-ext:#2dd4bf;
   --c-work:#0f7a35;
   --t-work:#ffffff;
   --c-rest:#b3261e;
@@ -50,6 +51,7 @@
   --card:var(--surface);
   --card2:#dce1ea;
   --mut:var(--text-muted);
+  --cal-ext:#0f766e;
 }
 *{
   box-sizing:border-box;
@@ -788,7 +790,7 @@ button.big:active,#go.big:active{transform:scale(.985)}
 }
 
 /* Inputs, Workouts & JSON Export/Import – rahmenlos */
-input[type=text]{
+input[type=text],input[type=number]{
   flex:1;min-width:0;
   font-size:max(16px,1rem);
   padding:12px 14px;
@@ -886,11 +888,51 @@ button.wdel.arm{
   width:auto;padding:0 11px;font-size:.78rem;font-weight:700;color:var(--fg);
 }
 button.wdel svg{width:16px;height:16px}
+.io-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.io-head .exh{margin-bottom:0}
+.io-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:.69rem;
+  font-weight:800;
+  letter-spacing:.02em;
+  line-height:1.25;
+  white-space:nowrap;
+  flex-shrink:0;
+  background:color-mix(in srgb,var(--acc) 14%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);
+  color:var(--acc);
+}
+.io-badge[hidden],.io-rem[hidden]{display:none}
 .io-sub{
   margin:-2px 0 10px;
   font-size:.82rem;
   line-height:1.4;
   color:var(--mut);
+}
+.io-rem{
+  margin:0 0 10px;
+  padding:7px 10px;
+  border-radius:11px;
+  background:color-mix(in srgb,var(--acc) 8%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);
+  font-size:.75rem;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--fg);
+  font-variant-numeric:tabular-nums;
+}
+.card.io-due{
+  border-color:color-mix(in srgb,var(--acc) 28%,transparent);
 }
 .io-grid{
   display:grid;
@@ -2176,7 +2218,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal & Import Preview Modal */
-#gam-modal,#rank-modal,#hist-modal,#stat-modal,#imp-modal{
+#gam-modal,#rank-modal,#hist-modal,#stat-modal,#cal-modal,#ext-modal,#imp-modal{
   position:fixed;
   inset:0;
   z-index:10030;
@@ -2190,9 +2232,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 #hist-modal{z-index:10035}
 #stat-modal{z-index:10036}
+#cal-modal{z-index:10037}
+#ext-modal{z-index:10039}
 #rank-modal{z-index:10040}
 #imp-modal{z-index:10042}
-#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#imp-modal[hidden]{display:none}
+#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ext-modal[hidden],#imp-modal[hidden]{display:none}
 .imp-file{
   display:inline-block;
   max-width:100%;
@@ -2671,6 +2715,328 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   font-size:.8rem;
   line-height:1.4;
 }
+/* Trainingskalender & Externe Aktivitäten */
+.cal-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+}
+.cal-nav-btn{
+  width:36px;
+  height:36px;
+  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+  border-radius:12px;
+  background:var(--card2);
+  color:var(--fg);
+  font-size:1.15rem;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.cal-nav-btn:active{transform:scale(.94)}
+.cal-month-wrap{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.cal-month-title{
+  font-size:1rem;
+  font-weight:800;
+  color:var(--fg);
+  white-space:nowrap;
+}
+.cal-today-btn{
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);
+  background:color-mix(in srgb,var(--acc) 16%,var(--card2));
+  color:var(--acc);
+  font-size:.72rem;
+  font-weight:800;
+  white-space:nowrap;
+}
+:root[data-theme="light"] .cal-today-btn{color:var(--acc-ink)}
+.cal-weekdays{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+  margin-bottom:5px;
+}
+.cal-weekdays span{
+  text-align:center;
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+}
+.cal-pad{
+  min-height:46px;
+}
+.cal-day{
+  position:relative;
+  min-height:46px;
+  padding:5px 2px 4px;
+  border-radius:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:2px;
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.cal-day:active:not(:disabled){transform:scale(.95)}
+.cal-day.rest{
+  background:color-mix(in srgb,var(--fg) 4%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--fg) 7%,transparent);
+  color:var(--mut);
+}
+.cal-day.app,.cal-day.both{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 76%,#000));
+  border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);
+  color:var(--on);
+  box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 26%,transparent);
+}
+.cal-day.ext{
+  background:color-mix(in srgb,var(--cal-ext) 13%,var(--card2));
+  border:1.5px solid color-mix(in srgb,var(--cal-ext) 62%,transparent);
+  color:var(--fg);
+}
+.cal-day.today{
+  box-shadow:0 0 0 2px var(--fg);
+}
+.cal-day.app.today,.cal-day.both.today{
+  border-color:var(--fg);
+  box-shadow:0 0 0 1.5px var(--fg),0 2px 10px color-mix(in srgb,var(--acc) 35%,transparent);
+}
+.cal-day.selected{
+  box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc);
+}
+.cal-day.today.selected{
+  box-shadow:0 0 0 2px var(--fg),0 0 0 4.5px var(--acc);
+}
+.cal-day.future{
+  opacity:.26;
+  pointer-events:none;
+  cursor:default;
+}
+.cal-dnum{
+  font-size:.82rem;
+  font-weight:800;
+  line-height:1.1;
+}
+.cal-dmin{
+  font-size:.6rem;
+  font-weight:800;
+  line-height:1;
+  opacity:.92;
+  white-space:nowrap;
+}
+.cal-day.ext .cal-dmin{color:var(--cal-ext)}
+.cal-both-dot{
+  position:absolute;
+  top:4px;
+  right:4px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--cal-ext);
+  border:1px solid var(--on);
+}
+.cal-legend{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:10px;
+  font-size:.69rem;
+  font-weight:700;
+  color:var(--mut);
+}
+.cal-leg-i{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.cal-leg-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.cal-leg-dot.app{background:var(--acc)}
+.cal-leg-dot.ext{background:color-mix(in srgb,var(--cal-ext) 24%,transparent);border:1.5px solid var(--cal-ext)}
+.cal-leg-dot.both{background:var(--acc);box-shadow:inset -2px 2px 0 0 var(--cal-ext);border:1px solid color-mix(in srgb,var(--cal-ext) 80%,var(--acc))}
+.cal-detail{
+  margin-top:12px;
+  padding:13px;
+  border-radius:16px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+}
+.cal-det-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.cal-det-date{
+  font-size:.94rem;
+  font-weight:800;
+  color:var(--fg);
+  line-height:1.25;
+}
+.cal-det-status{
+  font-size:.74rem;
+  font-weight:700;
+  color:var(--mut);
+  margin-top:2px;
+}
+.cal-add-btn{
+  flex-shrink:0;
+  padding:7px 12px;
+  min-height:34px;
+  border-radius:999px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 75%,#000));
+  color:var(--on);
+  font-size:.75rem;
+  font-weight:800;
+  white-space:nowrap;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--acc) 32%,transparent);
+}
+.cal-det-mins{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:7px 10px;
+  margin-bottom:9px;
+  border-radius:11px;
+  background:color-mix(in srgb,var(--fg) 4%,var(--card));
+  font-size:.75rem;
+  font-weight:700;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+.cal-det-mins b{color:var(--fg);font-weight:800}
+.cal-det-mins .ext-val b{color:var(--cal-ext)}
+.cal-entries{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.cal-entry-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 11px;
+  border-radius:13px;
+  background:var(--card);
+  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);
+}
+.cal-entry-item.ext{
+  border-color:color-mix(in srgb,var(--cal-ext) 34%,transparent);
+}
+.cal-entry-main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.cal-entry-top{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.cal-entry-tag{
+  flex-shrink:0;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:.64rem;
+  font-weight:800;
+  background:color-mix(in srgb,var(--acc) 18%,transparent);
+  color:var(--acc);
+}
+:root[data-theme="light"] .cal-entry-tag{color:var(--acc-ink)}
+.cal-entry-tag.ext{
+  background:color-mix(in srgb,var(--cal-ext) 16%,transparent);
+  color:var(--cal-ext);
+}
+.cal-entry-title{
+  font-size:.86rem;
+  font-weight:800;
+  color:var(--fg);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cal-entry-meta{
+  font-size:.73rem;
+  font-weight:600;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+  line-height:1.3;
+  word-break:break-word;
+}
+.cal-del-btn{
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+}
+.cal-empty-day{
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--mut);
+  padding:6px 2px 2px;
+}
+.ext-field{
+  margin-bottom:12px;
+}
+.ext-lbl{
+  display:block;
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mut);
+  margin-bottom:6px;
+}
+.ext-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:8px;
+}
+.ext-field input{
+  width:100%;
+  display:block;
+}
+@media (max-width:380px){
+  .cal-day,.cal-pad{min-height:42px}
+  .cal-grid,.cal-weekdays{gap:4px}
+  .cal-dnum{font-size:.78rem}
+  .cal-dmin{font-size:.58rem}
+  .cal-det-head{flex-direction:column;align-items:stretch}
+  .cal-add-btn{text-align:center}
+}
 .gam-sheet{
   width:100%;
   max-width:440px;
@@ -3061,7 +3427,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Light Theme: gedämpfte Kontraste, dezente Borders & klare Wappen-Lesbarkeit */
-:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item){
+:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item){
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(15,23,42,.04);
 }
@@ -3075,10 +3441,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   border:1px solid color-mix(in srgb,var(--acc) 20%,var(--border));
   box-shadow:0 4px 14px rgba(15,23,42,.06);
 }
-:root[data-theme="light"] :is(.pstep button,.st button,.btn-trash,.drag-handle,.io-btn,.pre button,.rank-gal-x,.chips button,.chip-own,.stat-chip,.wk-pill){
+:root[data-theme="light"] :is(.pstep button,.st button,.btn-trash,.drag-handle,.io-btn,.pre button,.rank-gal-x,.chips button,.chip-own,.stat-chip,.wk-pill,.cal-nav-btn){
   border:1px solid var(--border);
 }
-:root[data-theme="light"] input[type=text]{
+:root[data-theme="light"] input[type=text],:root[data-theme="light"] input[type=number]{
   border:1px solid var(--border-strong);
 }
 :root[data-theme="light"] .tg{
@@ -3102,7 +3468,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 :root[data-theme="light"] .lic-pill.pro,
 :root[data-theme="light"] .gam-rank-badge,
 :root[data-theme="light"] .gam-row.pos b,
-:root[data-theme="light"] .gam-row.tot b{
+:root[data-theme="light"] .gam-row.tot b,
+:root[data-theme="light"] .io-badge{
   color:var(--acc-ink);
 }
 :root[data-theme="light"] .gam-sheet{
@@ -3369,7 +3736,18 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       </div>
     </section>
 
-    <button type="button" class="hist-entry-card" id="hist-open">
+    <button type="button" class="hist-entry-card" id="cal-open">
+      <span class="hist-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      <span class="hist-entry-txt">
+        <b>Trainingskalender</b>
+        <small id="cal-sub">Monatsübersicht</small>
+      </span>
+      <i class="chev" aria-hidden="true"></i>
+    </button>
+
+    <button type="button" class="hist-entry-card stat-entry-card" id="hist-open">
       <span class="hist-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
       </span>
@@ -3391,9 +3769,13 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <i class="chev" aria-hidden="true"></i>
     </button>
 
-    <section class="card" style="margin-top:12px">
-      <div class="exh">Fortschritt &amp; Daten sichern</div>
+    <section class="card" id="backup-card" style="margin-top:12px">
+      <div class="io-head">
+        <div class="exh">Fortschritt &amp; Daten sichern</div>
+        <span class="io-badge" id="backup-due-badge" hidden>Backup fällig</span>
+      </div>
       <p class="io-sub">Sichert XP, Level, Streaks, eigene Workouts und Design (inkl. Akzentfarbe) als Datei – nützlich vor dem Löschen von Browserdaten oder beim Gerätewechsel.</p>
+      <p class="io-rem" id="backup-due-sub" hidden></p>
       <div class="io-grid">
         <button class="io-btn" id="wexp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -3458,6 +3840,14 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 
 <div id="stat-modal" hidden role="dialog" aria-modal="true" aria-labelledby="stat-mtitle">
   <div class="gam-sheet" id="stat-msheet"></div>
+</div>
+
+<div id="cal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cal-mtitle">
+  <div class="gam-sheet" id="cal-msheet"></div>
+</div>
+
+<div id="ext-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ext-mtitle">
+  <div class="gam-sheet" id="ext-msheet"></div>
 </div>
 
 <div id="imp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="imp-mtitle">
@@ -3785,7 +4175,107 @@ function makeAppIcon(){
   }catch(e){}
 }
 
-const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const toLocalDayKey=(v=Date.now())=>{
+  if(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.trim()))return v.trim();
+  const d=v instanceof Date?v:new Date(v);
+  if(Number.isNaN(d.getTime()))return '';
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+};
+const diffLocalDays=(dayA,dayB)=>{
+  const pa=String(dayA||'').split('-').map(Number);
+  const pb=String(dayB||'').split('-').map(Number);
+  if(pa.length!==3||pb.length!==3||pa.some(Number.isNaN)||pb.some(Number.isNaN))return Infinity;
+  return Math.round((Date.UTC(pa[0],pa[1]-1,pa[2])-Date.UTC(pb[0],pb[1]-1,pb[2]))/86400000);
+};
+const dayKey=(d=new Date())=>toLocalDayKey(d);
+
+const BACKUP_LAST_AT_KEY='emom_last_backup_at';
+const BACKUP_CHANGES_KEY='emom_unsaved_backup_changes';
+const BACKUP_REMINDER_DAYS=7;
+const BACKUP_REMINDER_MIN_CHANGES=3;
+let _workoutFinishBumpLock=false;
+function getLastBackupAt(){
+  try{
+    const raw=localStorage.getItem(BACKUP_LAST_AT_KEY);
+    if(!raw)return null;
+    const trimmed=String(raw).trim();
+    if(!trimmed)return null;
+    if(/^\d+$/.test(trimmed)){
+      const ms=Number(trimmed);
+      if(!Number.isFinite(ms)||ms<=0)return null;
+      return new Date(ms).toISOString();
+    }
+    const d=new Date(trimmed);
+    return Number.isNaN(d.getTime())?null:d.toISOString();
+  }catch(e){return null;}
+}
+function setLastBackupAt(isoOrMs){
+  try{
+    const d=isoOrMs instanceof Date?isoOrMs:new Date(isoOrMs||Date.now());
+    if(Number.isNaN(d.getTime()))return;
+    localStorage.setItem(BACKUP_LAST_AT_KEY,d.toISOString());
+  }catch(e){}
+}
+function getUnsavedBackupChanges(){
+  try{
+    const n=Math.floor(Number(localStorage.getItem(BACKUP_CHANGES_KEY)||0));
+    return Number.isFinite(n)&&n>0?n:0;
+  }catch(e){return 0;}
+}
+function setUnsavedBackupChanges(n){
+  const clean=Math.max(0,Math.floor(Number(n)||0));
+  try{localStorage.setItem(BACKUP_CHANGES_KEY,String(clean));}catch(e){}
+  return clean;
+}
+function bumpUnsavedBackupChanges(delta=1){
+  const step=Math.max(0,Math.floor(Number(delta)||0));
+  if(!step)return getUnsavedBackupChanges();
+  return setUnsavedBackupChanges(getUnsavedBackupChanges()+step);
+}
+function markBackupSynced(now=Date.now()){
+  setLastBackupAt(now);
+  setUnsavedBackupChanges(0);
+  renderBackupReminder(now);
+}
+function getBackupReminderStatus(now=Date.now()){
+  const lastAt=getLastBackupAt();
+  const changes=getUnsavedBackupChanges();
+  let daysSince=null;
+  let timeMet=false;
+  if(lastAt){
+    const lastMs=new Date(lastAt).getTime();
+    const diffMs=Math.max(0,now-lastMs);
+    daysSince=Math.floor(diffMs/86400000);
+    timeMet=diffMs>=BACKUP_REMINDER_DAYS*86400000;
+  }else{
+    let hasEntries=changes>0;
+    try{
+      if(!hasEntries&&typeof loadHistory==='function'&&loadHistory().length>0)hasEntries=true;
+      if(!hasEntries&&typeof loadExternalActivities==='function'&&loadExternalActivities().length>0)hasEntries=true;
+    }catch(e){}
+    timeMet=hasEntries;
+  }
+  const due=Boolean(timeMet&&changes>=BACKUP_REMINDER_MIN_CHANGES);
+  let text='';
+  if(due){
+    const changeLbl=`${changes} ${changes===1?'neuer Eintrag':'neue Einträge'}`;
+    text=daysSince!==null
+      ?`vor ${daysSince} ${daysSince===1?'Tag':'Tagen'} · ${changeLbl}`
+      :`Noch kein Backup · ${changeLbl}`;
+  }
+  return {due,lastAt,daysSince,changes,text};
+}
+function renderBackupReminder(now=Date.now()){
+  const badge=$('#backup-due-badge'),sub=$('#backup-due-sub'),card=$('#backup-card');
+  if(!badge&&!sub&&!card)return;
+  const st=getBackupReminderStatus(now);
+  if(badge)badge.hidden=!st.due;
+  if(sub){
+    sub.hidden=!st.due;
+    sub.textContent=st.due?st.text:'';
+  }
+  if(card)card.classList.toggle('io-due',st.due);
+}
 
 /* Übungs-Silhouetten */
 function exIcon(name){
@@ -4884,10 +5374,7 @@ const GamificationEngine=(()=>{
     return getRankBadgeSVG(rankOrIdx,size,scope,allowAura);
   }
 
-  const localDayKey=(ts=Date.now())=>{
-    const d=new Date(ts);
-    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-  };
+  const localDayKey=(ts=Date.now())=>toLocalDayKey(ts);
 
   function defaultState(){
     return {
@@ -5274,6 +5761,7 @@ const GamificationEngine=(()=>{
     const nextLevelInfo=calcLevelInfo(state.totalXp);
     state.level=nextLevelInfo.level;
     persist(state);
+    if(meetsMinDuration&&typeof bumpUnsavedBackupChanges==='function')bumpUnsavedBackupChanges(1);
 
     return {
       mode,
@@ -5349,13 +5837,20 @@ const GamificationEngine=(()=>{
   function getTrainedDaySet(state){
     const set=new Set();
     if(state&&state.streak&&Array.isArray(state.streak.activeDays)){
-      state.streak.activeDays.forEach(k=>{if(k)set.add(String(k));});
+      state.streak.activeDays.forEach(k=>{const dk=localDayKey(k);if(dk)set.add(dk);});
     }
     if(state&&state.streak&&state.streak.lastWorkoutDay){
-      set.add(String(state.streak.lastWorkoutDay));
+      const dk=localDayKey(state.streak.lastWorkoutDay);
+      if(dk)set.add(dk);
     }
     if(state&&Array.isArray(state.history)){
-      state.history.forEach(h=>{if(h&&h.at)set.add(localDayKey(new Date(h.at).getTime()));});
+      state.history.forEach(h=>{if(h&&h.at){const dk=localDayKey(h.at);if(dk)set.add(dk);}});
+    }
+    if(typeof loadHistory==='function'){
+      loadHistory().forEach(h=>{if(h&&h.dateISO){const dk=localDayKey(h.dateISO);if(dk)set.add(dk);}});
+    }
+    if(typeof loadExternalActivities==='function'){
+      loadExternalActivities().forEach(x=>{if(x&&x.date){const dk=localDayKey(x.date);if(dk)set.add(dk);}});
     }
     return set;
   }
@@ -5708,6 +6203,65 @@ const GamificationEngine=(()=>{
     return base;
   }
 
+  function recalculateStreakFromSources(now=Date.now()){
+    const st=load();
+    const todayKey=localDayKey(now);
+    const hist=typeof loadHistory==='function'?loadHistory():[];
+    const ext=typeof loadExternalActivities==='function'?loadExternalActivities():[];
+    const appDays=new Set();
+    const latestAppTsByDay=new Map();
+    hist.forEach(h=>{
+      if(!h||!h.dateISO)return;
+      const d=new Date(h.dateISO);
+      if(Number.isNaN(d.getTime()))return;
+      const k=localDayKey(d);
+      if(!k)return;
+      appDays.add(k);
+      const prevTs=latestAppTsByDay.get(k)||0;
+      if(d.getTime()>prevTs)latestAppTsByDay.set(k,d.getTime());
+    });
+    const extDays=new Set();
+    ext.forEach(x=>{
+      if(!x||!x.date)return;
+      const k=localDayKey(x.date);
+      if(k)extDays.add(k);
+    });
+    const combined=new Set([...appDays,...extDays]);
+    const sortedAsc=[...combined].filter(k=>k<=todayKey).sort();
+    if(!sortedAsc.length){
+      st.streak.current=0;
+      st.streak.lastWorkoutAt=null;
+      st.streak.lastWorkoutDay=null;
+      st.streak.totalWorkoutDays=0;
+      st.streak.activeDays=[];
+    }else{
+      let chain=1,maxChain=1;
+      for(let i=1;i<sortedAsc.length;i++){
+        const gap=diffLocalDays(sortedAsc[i],sortedAsc[i-1]);
+        if(gap>0&&gap<=2)chain++;
+        else chain=1;
+        if(chain>maxChain)maxChain=chain;
+      }
+      const latestDay=sortedAsc[sortedAsc.length-1];
+      let latestIso;
+      if(latestAppTsByDay.has(latestDay)){
+        latestIso=new Date(latestAppTsByDay.get(latestDay)).toISOString();
+      }else if(latestDay===todayKey){
+        latestIso=new Date(now).toISOString();
+      }else{
+        latestIso=new Date(latestDay+'T12:00:00').toISOString();
+      }
+      st.streak.current=chain;
+      st.streak.best=Math.max(st.streak.best||0,maxChain,chain);
+      st.streak.lastWorkoutDay=latestDay;
+      st.streak.lastWorkoutAt=latestIso;
+      st.streak.totalWorkoutDays=sortedAsc.length;
+      st.streak.activeDays=sortedAsc.slice(-90);
+    }
+    persist(st);
+    return st;
+  }
+
   return {
     RANKS,
     STORAGE_KEY,
@@ -5717,6 +6271,7 @@ const GamificationEngine=(()=>{
     exportState,
     importState,
     replaceState,
+    recalculateStreakFromSources,
     xpForNextLevel,
     calcLevelInfo,
     getRank,
@@ -5975,23 +6530,30 @@ function finish(){
   const modeFallback=cfg.mode==='emom'?'EMOM Training':cfg.mode==='tab'?'Intervall-Training':cfg.mode==='amrap'?'AMRAP Zirkel':'Pausen-Timer';
   const wRounds=cfg.mode==='amrap'?rounds:(cfg.mode==='rest'?1:((cfg[cfg.mode]&&cfg[cfg.mode].d)||1));
   const validForStats=gamResult.xpStatus==='full'||gamResult.xpStatus==='reduced';
-  appendHistory({
-    id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
-    title:activeWorkoutName||modeFallback,
-    mode:cfg.mode,
-    dateISO:new Date().toISOString(),
-    durationSec:activeSec,
-    plannedSec,
-    durationFormatted:fmt(activeSec),
-    rounds:wRounds,
-    xpEarned:gamResult.totalEarned||0,
-    xpStatus:gamResult.xpStatus,
-    xpReason:gamResult.xpReason||'',
-    skippedCount:skipCount,
-    exercises:validForStats?computeWorkoutExercises(ph,cfg.mode,rounds):[]
-  });
+  _workoutFinishBumpLock=Boolean(gamResult&&gamResult.meetsMinDuration);
+  try{
+    appendHistory({
+      id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
+      title:activeWorkoutName||modeFallback,
+      mode:cfg.mode,
+      dateISO:new Date().toISOString(),
+      durationSec:activeSec,
+      plannedSec,
+      durationFormatted:fmt(activeSec),
+      rounds:wRounds,
+      xpEarned:gamResult.totalEarned||0,
+      xpStatus:gamResult.xpStatus,
+      xpReason:gamResult.xpReason||'',
+      skippedCount:skipCount,
+      exercises:validForStats?computeWorkoutExercises(ph,cfg.mode,rounds):[]
+    });
+  }finally{
+    _workoutFinishBumpLock=false;
+  }
   GamificationEngine.renderStatusBar();
   GamificationEngine.renderAthleteCard();
+  renderCalendarSummarySub();
+  renderBackupReminder();
   const notFulfilled=gamResult.xpStatus==='too_short'||gamResult.xpStatus==='incomplete_zero';
   $('#run').className='done';
   $('#lab').textContent=notFulfilled?'UNVOLLSTÄNDIG':(gamResult.xpStatus==='reduced'?'TEILWEISE':'GESCHAFFT');
@@ -6145,7 +6707,7 @@ function showView(v){
   for(const k of ['train','work','set'])$('#v-'+k).hidden=k!==v;
   document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-current',b.dataset.view===v?'page':'false');});
   if(v==='train'){pickWorkoutTip(true);render();GamificationEngine.renderStatusBar();}
-  if(v==='work'){GamificationEngine.renderAthleteCard();wRender();renderHistoryCount();}
+  if(v==='work'){GamificationEngine.renderAthleteCard();wRender();renderHistoryCount();renderCalendarSummarySub();renderBackupReminder();}
   if(v==='set'){sp.page='main';renderSet();}
   resetMainScroll();
 }
@@ -6208,6 +6770,43 @@ function appendHistory(entry){
   const list=loadHistory();
   list.unshift(entry);
   saveHistory(list);
+  if(!_workoutFinishBumpLock)bumpUnsavedBackupChanges(1);
+}
+const EXT_ACT_KEY='emom_external_activities';
+const EXT_TYPES=['Joggen','Wandern','Rad','Krafttraining','Inliner','Schwimmen','Reiten','Mobility','Sonstiges'];
+function sanitizeExternalActivity(raw){
+  if(!raw||typeof raw!=='object')return null;
+  const date=toLocalDayKey(raw.date||raw.dateISO||'');
+  if(!date)return null;
+  const dur=Math.round(Number(raw.durationMin));
+  if(!Number.isFinite(dur)||dur<1)return null;
+  const type=String(raw.type||'').trim().slice(0,60)||'Sonstiges';
+  const note=String(raw.note||'').trim().slice(0,160);
+  const id=String(raw.id||(Date.now()+'-'+Math.random().toString(36).slice(2,7)));
+  return {id,date,type,durationMin:Math.min(1440,dur),note};
+}
+function loadExternalActivities(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(EXT_ACT_KEY)||'[]');
+    if(!Array.isArray(arr))return [];
+    return arr.map(sanitizeExternalActivity).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  }catch(e){return [];}
+}
+function saveExternalActivities(list){
+  try{
+    const clean=(Array.isArray(list)?list:[]).map(sanitizeExternalActivity).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+    localStorage.setItem(EXT_ACT_KEY,JSON.stringify(clean));
+  }catch(e){}
+  renderCalendarSummarySub();
+}
+function syncExternalActivityImpact(){
+  GamificationEngine.recalculateStreakFromSources();
+  GamificationEngine.renderStatusBar();
+  GamificationEngine.renderAthleteCard();
+  renderCalendarSummarySub();
+  renderBackupReminder();
+  const cm=$('#cal-modal');
+  if(cm&&!cm.hidden)renderCalendarModal();
 }
 function fmtHistoryDate(iso){
   const d=new Date(iso);
@@ -6219,6 +6818,23 @@ function renderHistoryCount(){
   if(!el)return;
   const n=loadHistory().length;
   el.textContent=n===0?'Noch keine abgeschlossenen Einheiten':`${n} ${n===1?'abgeschlossene Einheit':'abgeschlossene Einheiten'}`;
+}
+function renderCalendarSummarySub(){
+  const el=$('#cal-sub');
+  if(!el)return;
+  const now=new Date();
+  const ym=`${now.getFullYear()}-${pad(now.getMonth()+1)}-`;
+  const activeSet=new Set();
+  loadHistory().forEach(h=>{
+    if(!h||!h.dateISO)return;
+    const k=toLocalDayKey(h.dateISO);
+    if(k.startsWith(ym))activeSet.add(k);
+  });
+  loadExternalActivities().forEach(x=>{
+    if(x&&x.date&&x.date.startsWith(ym))activeSet.add(x.date);
+  });
+  const cnt=activeSet.size;
+  el.textContent=cnt===0?'Monatsübersicht':`Monatsübersicht · ${cnt} ${cnt===1?'aktiver Tag':'aktive Tage'}`;
 }
 function openHistoryModal(){
   const modal=$('#hist-modal'),sheet=$('#hist-msheet');
@@ -6764,13 +7380,331 @@ function closeStatModal(){
   const modal=$('#stat-modal');
   if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
 }
+const CAL_MONTH_NAMES=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const CAL_WEEKDAY_FULL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+let calState={year:new Date().getFullYear(),month:new Date().getMonth(),selected:toLocalDayKey()};
+let extModalState={date:toLocalDayKey(),chip:'Joggen'};
+
+function fmtDeDayLabel(key){
+  const p=String(key||'').split('-').map(Number);
+  if(p.length!==3||p.some(Number.isNaN))return key;
+  const d=new Date(p[0],p[1]-1,p[2]);
+  return `${CAL_WEEKDAY_FULL[d.getDay()]}, ${p[2]}. ${CAL_MONTH_NAMES[p[1]-1]} ${p[0]}`;
+}
+function fmtDeShortDate(key){
+  const p=String(key||'').split('-').map(Number);
+  if(p.length!==3||p.some(Number.isNaN))return key;
+  return `${pad(p[2])}.${pad(p[1])}.${p[0]}`;
+}
+function renderCalendarModal(){
+  const sheet=$('#cal-msheet');
+  if(!sheet)return;
+  const now=new Date();
+  const curY=now.getFullYear(),curM=now.getMonth(),todayKey=toLocalDayKey(now);
+  const y=calState.year,m=calState.month;
+  const ymPrefix=`${y}-${pad(m+1)}-`;
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const firstDow=(new Date(y,m,1).getDay()+6)%7;
+
+  if(!calState.selected||!calState.selected.startsWith(ymPrefix)||calState.selected>todayKey){
+    if(y===curY&&m===curM)calState.selected=todayKey;
+    else if(y<curY||(y===curY&&m<curM))calState.selected=`${ymPrefix}01`;
+    else calState.selected='';
+  }
+
+  const appByDay=new Map();
+  loadHistory().forEach(h=>{
+    if(!h||!h.dateISO)return;
+    const k=toLocalDayKey(h.dateISO);
+    if(!k||!k.startsWith(ymPrefix))return;
+    const rec=appByDay.get(k)||{sec:0,items:[]};
+    rec.sec+=Math.max(0,Number(h.durationSec)||0);
+    rec.items.push(h);
+    appByDay.set(k,rec);
+  });
+  const extByDay=new Map();
+  loadExternalActivities().forEach(x=>{
+    if(!x||!x.date||!x.date.startsWith(ymPrefix))return;
+    const rec=extByDay.get(x.date)||{min:0,items:[]};
+    rec.min+=Math.max(1,Number(x.durationMin)||0);
+    rec.items.push(x);
+    extByDay.set(x.date,rec);
+  });
+
+  let activeDaysMonth=0,appSecMonth=0,extMinMonth=0;
+  for(let day=1;day<=daysInMonth;day++){
+    const k=`${ymPrefix}${pad(day)}`;
+    const a=appByDay.get(k),ex=extByDay.get(k);
+    if(a)appSecMonth+=a.sec;
+    if(ex)extMinMonth+=ex.min;
+    if((a||ex)&&k<=todayKey)activeDaysMonth++;
+  }
+  const appMinMonth=appSecMonth>0?Math.max(1,Math.round(appSecMonth/60)):0;
+
+  let cellsHtml='';
+  for(let i=0;i<firstDow;i++)cellsHtml+='<span class="cal-pad" aria-hidden="true"></span>';
+  for(let day=1;day<=daysInMonth;day++){
+    const k=`${ymPrefix}${pad(day)}`;
+    const isFuture=k>todayKey;
+    const isToday=k===todayKey;
+    const isSel=k===calState.selected;
+    const a=appByDay.get(k),ex=extByDay.get(k);
+    const appMin=a&&a.sec>0?Math.max(1,Math.round(a.sec/60)):0;
+    const extMin=ex?ex.min:0;
+    const hasApp=!!a,hasExt=!!ex;
+    let kindCls='rest';
+    if(hasApp&&hasExt)kindCls='both';
+    else if(hasApp)kindCls='app';
+    else if(hasExt)kindCls='ext';
+    const cls=['cal-day',kindCls,isToday?'today':'',isSel?'selected':'',isFuture?'future':''].filter(Boolean).join(' ');
+    const minsSum=appMin+extMin;
+    const minLbl=(!isFuture&&(hasApp||hasExt))?`${minsSum}m`:'';
+    const dotHtml=(hasApp&&hasExt&&!isFuture)?'<span class="cal-both-dot" aria-hidden="true"></span>':'';
+    cellsHtml+=`<button type="button" class="${cls}" data-cal-day="${k}"${isFuture?' disabled tabindex="-1" aria-disabled="true"':''} aria-pressed="${isSel?'true':'false'}">${dotHtml}<span class="cal-dnum">${day}</span><span class="cal-dmin">${minLbl}</span></button>`;
+  }
+
+  const showTodayBtn=y!==curY||m!==curM||calState.selected!==todayKey;
+  let detailHtml='';
+  if(calState.selected&&calState.selected<=todayKey){
+    const sk=calState.selected;
+    const sa=appByDay.get(sk),sex=extByDay.get(sk);
+    const sAppMin=sa&&sa.sec>0?Math.max(1,Math.round(sa.sec/60)):0;
+    const sExtMin=sex?sex.min:0;
+    const statusTxt=(sa&&sex)?'Training &amp; Externe Aktivität':(sa?'App-Training':(sex?'Externe Aktivität':'Ruhetag'));
+    const dayHeadTxt=fmtDeDayLabel(sk)+(sk===todayKey?' · Heute':'');
+    const appEntriesHtml=(sa?sa.items:[]).map(item=>{
+      const md=item.mode||'emom';
+      const r=Number(item.rounds)||1;
+      const roundLbl=md==='amrap'?`${r} ${r===1?'Runde':'Runden'}`:(md==='rest'?'Satzpause':`${r} ${r===1?'Durchgang':'Durchgänge'}`);
+      const dur=item.durationFormatted||fmt(Number(item.durationSec)||0);
+      const xp=Math.max(0,Number(item.xpEarned)||0);
+      return `<div class="cal-entry-item">
+        <div class="cal-entry-main">
+          <div class="cal-entry-top">
+            <span class="cal-entry-tag">${esc(MODES[md]||'EMOM')}</span>
+            <span class="cal-entry-title">${esc(item.title||'EMOM Training')}</span>
+          </div>
+          <div class="cal-entry-meta">${esc(dur)} Min · ${esc(roundLbl)}${xp>0?` · +${xp} XP`:''}</div>
+        </div>
+      </div>`;
+    }).join('');
+    const extEntriesHtml=(sex?sex.items:[]).map(item=>`
+      <div class="cal-entry-item ext">
+        <div class="cal-entry-main">
+          <div class="cal-entry-top">
+            <span class="cal-entry-tag ext">Extern</span>
+            <span class="cal-entry-title">${esc(item.type)}</span>
+          </div>
+          <div class="cal-entry-meta">${item.durationMin} Min${item.note?` · ${esc(item.note)}`:''}</div>
+        </div>
+        <button type="button" class="btn-trash cal-del-btn" data-cal-del="${esc(item.id)}" aria-label="Externe Aktivität löschen">${ICONS.trash}</button>
+      </div>`).join('');
+    const entriesBody=(appEntriesHtml||extEntriesHtml)?(appEntriesHtml+extEntriesHtml):'<div class="cal-empty-day">Ruhetag – keine Aktivitäten eingetragen.</div>';
+    detailHtml=`<div class="cal-detail">
+      <div class="cal-det-head">
+        <div>
+          <div class="cal-det-date">${esc(dayHeadTxt)}</div>
+          <div class="cal-det-status">Status: ${statusTxt}</div>
+        </div>
+        <button type="button" class="cal-add-btn" id="cal-add-ext">+ Externe Aktivität</button>
+      </div>
+      <div class="cal-det-mins">
+        <span>App-Training: <b>${sAppMin} Min</b></span>
+        <span class="ext-val">Externe Aktivitäten: <b>${sExtMin} Min</b></span>
+      </div>
+      <div class="cal-entries">${entriesBody}</div>
+    </div>`;
+  }else{
+    detailHtml='<div class="cal-detail"><div class="cal-empty-day">Dieser Monat liegt in der Zukunft.</div></div>';
+  }
+
+  sheet.innerHTML=`
+    <div class="rank-gal-head">
+      <div>
+        <h2 id="cal-mtitle">Trainingskalender</h2>
+        <div class="rank-gal-sub">App-Training &amp; externe Aktivitäten</div>
+      </div>
+      <button type="button" class="rank-gal-x" id="cal-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="cal-nav">
+      <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
+      <div class="cal-month-wrap">
+        <b class="cal-month-title">${CAL_MONTH_NAMES[m]} ${y}</b>
+        ${showTodayBtn?'<button type="button" class="cal-today-btn" id="cal-today">Heute</button>':''}
+      </div>
+      <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Nächster Monat">›</button>
+    </div>
+    <div class="stat-kpis">
+      <div class="stat-kpi"><b>${activeDaysMonth}</b><small>Aktive Tage</small></div>
+      <div class="stat-kpi"><b>${appMinMonth} Min</b><small>App-Training</small></div>
+      <div class="stat-kpi"><b>${extMinMonth} Min</b><small>Extern</small></div>
+    </div>
+    <div class="cal-weekdays" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+    <div class="cal-grid" role="grid" aria-label="${CAL_MONTH_NAMES[m]} ${y}">${cellsHtml}</div>
+    <div class="cal-legend" aria-hidden="true">
+      <span class="cal-leg-i"><i class="cal-leg-dot app"></i>App-Training</span>
+      <span class="cal-leg-i"><i class="cal-leg-dot ext"></i>Extern</span>
+      <span class="cal-leg-i"><i class="cal-leg-dot both"></i>Beides</span>
+    </div>
+    ${detailHtml}`;
+}
+function openCalendarModal(){
+  const modal=$('#cal-modal');
+  if(!modal)return;
+  const now=new Date();
+  calState={year:now.getFullYear(),month:now.getMonth(),selected:toLocalDayKey(now)};
+  renderCalendarModal();
+  modal.hidden=false;
+  triggerHaptic('tick');
+}
+function closeCalendarModal(){
+  const modal=$('#cal-modal');
+  if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+}
+function openExtModal(dateKey){
+  const modal=$('#ext-modal'),sheet=$('#ext-msheet');
+  if(!modal||!sheet)return;
+  const targetDate=toLocalDayKey(dateKey||calState.selected||Date.now());
+  extModalState={date:targetDate,chip:'Joggen'};
+  const chipsHtml=EXT_TYPES.map(t=>`<button type="button" class="stat-chip ${extModalState.chip===t?'on':''}" data-ext-chip="${esc(t)}">${esc(t)}</button>`).join('');
+  sheet.innerHTML=`
+    <div class="rank-gal-head">
+      <div>
+        <h2 id="ext-mtitle">Externe Aktivität</h2>
+        <div class="rank-gal-sub">${esc(fmtDeShortDate(targetDate))} · 0 App-XP · kein Streak-Freeze</div>
+      </div>
+      <button type="button" class="rank-gal-x" id="ext-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="ext-field">
+      <span class="ext-lbl">Aktivität</span>
+      <div class="ext-chips">${chipsHtml}</div>
+      <input type="text" id="ext-type-input" maxlength="60" placeholder="Optional: eigene Aktivität eingeben">
+    </div>
+    <div class="ext-field">
+      <label class="ext-lbl" for="ext-dur-input">Dauer (Minuten)</label>
+      <input type="number" id="ext-dur-input" min="1" max="1440" step="1" inputmode="numeric" value="30">
+    </div>
+    <div class="ext-field">
+      <label class="ext-lbl" for="ext-note-input">Notiz (optional)</label>
+      <input type="text" id="ext-note-input" maxlength="160" placeholder="z. B. Lockere Runde im Park">
+    </div>
+    <div class="imp-actions">
+      <button type="button" class="imp-cancel" id="ext-cancel">Abbrechen</button>
+      <button type="button" class="gam-btn" id="ext-save">Speichern</button>
+    </div>`;
+  const extInp=$('#ext-type-input');
+  if(extInp){
+    extInp.addEventListener('input',()=>{
+      const hasCustom=Boolean(extInp.value.trim());
+      document.querySelectorAll('#ext-modal [data-ext-chip]').forEach(b=>b.classList.toggle('on',!hasCustom&&b.dataset.extChip===extModalState.chip));
+    });
+  }
+  modal.hidden=false;
+  triggerHaptic('tick');
+}
+function closeExtModal(){
+  const modal=$('#ext-modal');
+  if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('light');}
+}
+function saveExtActivityFromModal(){
+  const customType=($('#ext-type-input')?$('#ext-type-input').value:'').trim();
+  const type=(customType||extModalState.chip||'Sonstiges').slice(0,60);
+  const durRaw=$('#ext-dur-input')?Number($('#ext-dur-input').value):0;
+  const durationMin=Math.round(durRaw);
+  if(!Number.isFinite(durationMin)||durationMin<1){
+    toast('Bitte mindestens 1 Minute Dauer eingeben');
+    return;
+  }
+  const note=($('#ext-note-input')?$('#ext-note-input').value:'').trim().slice(0,160);
+  const entry=sanitizeExternalActivity({
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
+    date:extModalState.date,
+    type,
+    durationMin,
+    note
+  });
+  if(!entry){toast('Ungültige Eingabe');return;}
+  const list=loadExternalActivities();
+  list.unshift(entry);
+  saveExternalActivities(list);
+  bumpUnsavedBackupChanges(1);
+  closeExtModal();
+  syncExternalActivityImpact();
+  triggerHaptic('success');
+  toast('Externe Aktivität gespeichert');
+}
+function deleteExternalActivityById(id){
+  if(!id)return;
+  const list=loadExternalActivities();
+  const next=list.filter(x=>x.id!==id);
+  if(next.length===list.length)return;
+  saveExternalActivities(next);
+  bumpUnsavedBackupChanges(1);
+  syncExternalActivityImpact();
+  triggerHaptic('medium');
+  toast('Aktivität gelöscht');
+}
+
 const histOpenBtn=$('#hist-open');
 if(histOpenBtn)histOpenBtn.onclick=openHistoryModal;
 const statOpenBtn=$('#stat-open');
 if(statOpenBtn)statOpenBtn.onclick=openStatModal;
+const calOpenBtn=$('#cal-open');
+if(calOpenBtn)calOpenBtn.onclick=openCalendarModal;
 document.addEventListener('click',e=>{
   if(e.target.id==='hist-modal'||e.target.id==='hist-close')closeHistoryModal();
   if(e.target.id==='stat-modal'||e.target.id==='stat-close')closeStatModal();
+  if(e.target.id==='cal-modal'||e.target.id==='cal-close')closeCalendarModal();
+  if(e.target.id==='ext-modal'||e.target.id==='ext-close'||e.target.id==='ext-cancel')closeExtModal();
+  if(e.target.id==='ext-save'){saveExtActivityFromModal();return;}
+  const extChip=e.target.closest&&e.target.closest('#ext-modal [data-ext-chip]');
+  if(extChip){
+    triggerHaptic('tick');
+    extModalState.chip=extChip.dataset.extChip;
+    const extInp=$('#ext-type-input');
+    if(extInp)extInp.value='';
+    document.querySelectorAll('#ext-modal [data-ext-chip]').forEach(b=>b.classList.toggle('on',b===extChip));
+    return;
+  }
+  if(e.target.id==='cal-prev'){
+    triggerHaptic('tick');
+    calState.month--;
+    if(calState.month<0){calState.month=11;calState.year--;}
+    calState.selected='';
+    renderCalendarModal();
+    return;
+  }
+  if(e.target.id==='cal-next'){
+    triggerHaptic('tick');
+    calState.month++;
+    if(calState.month>11){calState.month=0;calState.year++;}
+    calState.selected='';
+    renderCalendarModal();
+    return;
+  }
+  if(e.target.id==='cal-today'){
+    triggerHaptic('tick');
+    const now=new Date();
+    calState={year:now.getFullYear(),month:now.getMonth(),selected:toLocalDayKey(now)};
+    renderCalendarModal();
+    return;
+  }
+  if(e.target.id==='cal-add-ext'){
+    openExtModal(calState.selected);
+    return;
+  }
+  const calDel=e.target.closest&&e.target.closest('#cal-modal [data-cal-del]');
+  if(calDel){
+    deleteExternalActivityById(calDel.dataset.calDel);
+    return;
+  }
+  const calDay=e.target.closest&&e.target.closest('#cal-modal [data-cal-day]');
+  if(calDay&&!calDay.disabled){
+    triggerHaptic('tick');
+    calState.selected=calDay.dataset.calDay;
+    renderCalendarModal();
+    return;
+  }
   const spBtn=e.target.closest&&e.target.closest('#stat-modal [data-sp]');
   if(spBtn){triggerHaptic('tick');statFilter.period=spBtn.dataset.sp;statTip={auto:true,idx:null,seriesIdx:null};renderStatsModal();return;}
   const sxBtn=e.target.closest&&e.target.closest('#stat-modal [data-sx]');
@@ -6785,9 +7719,12 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  const hm=$('#hist-modal'),sm=$('#stat-modal');
-  if(e.key==='Escape'&&hm&&!hm.hidden)closeHistoryModal();
-  if(e.key==='Escape'&&sm&&!sm.hidden)closeStatModal();
+  if(e.key!=='Escape')return;
+  const em=$('#ext-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal');
+  if(em&&!em.hidden){closeExtModal();return;}
+  if(cm&&!cm.hidden)closeCalendarModal();
+  if(hm&&!hm.hidden)closeHistoryModal();
+  if(sm&&!sm.hidden)closeStatModal();
 });
 function wCardData(w){
   const keep=cfg;let t=0,ex=[],xp=0;
@@ -6846,6 +7783,7 @@ function wRender(){
     </div>`;
   }).join(''):'<div class="card" style="color:var(--mut)">Noch keine Workouts gespeichert.</div>';
   renderHistoryCount();
+  renderCalendarSummarySub();
 }
 function loadW(n,autoStart=false){
   const w=W[n];if(!w)return;
@@ -6875,6 +7813,9 @@ const KNOWN_APP_STORAGE_KEYS=Object.freeze([
   'cal-timer2',
   'emom-gamification-v1',
   'emom_workout_history',
+  'emom_external_activities',
+  'emom_last_backup_at',
+  'emom_unsaved_backup_changes',
   'cal-workouts',
   'emom_haptics',
   'emom_start_sound',
@@ -7076,6 +8017,7 @@ function buildFullStorageSnapshot(){
   const cleanCfg=sanitizeCfgBackup(cfg);
   const audioBackup=extractAudioBackup(cleanCfg);
   const cleanHistory=loadHistory().map(sanitizeHistoryBackupEntry);
+  const cleanExt=loadExternalActivities();
   const gamState=GamificationEngine.load();
   const gamExport=GamificationEngine.exportState();
   const lv=GamificationEngine.calcLevelInfo(gamState.totalXp);
@@ -7090,6 +8032,7 @@ function buildFullStorageSnapshot(){
   storage['cal-timer2']=JSON.stringify(cleanCfg);
   storage['cal-workouts']=JSON.stringify(cleanWorkouts);
   storage[HISTORY_KEY]=JSON.stringify(cleanHistory);
+  storage[EXT_ACT_KEY]=JSON.stringify(cleanExt);
   storage[GamificationEngine.STORAGE_KEY]=JSON.stringify(gamState);
   storage['emom_haptics']=HapticEngine.isEnabled()?'true':'false';
   storage[START_SND_KEY]=cleanCfg.startSnd;
@@ -7125,6 +8068,7 @@ function buildFullStorageSnapshot(){
     workouts:cleanWorkouts,
     customEx:[...cleanCfg.customEx],
     history:cleanHistory,
+    externalActivities:cleanExt,
     startSound:cleanCfg.startSnd,
     finalSound:cleanCfg.finalSnd,
     haptics:HapticEngine.isEnabled()
@@ -7144,6 +8088,7 @@ $('#wexp').onclick=()=>{
     a.click();
     a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
+    markBackupSynced();
     toast(`Backup gespeichert: ${keyCount} Keys inkl. XP, Streak, Ton & Akzentfarbe`,3400);
   }catch(e){toast('Export fehlgeschlagen');}
 };
@@ -7166,16 +8111,17 @@ function parseBackupPayload(rawText){
   const hasSettings=obj.settings&&typeof obj.settings==='object'&&!Array.isArray(obj.settings);
   const hasAudio=obj.audio&&typeof obj.audio==='object'&&!Array.isArray(obj.audio);
   const hasHist=Array.isArray(obj.history);
+  const hasExt=Array.isArray(obj.externalActivities);
   const hasDesign=obj.design&&typeof obj.design==='object'&&!Array.isArray(obj.design);
   const hasSnd=typeof obj.startSound==='string'||typeof obj.finalSound==='string';
   const hasGam=obj.gamification&&typeof obj.gamification==='object'&&!Array.isArray(obj.gamification);
   const hasHaptics=typeof obj.haptics==='boolean';
-  const bareRoot=(!hasSnapshot&&!hasSettings&&!hasAudio&&!obj.workouts&&!hasHist&&!hasGam&&!hasDesign&&!hasSnd&&!hasHaptics);
+  const bareRoot=(!hasSnapshot&&!hasSettings&&!hasAudio&&!obj.workouts&&!hasHist&&!hasExt&&!hasGam&&!hasDesign&&!hasSnd&&!hasHaptics);
   const src=(obj.workouts&&typeof obj.workouts==='object'&&!Array.isArray(obj.workouts))
     ?obj.workouts
     :(bareRoot&&Object.values(obj).some(v=>v&&typeof v==='object'&&!Array.isArray(v)&&v.mode)?obj:null);
 
-  if(!hasSnapshot&&!hasSettings&&!hasAudio&&!src&&!hasHist&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics){
+  if(!hasSnapshot&&!hasSettings&&!hasAudio&&!src&&!hasHist&&!hasExt&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics){
     throw new Error('Keine gültigen EMOM-Pro-Backup-Daten erkannt');
   }
 
@@ -7188,7 +8134,7 @@ function parseBackupPayload(rawText){
     if(!validEntries.length)throw new Error('Backup enthält keine gültigen Speicher-Einträge');
   }
 
-  return {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasDesign,hasSnd,hasGam,hasHaptics,validEntries};
+  return {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasDesign,hasSnd,hasGam,hasHaptics,validEntries};
 }
 
 function formatBackupDate(rawIso){
@@ -7203,7 +8149,7 @@ function formatBackupDate(rawIso){
 }
 
 function extractBackupPreview(parsed,fileName){
-  const {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasDesign,hasGam,validEntries}=parsed;
+  const {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasDesign,hasGam,validEntries}=parsed;
   const entryMap=hasSnapshot?new Map(validEntries):null;
   const readJson=k=>{
     if(!entryMap||!entryMap.has(k))return null;
@@ -7252,6 +8198,11 @@ function extractBackupPreview(parsed,fileName){
   if(Array.isArray(hArr)){
     histCount=hArr.filter(h=>h&&typeof h==='object'&&h.dateISO).length;
   }
+  let extCount=null;
+  const eArr=hasSnapshot?(readJson(EXT_ACT_KEY)||(hasExt?obj.externalActivities:null)):(hasExt?obj.externalActivities:null);
+  if(Array.isArray(eArr)){
+    extCount=eArr.map(sanitizeExternalActivity).filter(Boolean).length;
+  }
 
   const snapCfg=hasSnapshot?readJson('cal-timer2'):null;
   const dObj=snapCfg||(hasSettings?obj.settings:(hasDesign?obj.design:null));
@@ -7281,6 +8232,7 @@ function extractBackupPreview(parsed,fileName){
     streakTxt,
     workoutCount,
     histCount,
+    extCount,
     themeLabel,
     accColor,
     audioTxt,
@@ -7304,6 +8256,7 @@ function openImportPreview(parsed,fileName){
   if(info.streakTxt)rows.push(`<div class="gam-row"><small>Streak</small><b>${esc(info.streakTxt)}</b></div>`);
   if(info.workoutCount!==null)rows.push(`<div class="gam-row"><small>Gespeicherte Workouts</small><b>${info.workoutCount}</b></div>`);
   if(info.histCount!==null)rows.push(`<div class="gam-row"><small>Trainingshistorie</small><b>${info.histCount} ${info.histCount===1?'Eintrag':'Einträge'}</b></div>`);
+  if(info.extCount!==null)rows.push(`<div class="gam-row"><small>Externe Aktivitäten</small><b>${info.extCount} ${info.extCount===1?'Eintrag':'Einträge'}</b></div>`);
   if(info.themeLabel||info.accColor){
     const accPart=info.accColor
       ?`<span class="imp-val-acc"><i class="imp-swatch" style="background:${esc(info.accColor)}"></i>${esc(info.themeLabel?`${info.themeLabel} · ${info.accColor}`:info.accColor)}</span>`
@@ -7348,6 +8301,8 @@ function syncBackupUiControls(){
   GamificationEngine.renderStatusBar();
   GamificationEngine.renderAthleteCard();
   renderHistoryCount();
+  renderCalendarSummarySub();
+  renderBackupReminder();
   if(!$('#v-set').hidden)renderSet();
   const pairs=[
     ['svol',Math.round((cfg.vol==null?1:cfg.vol)*100)],
@@ -7363,9 +8318,9 @@ function syncBackupUiControls(){
 
 function applyBackupPayload(parsed){
   try{
-    const {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasDesign,hasGam,hasHaptics,validEntries}=parsed;
+    const {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasDesign,hasGam,hasHaptics,validEntries}=parsed;
     let restoredKeys=0;
-    let count=0,histCount=0,gamImported=false,designApplied=false,audioApplied=false;
+    let count=0,histCount=0,extCount=0,gamImported=false,designApplied=false,audioApplied=false;
 
     if(hasSnapshot){
       try{
@@ -7376,6 +8331,7 @@ function applyBackupPayload(parsed){
 
       let rawCfgFromSnapshot=null;
       let parsedGamFromSnapshot=null;
+      let snapshotHadExt=false;
       for(const [k,v] of validEntries){
         const rawStr=typeof v==='string'?v:JSON.stringify(v);
         try{
@@ -7402,6 +8358,12 @@ function applyBackupPayload(parsed){
               :[];
             histCount=nextH.length;
             localStorage.setItem(k,JSON.stringify(nextH));
+          }else if(k===EXT_ACT_KEY){
+            const rawE=JSON.parse(rawStr);
+            const nextE=Array.isArray(rawE)?rawE.map(sanitizeExternalActivity).filter(Boolean):[];
+            saveExternalActivities(nextE);
+            extCount=nextE.length;
+            snapshotHadExt=true;
           }else if(k===GamificationEngine.STORAGE_KEY){
             parsedGamFromSnapshot=JSON.parse(rawStr);
           }else{
@@ -7412,6 +8374,11 @@ function applyBackupPayload(parsed){
           localStorage.setItem(k,rawStr);
           restoredKeys++;
         }
+      }
+      if(!snapshotHadExt&&hasExt){
+        const nextE=obj.externalActivities.map(sanitizeExternalActivity).filter(Boolean);
+        saveExternalActivities(nextE);
+        extCount=nextE.length;
       }
 
       let mergedCfg=Object.assign({},DEF());
@@ -7456,10 +8423,11 @@ function applyBackupPayload(parsed){
       }else if(hasGam){
         GamificationEngine.replaceState(obj.gamification);
         gamImported=true;
-      }else if(hasHist){
+      }else if(hasHist||hasExt){
         GamificationEngine.importState(null,loadHistory());
         gamImported=true;
       }
+      if(extCount>0)GamificationEngine.recalculateStreakFromSources();
 
       try{
         localStorage.setItem('cal-v0113-ui','1');
@@ -7526,15 +8494,33 @@ function applyBackupPayload(parsed){
         }
         if(histCount)saveHistory(cur.sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO)));
       }
-      if(hasGam||hasHist){
+      if(hasExt){
+        const curE=loadExternalActivities();
+        const seenEIds=new Set(curE.map(x=>x.id).filter(Boolean));
+        const seenEKeys=new Set(curE.map(x=>`${x.date}|${x.type}|${x.durationMin}|${x.note}`));
+        for(const rawItem of obj.externalActivities){
+          const entry=sanitizeExternalActivity(rawItem);
+          if(!entry)continue;
+          const ek=`${entry.date}|${entry.type}|${entry.durationMin}|${entry.note}`;
+          if(seenEIds.has(entry.id)||seenEKeys.has(ek))continue;
+          curE.push(entry);
+          seenEIds.add(entry.id);
+          seenEKeys.add(ek);
+          extCount++;
+        }
+        if(extCount)saveExternalActivities(curE);
+      }
+      if(hasGam||hasHist||extCount){
         const allHist=loadHistory();
         const st=GamificationEngine.importState(hasGam?obj.gamification:null,allHist);
         if(st)gamImported=true;
+        if(extCount>0||loadExternalActivities().length>0)GamificationEngine.recalculateStreakFromSources();
       }
       save();
       saveW();
     }
 
+    markBackupSynced();
     syncBackupUiControls();
     triggerHaptic('success');
 
@@ -7543,6 +8529,7 @@ function applyBackupPayload(parsed){
       :[
         count?`${count} Workout${count===1?'':'s'}`:'',
         histCount?`${histCount} Historieneintrag${histCount===1?'':'e'}`:'',
+        extCount?`${extCount} externe Aktivität${extCount===1?'':'en'}`:'',
         gamImported?'XP & Streak':'',
         audioApplied?'Ton & Pegel':'',
         designApplied?'Design & Akzentfarbe':''
@@ -8141,6 +9128,8 @@ loadVoices();
 applyTheme();
 GamificationEngine.renderStatusBar();
 GamificationEngine.renderAthleteCard();
+renderCalendarSummarySub();
+renderBackupReminder();
 render();
 (function(){
   const ALLOW_SEL='input, textarea, select, [contenteditable="true"], [data-allow-copy="true"]';
