@@ -153,6 +153,7 @@ main#setup{
   z-index:1;
 }
 #v-train,#v-work{padding-top:10px}
+#v-train[hidden]{display:block;height:0;min-height:0;max-height:0;padding:0;margin:0;border:0;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none}
 
 /* Top Navigation – dauerhaft fixiert über alle 3 Ansichten */
 #nav{
@@ -368,12 +369,12 @@ main#setup{
 }
 .hero-art .hero-ring{
   transform-box:view-box;
-  transform-origin:center;
+  transform-origin:50% 50%;
   will-change:transform;
 }
-.hero-art .hero-ring-outer{animation:hero-spin 45s linear infinite}
-.hero-art .hero-ring-mid{animation:hero-spin 60s linear infinite}
-.hero-art .hero-ring-inner{animation:hero-spin 30s linear infinite reverse}
+.hero-art .hero-ring-outer{animation:hero-spin 45s linear infinite both}
+.hero-art .hero-ring-mid{animation:hero-spin 60s linear infinite both}
+.hero-art .hero-ring-inner{animation:hero-spin 30s linear infinite reverse both}
 @media (prefers-reduced-motion:reduce){
   .hero-art .hero-ring{animation:none;will-change:auto}
 }
