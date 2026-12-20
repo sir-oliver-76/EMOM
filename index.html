@@ -1001,6 +1001,336 @@ button.wdel svg{width:16px;height:16px}
 }
 .hist-entry-txt b{font-size:1rem;font-weight:800;line-height:1.2;color:var(--fg)}
 .hist-entry-txt small{font-size:.78rem;font-weight:700;color:var(--mut)}
+.ach-card{
+  margin-top:10px;
+  border-radius:18px;
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+  background:var(--card);
+  overflow:hidden;
+}
+.ach-sum{
+  list-style:none;
+  width:100%;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  cursor:pointer;
+  color:var(--fg);
+}
+.ach-sum::-webkit-details-marker{display:none}
+.ach-sum:active{transform:scale(.99)}
+.ach-card[open] .ach-sum .chev{transform:rotate(135deg)}
+.ach-sum-new{
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:.68rem;
+  font-weight:800;
+  background:color-mix(in srgb,var(--acc) 16%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 36%,transparent);
+  color:var(--acc);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.ach-sum-new[hidden]{display:none}
+.ach-body{
+  padding:0 14px 14px;
+  border-top:1px solid color-mix(in srgb,var(--fg) 7%,transparent);
+}
+.ach-sec-hd{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:12px 0 8px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.ach-ch-list{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.ach-ch-item{
+  padding:10px 11px;
+  border-radius:13px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);
+}
+.ach-ch-item.done{
+  border-color:color-mix(in srgb,var(--acc) 48%,transparent);
+}
+.ach-ch-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:.83rem;
+  font-weight:800;
+  color:var(--fg);
+}
+.ach-ch-xp{
+  flex-shrink:0;
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--acc);
+  white-space:nowrap;
+}
+.ach-ch-sub{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:3px;
+  font-size:.73rem;
+  font-weight:600;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+.ach-pbar{
+  height:5px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--fg) 10%,transparent);
+  overflow:hidden;
+  margin-top:7px;
+}
+.ach-pfill{
+  height:100%;
+  border-radius:999px;
+  background:var(--acc);
+  transition:width .25s ease;
+}
+.ach-ch-item:not(.done) .ach-pfill,.ach-item.locked .ach-pfill{
+  background:color-mix(in srgb,var(--acc) 58%,var(--mut));
+}
+.ach-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+@media (max-width:360px){
+  .ach-grid{grid-template-columns:1fr}
+}
+.ach-item{
+  width:100%;
+  padding:11px 10px 10px;
+  border-radius:13px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+  min-width:0;
+  text-align:left;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:transform .12s ease,border-color .15s ease;
+}
+.ach-item:active{transform:scale(.98)}
+.ach-item.locked{opacity:.76}
+.ach-item.unlocked{
+  border-color:color-mix(in srgb,var(--acc) 48%,transparent);
+}
+.ach-itop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+}
+.ach-tier{
+  font-size:.63rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.ach-item.unlocked .ach-tier{color:var(--acc)}
+.ach-new{
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:.61rem;
+  font-weight:800;
+  background:color-mix(in srgb,var(--acc) 16%,transparent);
+  color:var(--acc);
+  white-space:nowrap;
+}
+.ach-crest{
+  width:42px;
+  height:42px;
+  margin:2px auto;
+  display:grid;
+  place-items:center;
+  color:var(--acc);
+  flex-shrink:0;
+}
+.ach-crest svg{
+  width:40px;
+  height:40px;
+  display:block;
+}
+.ach-item.locked .ach-crest{
+  color:var(--mut);
+  filter:grayscale(1);
+  opacity:.62;
+}
+.ach-ititle{
+  font-size:.81rem;
+  font-weight:800;
+  color:var(--fg);
+  line-height:1.2;
+}
+.ach-idesc{
+  font-size:.71rem;
+  font-weight:600;
+  color:var(--mut);
+  line-height:1.3;
+}
+.ach-iprog{
+  margin-top:auto;
+  padding-top:3px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:.69rem;
+  font-weight:700;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+.ach-iprog .ach-pbar{flex:1;margin-top:0;height:4px}
+.ach-modal-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:4px 4px 2px;
+}
+.ach-modal-stage{
+  width:154px;
+  height:154px;
+  border-radius:28px;
+  display:grid;
+  place-items:center;
+  margin:2px auto 12px;
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--acc) 12%,var(--card2)),var(--card2) 78%);
+  border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);
+}
+.ach-modal-stage.locked{
+  background:var(--card2);
+  border-color:color-mix(in srgb,var(--fg) 10%,transparent);
+}
+.ach-modal-crest{
+  width:132px;
+  height:132px;
+  display:grid;
+  place-items:center;
+  color:var(--acc);
+}
+.ach-modal-crest svg{
+  width:132px;
+  height:132px;
+  display:block;
+}
+.ach-modal-stage.locked .ach-modal-crest{
+  color:var(--mut);
+  filter:grayscale(1);
+  opacity:.64;
+}
+.ach-modal-tier{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--acc);
+  background:color-mix(in srgb,var(--acc) 12%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);
+}
+.ach-modal-tier.locked{
+  color:var(--mut);
+  background:var(--card2);
+  border-color:color-mix(in srgb,var(--fg) 12%,transparent);
+}
+.ach-modal-title{
+  margin:9px 0 5px;
+  font-size:1.18rem;
+  font-weight:900;
+  color:var(--fg);
+  line-height:1.2;
+}
+.ach-modal-desc{
+  margin:0;
+  max-width:30ch;
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--mut);
+  line-height:1.4;
+}
+.ach-modal-box{
+  margin:14px 0 12px;
+  padding:12px 14px;
+  border-radius:14px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+}
+.ach-modal-box.unlocked{
+  border-color:color-mix(in srgb,var(--acc) 38%,transparent);
+}
+.ach-modal-stat{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+.ach-modal-stat b{
+  color:var(--fg);
+  font-weight:800;
+}
+.ach-modal-box.unlocked .ach-modal-stat b{
+  color:var(--acc);
+}
+.ach-modal-box .ach-pbar{
+  height:7px;
+  margin-top:9px;
+}
+.inf-rules{
+  margin-top:12px;
+  padding:13px 14px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+}
+.inf-rules-hd{
+  font-size:.84rem;
+  font-weight:800;
+  color:var(--fg);
+  margin-bottom:8px;
+}
+.inf-rules-list{
+  margin:0;
+  padding-left:17px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  font-size:.8rem;
+  line-height:1.42;
+  color:var(--mut);
+}
+.inf-rules-list b{color:var(--fg)}
 
 /* Picker Sheet – rahmenlos */
 #pick{
@@ -2217,8 +2547,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   .ath-foot-r{font-size:.69rem}
 }
 
-/* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal & Import Preview Modal */
-#gam-modal,#rank-modal,#hist-modal,#stat-modal,#cal-modal,#ext-modal,#imp-modal{
+/* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal, Achievements Modal & Import Preview Modal */
+#gam-modal,#rank-modal,#hist-modal,#stat-modal,#cal-modal,#ach-modal,#ext-modal,#imp-modal{
   position:fixed;
   inset:0;
   z-index:10030;
@@ -2233,10 +2563,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 #hist-modal{z-index:10035}
 #stat-modal{z-index:10036}
 #cal-modal{z-index:10037}
+#ach-modal{z-index:10038}
 #ext-modal{z-index:10039}
 #rank-modal{z-index:10040}
 #imp-modal{z-index:10042}
-#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ext-modal[hidden],#imp-modal[hidden]{display:none}
+#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ach-modal[hidden],#ext-modal[hidden],#imp-modal[hidden]{display:none}
 .imp-file{
   display:inline-block;
   max-width:100%;
@@ -3427,9 +3758,15 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Light Theme: gedämpfte Kontraste, dezente Borders & klare Wappen-Lesbarkeit */
-:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item){
+:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.inf-rules,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item){
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+:root[data-theme="light"] .ach-item.unlocked,
+:root[data-theme="light"] .ach-ch-item.done,
+:root[data-theme="light"] .ach-modal-box.unlocked,
+:root[data-theme="light"] .ach-modal-stage:not(.locked){
+  border-color:color-mix(in srgb,var(--acc-ink) 45%,var(--border));
 }
 :root[data-theme="light"] .gam-bar{
   background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,var(--card)),var(--card) 72%);
@@ -3469,7 +3806,15 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 :root[data-theme="light"] .gam-rank-badge,
 :root[data-theme="light"] .gam-row.pos b,
 :root[data-theme="light"] .gam-row.tot b,
-:root[data-theme="light"] .io-badge{
+:root[data-theme="light"] .io-badge,
+:root[data-theme="light"] .ach-sum-new,
+:root[data-theme="light"] .ach-ch-xp,
+:root[data-theme="light"] .ach-item.unlocked .ach-tier,
+:root[data-theme="light"] .ach-item.unlocked .ach-crest,
+:root[data-theme="light"] .ach-modal-stage:not(.locked) .ach-modal-crest,
+:root[data-theme="light"] .ach-modal-tier:not(.locked),
+:root[data-theme="light"] .ach-modal-box.unlocked .ach-modal-stat b,
+:root[data-theme="light"] .ach-new{
   color:var(--acc-ink);
 }
 :root[data-theme="light"] .gam-sheet{
@@ -3769,6 +4114,21 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <i class="chev" aria-hidden="true"></i>
     </button>
 
+    <details class="ach-card" id="ach-card">
+      <summary class="ach-sum">
+        <span class="hist-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>
+        </span>
+        <span class="hist-entry-txt">
+          <b>Erfolge</b>
+          <small id="ach-sub">Challenges &amp; Auszeichnungen</small>
+        </span>
+        <span class="ach-sum-new" id="ach-new-badge" hidden>Neu</span>
+        <i class="chev" aria-hidden="true"></i>
+      </summary>
+      <div class="ach-body" id="ach-body"></div>
+    </details>
+
     <section class="card" id="backup-card" style="margin-top:12px">
       <div class="io-head">
         <div class="exh">Fortschritt &amp; Daten sichern</div>
@@ -3844,6 +4204,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 
 <div id="cal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cal-mtitle">
   <div class="gam-sheet" id="cal-msheet"></div>
+</div>
+
+<div id="ach-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ach-mtitle">
+  <div class="gam-sheet" id="ach-msheet"></div>
 </div>
 
 <div id="ext-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ext-mtitle">
@@ -6262,6 +6626,19 @@ const GamificationEngine=(()=>{
     return st;
   }
 
+  function awardChallengeBonusXp(amount){
+    const add=Math.max(0,Math.min(100,Math.round(Number(amount)||0)));
+    if(!add)return null;
+    const st=load();
+    const prev=calcLevelInfo(st.totalXp);
+    st.totalXp+=add;
+    st.stats.totalXpEarned=(st.stats.totalXpEarned||0)+add;
+    const next=calcLevelInfo(st.totalXp);
+    st.level=next.level;
+    persist(st);
+    return {added:add,prevLevelInfo:prev,nextLevelInfo:next};
+  }
+
   return {
     RANKS,
     STORAGE_KEY,
@@ -6272,6 +6649,7 @@ const GamificationEngine=(()=>{
     importState,
     replaceState,
     recalculateStreakFromSources,
+    awardChallengeBonusXp,
     xpForNextLevel,
     calcLevelInfo,
     getRank,
@@ -6550,9 +6928,11 @@ function finish(){
   }finally{
     _workoutFinishBumpLock=false;
   }
+  if(typeof evaluateAchievementsAndChallenges==='function')evaluateAchievementsAndChallenges({awardBonus:true});
   GamificationEngine.renderStatusBar();
   GamificationEngine.renderAthleteCard();
   renderCalendarSummarySub();
+  renderAchievementsCard();
   renderBackupReminder();
   const notFulfilled=gamResult.xpStatus==='too_short'||gamResult.xpStatus==='incomplete_zero';
   $('#run').className='done';
@@ -6707,7 +7087,7 @@ function showView(v){
   for(const k of ['train','work','set'])$('#v-'+k).hidden=k!==v;
   document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-current',b.dataset.view===v?'page':'false');});
   if(v==='train'){pickWorkoutTip(true);render();GamificationEngine.renderStatusBar();}
-  if(v==='work'){GamificationEngine.renderAthleteCard();wRender();renderHistoryCount();renderCalendarSummarySub();renderBackupReminder();}
+  if(v==='work'){GamificationEngine.renderAthleteCard();wRender();renderHistoryCount();renderCalendarSummarySub();renderAchievementsCard();renderBackupReminder();}
   if(v==='set'){sp.page='main';renderSet();}
   resetMainScroll();
 }
@@ -6804,9 +7184,403 @@ function syncExternalActivityImpact(){
   GamificationEngine.renderStatusBar();
   GamificationEngine.renderAthleteCard();
   renderCalendarSummarySub();
+  reconcileAchievementsWithHistory({awardBonus:false});
+  renderAchievementsCard();
   renderBackupReminder();
   const cm=$('#cal-modal');
   if(cm&&!cm.hidden)renderCalendarModal();
+}
+const ACH_UNLOCKED_KEY='emom_achievements_unlocked';
+const ACH_DEFS=[
+  {id:'sess_1',tier:'Basis',title:'Erster Start',desc:'1 App-Workout abschließen',metric:'sessions',target:1},
+  {id:'sess_10',tier:'Fortgeschritten',title:'Im Rhythmus',desc:'10 App-Workouts abschließen',metric:'sessions',target:10},
+  {id:'sess_50',tier:'Meister',title:'Dauerbrenner',desc:'50 App-Workouts abschließen',metric:'sessions',target:50},
+  {id:'sess_100',tier:'Meister',title:'Zenturio',desc:'100 App-Workouts abschließen',metric:'sessions',target:100},
+  {id:'streak_3',tier:'Basis',title:'Dreier-Serie',desc:'3 Tage Streak erreichen',metric:'streak',target:3},
+  {id:'streak_7',tier:'Fortgeschritten',title:'Wochen-Serie',desc:'7 Tage Streak erreichen',metric:'streak',target:7},
+  {id:'streak_30',tier:'Meister',title:'Monats-Serie',desc:'30 Tage Streak erreichen',metric:'streak',target:30},
+  {id:'min_60',tier:'Basis',title:'Erste Stunde',desc:'60 Min. App-Training gesamt',metric:'minutes',target:60},
+  {id:'min_300',tier:'Fortgeschritten',title:'Ausdauer-Motor',desc:'300 Min. App-Training gesamt',metric:'minutes',target:300},
+  {id:'min_1500',tier:'Meister',title:'Volumen-Meister',desc:'1.500 Min. App-Training gesamt',metric:'minutes',target:1500},
+  {id:'modes_2',tier:'Basis',title:'Abwechslung',desc:'2 Timer-Modi abschließen',metric:'modes',target:2},
+  {id:'modes_3',tier:'Fortgeschritten',title:'Allrounder',desc:'EMOM, Intervall & AMRAP testen',metric:'modes',target:3},
+  {id:'sec_early',tier:'Geheim',secret:true,title:'Frühaufsteher',desc:'Vor 07:30 Uhr ein App-Workout beendet',metric:'early',target:1},
+  {id:'sec_double',tier:'Geheim',secret:true,title:'Doppelschicht',desc:'2 App-Workouts am selben Kalendertag',metric:'doubleDay',target:2}
+];
+function sanitizeAchievementsState(raw){
+  const out={unlocked:{},seen:{},challenges:{}};
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+  if(raw.unlocked&&typeof raw.unlocked==='object'&&!Array.isArray(raw.unlocked)){
+    for(const [k,v] of Object.entries(raw.unlocked)){
+      if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+      if(typeof v==='string'&&v)out.unlocked[k]=v;
+    }
+  }
+  if(raw.seen&&typeof raw.seen==='object'&&!Array.isArray(raw.seen)){
+    for(const [k,v] of Object.entries(raw.seen)){
+      if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+      if(v)out.seen[k]=true;
+    }
+  }
+  if(raw.challenges&&typeof raw.challenges==='object'&&!Array.isArray(raw.challenges)){
+    for(const [k,v] of Object.entries(raw.challenges)){
+      if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+      if(v&&typeof v==='object'){
+        const xp=Math.max(0,Math.min(100,Math.round(Number(v.xp)||0)));
+        const at=typeof v.at==='string'&&v.at?v.at:new Date().toISOString();
+        out.challenges[k]={xp,at};
+      }
+    }
+  }
+  return out;
+}
+function loadAchievementsState(){
+  try{
+    return sanitizeAchievementsState(JSON.parse(localStorage.getItem(ACH_UNLOCKED_KEY)||'null'));
+  }catch(e){return sanitizeAchievementsState(null);}
+}
+function saveAchievementsState(st){
+  const clean=sanitizeAchievementsState(st);
+  try{localStorage.setItem(ACH_UNLOCKED_KEY,JSON.stringify(clean));}catch(e){}
+  return clean;
+}
+function localWeekStartKey(now=Date.now()){
+  const d=now instanceof Date?new Date(now.getTime()):new Date(now);
+  const dow=(d.getDay()+6)%7;
+  const mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow);
+  return toLocalDayKey(mon.getTime());
+}
+function isValidAppSession(h){
+  if(!h||!h.dateISO||h.mode==='rest')return false;
+  if(h.xpStatus==='too_short'||h.xpStatus==='incomplete_zero')return false;
+  return (Number(h.durationSec)||0)>0;
+}
+function computeAchievementsMetrics(now=Date.now()){
+  const hist=loadHistory().filter(isValidAppSession);
+  const todayKey=toLocalDayKey(now);
+  const weekStart=localWeekStartKey(now);
+  const weekIdx=Math.abs(Math.floor(diffLocalDays(weekStart,'2026-01-05')/7));
+  const gam=GamificationEngine.load();
+  const sv=GamificationEngine.getStreakView?GamificationEngine.getStreakView(gam,now):null;
+  const bestStreak=Math.max(0,Number(gam.streak&&gam.streak.best)||0,Number(gam.streak&&gam.streak.current)||0,sv?Number(sv.active)||0:0);
+
+  let totalSec=0,weekSessions=0,weekSec=0,todaySec=0,earlyHit=0,maxPerDay=0;
+  const modesSet=new Set();
+  const dayCounts=new Map();
+
+  for(const h of hist){
+    const sec=Math.max(0,Number(h.durationSec)||0);
+    totalSec+=sec;
+    if(h.mode==='emom'||h.mode==='tab'||h.mode==='amrap')modesSet.add(h.mode);
+    const dk=toLocalDayKey(h.dateISO);
+    if(dk){
+      const c=(dayCounts.get(dk)||0)+1;
+      dayCounts.set(dk,c);
+      if(c>maxPerDay)maxPerDay=c;
+      if(dk===todayKey)todaySec+=sec;
+      if(dk>=weekStart&&dk<=todayKey){
+        weekSessions++;
+        weekSec+=sec;
+      }
+    }
+    const dt=new Date(h.dateISO);
+    if(!Number.isNaN(dt.getTime())){
+      const minsOfDay=dt.getHours()*60+dt.getMinutes();
+      if(minsOfDay<7*60+30)earlyHit=1;
+    }
+  }
+
+  const weekGoal=(weekIdx%2===0)
+    ?{id:'W:'+weekStart,kind:'Wochen-Challenge',title:'3 App-Einheiten diese Woche',current:weekSessions,target:3,unit:'Einheiten',xp:75}
+    :{id:'W:'+weekStart,kind:'Wochen-Challenge',title:'90 Min. App-Training diese Woche',current:Math.floor(weekSec/60),target:90,unit:'Min.',xp:75};
+  const dailyGoal={id:'D:'+todayKey,kind:'Tages-Impuls',title:'15 Min. Timer-Training heute',current:Math.floor(todaySec/60),target:15,unit:'Min.',xp:25};
+
+  return {
+    sessions:hist.length,
+    minutes:Math.floor(totalSec/60),
+    streak:bestStreak,
+    modes:modesSet.size,
+    early:earlyHit,
+    doubleDay:maxPerDay,
+    challenges:[weekGoal,dailyGoal]
+  };
+}
+function getAchievementCategoryLabel(def){
+  if(!def)return 'Auszeichnung';
+  if(def.secret)return 'Geheim';
+  if(def.metric==='sessions')return 'Meilensteine';
+  if(def.metric==='streak')return 'Konstanz';
+  if(def.metric==='minutes')return 'Volumen';
+  if(def.metric==='modes')return 'Vielfalt';
+  return 'Auszeichnung';
+}
+function getAchievementCrestSvg(def,unlocked,sizePx=40){
+  const sz=Math.max(24,Math.round(Number(sizePx)||40));
+  const tier=def&&def.tier?def.tier:'Basis';
+  const effectiveTier=(def&&def.secret&&unlocked)?'Fortgeschritten':tier;
+  const fillOp=effectiveTier==='Meister'?'.17':(effectiveTier==='Fortgeschritten'?'.10':'.03');
+  const outerSw=effectiveTier==='Meister'?'2.25':'2.05';
+
+  // Secret locked crest: quiet dashed shield/seal outline with centered "?"
+  if(def&&def.secret&&!unlocked){
+    return `<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 5 L39 11 V23 C39 33 32.2 39.8 24 43 C15.8 39.8 9 33 9 23 V11 Z" fill="currentColor" fill-opacity=".03" stroke-width="1.9" stroke-dasharray="3.2 2.8"/>
+      <path d="M24 10.5 L34.5 14.8 V22.8 C34.5 30 29.7 35 24 37.6 C18.3 35 13.5 30 13.5 22.8 V14.8 Z" stroke-width="1.15" stroke-opacity=".42"/>
+      <path d="M20.8 19.6 C20.8 17.5 22.3 16.2 24.2 16.2 C26.2 16.2 27.6 17.4 27.6 19.3 C27.6 21.1 25.9 21.8 24.7 22.8 C24.1 23.3 24 23.9 24 25.1" stroke-width="2.1"/>
+      <circle cx="24" cy="29.4" r="1.25" fill="currentColor" stroke="none"/>
+    </svg>`;
+  }
+
+  let baseShape='';
+  let innerFrame='';
+  let meisterHighlight='';
+  let emblem='';
+  const m=def?def.metric:'sessions';
+
+  if(m==='sessions'||m==='early'||m==='doubleDay'){
+    // Shield crest (Schild-Wappen)
+    baseShape=`<path d="M24 4.5 L40 10.6 V22.8 C40 33.4 32.7 40.5 24 43.8 C15.3 40.5 8 33.4 8 22.8 V10.6 Z" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
+    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
+      innerFrame=`<path d="M24 9 L35.8 13.6 V22.6 C35.8 30.8 30.3 36.4 24 39.2 C17.7 36.4 12.2 30.8 12.2 22.6 V13.6 Z" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
+    }
+    if(effectiveTier==='Meister'){
+      meisterHighlight=`<line x1="24" y1="9.2" x2="24" y2="14.5" stroke-width="1.2" stroke-opacity=".55"/><line x1="24" y1="34" x2="24" y2="39" stroke-width="1.2" stroke-opacity=".55"/><line x1="12.5" y1="16.5" x2="15.8" y2="18.2" stroke-width="1.15" stroke-opacity=".45"/><line x1="35.5" y1="16.5" x2="32.2" y2="18.2" stroke-width="1.15" stroke-opacity=".45"/>`;
+    }
+    if(def&&def.id==='sess_1'){
+      emblem=`<path d="M18.5 25 L24 19.5 L29.5 25" stroke-width="2.1"/><circle cx="24" cy="29.2" r="1.4" fill="currentColor" stroke="none"/>`;
+    }else if(def&&def.id==='sess_10'){
+      emblem=`<path d="M18.2 23.2 L24 17.6 L29.8 23.2" stroke-width="2"/><path d="M18.2 29.2 L24 23.6 L29.8 29.2" stroke-width="2"/>`;
+    }else if(def&&def.id==='sess_50'){
+      emblem=`<polygon points="24,16.8 30.2,23.5 24,30.2 17.8,23.5" fill="currentColor" fill-opacity=".22" stroke-width="1.85"/><path d="M17.8 31.4 L24 26.8 L30.2 31.4" stroke-width="1.65"/>`;
+    }else if(def&&def.id==='sess_100'){
+      emblem=`<polygon points="24,15.5 31,23 24,31 17,23" fill="currentColor" fill-opacity=".26" stroke-width="1.85"/><polygon points="24,20 27,23 24,26.4 21,23" fill="currentColor" stroke="none"/><path d="M18 16.5 L24 13 L30 16.5" stroke-width="1.5"/>`;
+    }else if(m==='early'){
+      // Sunrise horizon inside shield
+      emblem=`<line x1="15.5" y1="28" x2="32.5" y2="28" stroke-width="1.8"/><path d="M18.8 28 A5.2 5.2 0 0 1 29.2 28" fill="currentColor" fill-opacity=".22" stroke-width="1.8"/><line x1="24" y1="17.2" x2="24" y2="20" stroke-width="1.65"/><line x1="18.2" y1="19.8" x2="20" y2="21.6" stroke-width="1.55"/><line x1="29.8" y1="19.8" x2="28" y2="21.6" stroke-width="1.55"/>`;
+    }else{
+      // Double day twin chevron bars
+      emblem=`<path d="M17.5 22.8 L24 17.2 L30.5 22.8" stroke-width="2"/><path d="M17.5 29.4 L24 23.8 L30.5 29.4" stroke-width="2"/>`;
+    }
+  }else if(m==='streak'){
+    // Hexagon crest (Hexagon-Wappen)
+    baseShape=`<polygon points="24,4.5 40.9,14.2 40.9,33.8 24,43.5 7.1,33.8 7.1,14.2" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
+    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
+      innerFrame=`<polygon points="24,9.2 36.8,16.6 36.8,31.4 24,38.8 11.2,31.4 11.2,16.6" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
+    }
+    if(effectiveTier==='Meister'){
+      meisterHighlight=`<line x1="24" y1="4.8" x2="24" y2="9.2" stroke-width="1.2" stroke-opacity=".55"/><line x1="24" y1="38.8" x2="24" y2="43.2" stroke-width="1.2" stroke-opacity=".55"/><line x1="7.4" y1="14.4" x2="11.2" y2="16.6" stroke-width="1.15" stroke-opacity=".45"/><line x1="40.6" y1="14.4" x2="36.8" y2="16.6" stroke-width="1.15" stroke-opacity=".45"/><line x1="7.4" y1="33.6" x2="11.2" y2="31.4" stroke-width="1.15" stroke-opacity=".45"/><line x1="40.6" y1="33.6" x2="36.8" y2="31.4" stroke-width="1.15" stroke-opacity=".45"/>`;
+    }
+    if(def&&def.id==='streak_3'){
+      emblem=`<circle cx="24" cy="18.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="27.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="29" cy="27.2" r="1.8" fill="currentColor" stroke="none"/><polygon points="24,18.2 29,27.2 19,27.2" stroke-width="1.65"/>`;
+    }else if(def&&def.id==='streak_7'){
+      emblem=`<polygon points="24,15.5 31.4,19.8 31.4,28.2 24,32.5 16.6,28.2 16.6,19.8" fill="currentColor" fill-opacity=".18" stroke-width="1.7"/><circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/>`;
+    }else{
+      emblem=`<polygon points="24,14.5 32.2,19.2 32.2,28.8 24,33.5 15.8,28.8 15.8,19.2" fill="currentColor" fill-opacity=".22" stroke-width="1.7"/><line x1="24" y1="14.5" x2="24" y2="33.5" stroke-width="1.2" stroke-opacity=".6"/><line x1="15.8" y1="19.2" x2="32.2" y2="28.8" stroke-width="1.2" stroke-opacity=".6"/><line x1="32.2" y1="19.2" x2="15.8" y2="28.8" stroke-width="1.2" stroke-opacity=".6"/><circle cx="24" cy="24" r="2.3" fill="currentColor" stroke="none"/>`;
+    }
+  }else if(m==='minutes'){
+    // Round Seal crest (Rundes Siegel-Wappen)
+    baseShape=`<circle cx="24" cy="24" r="19" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
+    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
+      innerFrame=`<circle cx="24" cy="24" r="14.8" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
+    }
+    if(effectiveTier==='Meister'){
+      meisterHighlight=`<line x1="24" y1="5.3" x2="24" y2="8.8" stroke-width="1.4" stroke-opacity=".6"/><line x1="24" y1="39.2" x2="24" y2="42.7" stroke-width="1.4" stroke-opacity=".6"/><line x1="5.3" y1="24" x2="8.8" y2="24" stroke-width="1.4" stroke-opacity=".6"/><line x1="39.2" y1="24" x2="42.7" y2="24" stroke-width="1.4" stroke-opacity=".6"/>`;
+    }
+    if(def&&def.id==='min_60'){
+      emblem=`<circle cx="24" cy="24" r="8.2" stroke-width="1.55" stroke-opacity=".75"/><path d="M24 19.2 V24 L27.6 26" stroke-width="1.9"/>`;
+    }else if(def&&def.id==='min_300'){
+      emblem=`<circle cx="24" cy="24" r="9" stroke-width="1.55" stroke-opacity=".8"/><path d="M24 16.5 A7.5 7.5 0 1 1 17.5 27.8" stroke-width="1.9"/><path d="M24 19.4 V24 L27.8 25.5" stroke-width="1.85"/>`;
+    }else{
+      emblem=`<circle cx="24" cy="24" r="9.4" fill="currentColor" fill-opacity=".2" stroke-width="1.65"/><polygon points="24,16.8 26.2,21.8 31.2,24 26.2,26.2 24,31.2 21.8,26.2 16.8,24 21.8,21.8" fill="currentColor" fill-opacity=".35" stroke-width="1.3"/>`;
+    }
+  }else{
+    // Diamond / Rhombus crest (Rauten-/Diamant-Wappen)
+    baseShape=`<polygon points="24,3.8 43.2,24 24,44.2 4.8,24" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
+    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
+      innerFrame=`<polygon points="24,9.2 38,24 24,38.8 10,24" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
+    }
+    if(effectiveTier==='Meister'){
+      meisterHighlight=`<line x1="24" y1="4.2" x2="24" y2="9.2" stroke-width="1.2" stroke-opacity=".55"/><line x1="24" y1="38.8" x2="24" y2="43.8" stroke-width="1.2" stroke-opacity=".55"/>`;
+    }
+    if(def&&def.id==='modes_2'){
+      emblem=`<polygon points="24,16.2 30.8,24 24,31.8 17.2,24" stroke-width="1.8"/><line x1="24" y1="16.2" x2="24" y2="31.8" stroke-width="1.5"/>`;
+    }else{
+      emblem=`<polygon points="24,15.6 31.8,28.4 16.2,28.4" fill="currentColor" fill-opacity=".2" stroke-width="1.8"/><circle cx="24" cy="24" r="1.7" fill="currentColor" stroke="none"/>`;
+    }
+  }
+
+  return `<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${baseShape}${innerFrame}${meisterHighlight}${emblem}</svg>`;
+}
+function fmtAchUnlockDate(iso){
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime()))return '';
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+}
+function markAchievementSeen(achId){
+  if(!achId)return false;
+  const st=loadAchievementsState();
+  if(!st.unlocked[achId]||st.seen[achId])return false;
+  st.seen[achId]=true;
+  saveAchievementsState(st);
+  return true;
+}
+function openAchievementModal(achId){
+  const def=ACH_DEFS.find(d=>d.id===achId);
+  const modal=$('#ach-modal'),sheet=$('#ach-msheet');
+  if(!def||!modal||!sheet)return;
+  if(markAchievementSeen(achId))renderAchievementsCard();
+
+  const {metrics:m,state:st}=evaluateAchievementsAndChallenges({awardBonus:false,reconcile:false});
+  const unlocked=Boolean(st.unlocked[def.id]);
+  const unlockIso=st.unlocked[def.id]||'';
+  const cur=unlocked?def.target:Math.min(def.target,Math.max(0,Number(m[def.metric])||0));
+  const pct=Math.min(100,Math.round((cur/def.target)*100));
+
+  const title=(def.secret&&!unlocked)?'Geheime Auszeichnung':def.title;
+  const desc=(def.secret&&!unlocked)
+    ?'Durch reguläres App-Training entdecken. Die genaue Bedingung bleibt bis zur Freischaltung verborgen.'
+    :def.desc;
+  const catLbl=getAchievementCategoryLabel(def);
+  const crestSvg=getAchievementCrestSvg(def,unlocked,132);
+  const unlockDate=unlocked?fmtAchUnlockDate(unlockIso):'';
+
+  const statusBoxHtml=unlocked
+    ?`<div class="ach-modal-box unlocked">
+        <div class="ach-modal-stat">
+          <span>Status</span>
+          <b>${esc(unlockDate?`Freigeschaltet am ${unlockDate}`:'Freigeschaltet')}</b>
+        </div>
+      </div>`
+    :`<div class="ach-modal-box">
+        <div class="ach-modal-stat">
+          <span>Fortschritt</span>
+          <b>${esc(def.secret?'Noch verborgen':`${cur} / ${def.target}`)}</b>
+        </div>
+        <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
+      </div>`;
+
+  sheet.innerHTML=`
+    <div class="rank-gal-head">
+      <div>
+        <div class="rank-gal-sub">${esc(catLbl)}</div>
+      </div>
+      <button type="button" class="rank-gal-x" id="ach-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="ach-modal-hero">
+      <div class="ach-modal-stage ${unlocked?'unlocked':'locked'}">
+        <div class="ach-modal-crest">${crestSvg}</div>
+      </div>
+      <span class="ach-modal-tier ${unlocked?'unlocked':'locked'}">${esc(def.tier)}</span>
+      <h2 id="ach-mtitle" class="ach-modal-title">${esc(title)}</h2>
+      <p class="ach-modal-desc">${esc(desc)}</p>
+    </div>
+    ${statusBoxHtml}
+    <button type="button" class="gam-btn" id="ach-ok">Schließen</button>`;
+  modal.hidden=false;
+  triggerHaptic('tick');
+}
+function closeAchievementModal(){
+  const modal=$('#ach-modal');
+  if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+}
+function evaluateAchievementsAndChallenges({awardBonus=false,reconcile=false,now=Date.now()}={}){
+  const m=computeAchievementsMetrics(now);
+  const st=loadAchievementsState();
+  const nowIso=new Date(now).toISOString();
+  let bonusXpAwarded=0;
+
+  for(const def of ACH_DEFS){
+    const val=Math.max(0,Number(m[def.metric])||0);
+    const earned=val>=def.target;
+    if(earned){
+      if(!st.unlocked[def.id]){
+        st.unlocked[def.id]=nowIso;
+        if(reconcile)st.seen[def.id]=true;
+      }
+    }else if(reconcile){
+      delete st.unlocked[def.id];
+      delete st.seen[def.id];
+    }
+  }
+
+  for(const ch of m.challenges){
+    const done=ch.current>=ch.target;
+    if(done&&!st.challenges[ch.id]){
+      st.challenges[ch.id]={xp:ch.xp,at:nowIso};
+      if(awardBonus){
+        const res=GamificationEngine.awardChallengeBonusXp(ch.xp);
+        if(res&&res.added)bonusXpAwarded+=res.added;
+      }
+    }
+  }
+
+  saveAchievementsState(st);
+  return {metrics:m,state:st,bonusXpAwarded};
+}
+function reconcileAchievementsWithHistory(opts={}){
+  return evaluateAchievementsAndChallenges({awardBonus:false,reconcile:true,now:opts.now||Date.now()});
+}
+function renderAchievementsCard(now=Date.now()){
+  const sub=$('#ach-sub'),newBadge=$('#ach-new-badge'),body=$('#ach-body');
+  if(!sub&&!newBadge&&!body)return;
+  const {metrics:m,state:st}=evaluateAchievementsAndChallenges({awardBonus:false,reconcile:false,now});
+  const totalCount=ACH_DEFS.length;
+  const unlockedCount=ACH_DEFS.filter(d=>Boolean(st.unlocked[d.id])).length;
+  const unseenCount=ACH_DEFS.filter(d=>st.unlocked[d.id]&&!st.seen[d.id]).length;
+  const wk=m.challenges[0];
+  const wkShown=Math.min(wk.current,wk.target);
+
+  if(sub)sub.textContent=`${unlockedCount} / ${totalCount} Auszeichnungen · Woche ${wkShown}/${wk.target}`;
+  if(newBadge){
+    newBadge.hidden=unseenCount===0;
+    newBadge.textContent=unseenCount===1?'Neu':`${unseenCount} Neu`;
+  }
+  if(!body)return;
+
+  const chHtml=m.challenges.map(ch=>{
+    const done=ch.current>=ch.target||Boolean(st.challenges[ch.id]);
+    const valShown=done?ch.target:Math.min(ch.current,ch.target);
+    const pct=Math.min(100,Math.round((valShown/ch.target)*100));
+    const statusTxt=done?'Erledigt':`${valShown}/${ch.target} ${ch.unit}`;
+    return `<div class="ach-ch-item ${done?'done':''}">
+      <div class="ach-ch-top">
+        <span>${esc(ch.title)}</span>
+        <span class="ach-ch-xp">${done?`+${ch.xp} XP erhalten`:`+${ch.xp} XP`}</span>
+      </div>
+      <div class="ach-ch-sub"><span>${esc(ch.kind)}</span><span>${esc(statusTxt)}</span></div>
+      <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const itemsHtml=ACH_DEFS.map(def=>{
+    const unlocked=Boolean(st.unlocked[def.id]);
+    const isNew=unlocked&&!st.seen[def.id];
+    const cur=unlocked?def.target:Math.min(def.target,Math.max(0,Number(m[def.metric])||0));
+    const pct=Math.min(100,Math.round((cur/def.target)*100));
+    const title=(def.secret&&!unlocked)?'Geheime Auszeichnung':def.title;
+    const desc=(def.secret&&!unlocked)?'Durch reguläres App-Training entdecken':def.desc;
+    const progTxt=unlocked?'Erreicht':(def.secret?'?':`${cur}/${def.target}`);
+    const crestSvg=getAchievementCrestSvg(def,unlocked,40);
+    return `<button type="button" class="ach-item ${unlocked?'unlocked':'locked'}" data-ach-id="${esc(def.id)}">
+      <div class="ach-itop">
+        <span class="ach-tier">${esc(def.tier)}</span>
+        ${isNew?'<span class="ach-new">Neu</span>':''}
+      </div>
+      <div class="ach-crest" aria-hidden="true">${crestSvg}</div>
+      <div class="ach-ititle">${esc(title)}</div>
+      <div class="ach-idesc">${esc(desc)}</div>
+      <div class="ach-iprog">
+        <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
+        <span>${esc(progTxt)}</span>
+      </div>
+    </button>`;
+  }).join('');
+
+  body.innerHTML=`
+    <div class="ach-sec-hd"><span>Aktive Challenges</span><span>Lokale Zeit</span></div>
+    <div class="ach-ch-list">${chHtml}</div>
+    <div class="ach-sec-hd"><span>Auszeichnungen</span><span>${unlockedCount} / ${totalCount}</span></div>
+    <div class="ach-grid">${itemsHtml}</div>`;
 }
 function fmtHistoryDate(iso){
   const d=new Date(iso);
@@ -7651,11 +8425,33 @@ const statOpenBtn=$('#stat-open');
 if(statOpenBtn)statOpenBtn.onclick=openStatModal;
 const calOpenBtn=$('#cal-open');
 if(calOpenBtn)calOpenBtn.onclick=openCalendarModal;
+const achCardEl=$('#ach-card');
+if(achCardEl)achCardEl.addEventListener('toggle',()=>{
+  if(achCardEl.open){
+    triggerHaptic('tick');
+    const st=loadAchievementsState();
+    let changed=false;
+    for(const k of Object.keys(st.unlocked)){
+      if(!st.seen[k]){st.seen[k]=true;changed=true;}
+    }
+    if(changed){
+      saveAchievementsState(st);
+      const nb=$('#ach-new-badge');
+      if(nb)nb.hidden=true;
+    }
+  }
+});
 document.addEventListener('click',e=>{
   if(e.target.id==='hist-modal'||e.target.id==='hist-close')closeHistoryModal();
   if(e.target.id==='stat-modal'||e.target.id==='stat-close')closeStatModal();
   if(e.target.id==='cal-modal'||e.target.id==='cal-close')closeCalendarModal();
+  if(e.target.id==='ach-modal'||e.target.id==='ach-close'||e.target.id==='ach-ok'){closeAchievementModal();return;}
   if(e.target.id==='ext-modal'||e.target.id==='ext-close'||e.target.id==='ext-cancel')closeExtModal();
+  const achBtn=e.target.closest&&e.target.closest('#ach-body [data-ach-id]');
+  if(achBtn){
+    openAchievementModal(achBtn.dataset.achId);
+    return;
+  }
   if(e.target.id==='ext-save'){saveExtActivityFromModal();return;}
   const extChip=e.target.closest&&e.target.closest('#ext-modal [data-ext-chip]');
   if(extChip){
@@ -7720,8 +8516,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  const em=$('#ext-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal');
+  const em=$('#ext-modal'),am=$('#ach-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal');
   if(em&&!em.hidden){closeExtModal();return;}
+  if(am&&!am.hidden){closeAchievementModal();return;}
   if(cm&&!cm.hidden)closeCalendarModal();
   if(hm&&!hm.hidden)closeHistoryModal();
   if(sm&&!sm.hidden)closeStatModal();
@@ -7814,6 +8611,7 @@ const KNOWN_APP_STORAGE_KEYS=Object.freeze([
   'emom-gamification-v1',
   'emom_workout_history',
   'emom_external_activities',
+  'emom_achievements_unlocked',
   'emom_last_backup_at',
   'emom_unsaved_backup_changes',
   'cal-workouts',
@@ -8018,6 +8816,7 @@ function buildFullStorageSnapshot(){
   const audioBackup=extractAudioBackup(cleanCfg);
   const cleanHistory=loadHistory().map(sanitizeHistoryBackupEntry);
   const cleanExt=loadExternalActivities();
+  const cleanAch=loadAchievementsState();
   const gamState=GamificationEngine.load();
   const gamExport=GamificationEngine.exportState();
   const lv=GamificationEngine.calcLevelInfo(gamState.totalXp);
@@ -8033,6 +8832,7 @@ function buildFullStorageSnapshot(){
   storage['cal-workouts']=JSON.stringify(cleanWorkouts);
   storage[HISTORY_KEY]=JSON.stringify(cleanHistory);
   storage[EXT_ACT_KEY]=JSON.stringify(cleanExt);
+  storage[ACH_UNLOCKED_KEY]=JSON.stringify(cleanAch);
   storage[GamificationEngine.STORAGE_KEY]=JSON.stringify(gamState);
   storage['emom_haptics']=HapticEngine.isEnabled()?'true':'false';
   storage[START_SND_KEY]=cleanCfg.startSnd;
@@ -8069,6 +8869,7 @@ function buildFullStorageSnapshot(){
     customEx:[...cleanCfg.customEx],
     history:cleanHistory,
     externalActivities:cleanExt,
+    achievementsUnlocked:cleanAch,
     startSound:cleanCfg.startSnd,
     finalSound:cleanCfg.finalSnd,
     haptics:HapticEngine.isEnabled()
@@ -8112,16 +8913,17 @@ function parseBackupPayload(rawText){
   const hasAudio=obj.audio&&typeof obj.audio==='object'&&!Array.isArray(obj.audio);
   const hasHist=Array.isArray(obj.history);
   const hasExt=Array.isArray(obj.externalActivities);
+  const hasAch=Boolean(obj.achievementsUnlocked&&typeof obj.achievementsUnlocked==='object'&&!Array.isArray(obj.achievementsUnlocked));
   const hasDesign=obj.design&&typeof obj.design==='object'&&!Array.isArray(obj.design);
   const hasSnd=typeof obj.startSound==='string'||typeof obj.finalSound==='string';
   const hasGam=obj.gamification&&typeof obj.gamification==='object'&&!Array.isArray(obj.gamification);
   const hasHaptics=typeof obj.haptics==='boolean';
-  const bareRoot=(!hasSnapshot&&!hasSettings&&!hasAudio&&!obj.workouts&&!hasHist&&!hasExt&&!hasGam&&!hasDesign&&!hasSnd&&!hasHaptics);
+  const bareRoot=(!hasSnapshot&&!hasSettings&&!hasAudio&&!obj.workouts&&!hasHist&&!hasExt&&!hasAch&&!hasGam&&!hasDesign&&!hasSnd&&!hasHaptics);
   const src=(obj.workouts&&typeof obj.workouts==='object'&&!Array.isArray(obj.workouts))
     ?obj.workouts
     :(bareRoot&&Object.values(obj).some(v=>v&&typeof v==='object'&&!Array.isArray(v)&&v.mode)?obj:null);
 
-  if(!hasSnapshot&&!hasSettings&&!hasAudio&&!src&&!hasHist&&!hasExt&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics){
+  if(!hasSnapshot&&!hasSettings&&!hasAudio&&!src&&!hasHist&&!hasExt&&!hasAch&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics){
     throw new Error('Keine gültigen EMOM-Pro-Backup-Daten erkannt');
   }
 
@@ -8134,7 +8936,7 @@ function parseBackupPayload(rawText){
     if(!validEntries.length)throw new Error('Backup enthält keine gültigen Speicher-Einträge');
   }
 
-  return {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasDesign,hasSnd,hasGam,hasHaptics,validEntries};
+  return {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasAch,hasDesign,hasSnd,hasGam,hasHaptics,validEntries};
 }
 
 function formatBackupDate(rawIso){
@@ -8302,6 +9104,7 @@ function syncBackupUiControls(){
   GamificationEngine.renderAthleteCard();
   renderHistoryCount();
   renderCalendarSummarySub();
+  renderAchievementsCard();
   renderBackupReminder();
   if(!$('#v-set').hidden)renderSet();
   const pairs=[
@@ -8318,7 +9121,7 @@ function syncBackupUiControls(){
 
 function applyBackupPayload(parsed){
   try{
-    const {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasDesign,hasGam,hasHaptics,validEntries}=parsed;
+    const {obj,hasSnapshot,hasSettings,hasAudio,src,hasHist,hasExt,hasAch,hasDesign,hasGam,hasHaptics,validEntries}=parsed;
     let restoredKeys=0;
     let count=0,histCount=0,extCount=0,gamImported=false,designApplied=false,audioApplied=false;
 
@@ -8331,7 +9134,7 @@ function applyBackupPayload(parsed){
 
       let rawCfgFromSnapshot=null;
       let parsedGamFromSnapshot=null;
-      let snapshotHadExt=false;
+      let snapshotHadExt=false,snapshotHadAch=false;
       for(const [k,v] of validEntries){
         const rawStr=typeof v==='string'?v:JSON.stringify(v);
         try{
@@ -8364,6 +9167,9 @@ function applyBackupPayload(parsed){
             saveExternalActivities(nextE);
             extCount=nextE.length;
             snapshotHadExt=true;
+          }else if(k===ACH_UNLOCKED_KEY){
+            saveAchievementsState(JSON.parse(rawStr));
+            snapshotHadAch=true;
           }else if(k===GamificationEngine.STORAGE_KEY){
             parsedGamFromSnapshot=JSON.parse(rawStr);
           }else{
@@ -8379,6 +9185,9 @@ function applyBackupPayload(parsed){
         const nextE=obj.externalActivities.map(sanitizeExternalActivity).filter(Boolean);
         saveExternalActivities(nextE);
         extCount=nextE.length;
+      }
+      if(!snapshotHadAch&&hasAch){
+        saveAchievementsState(obj.achievementsUnlocked);
       }
 
       let mergedCfg=Object.assign({},DEF());
@@ -8516,10 +9325,20 @@ function applyBackupPayload(parsed){
         if(st)gamImported=true;
         if(extCount>0||loadExternalActivities().length>0)GamificationEngine.recalculateStreakFromSources();
       }
+      if(hasAch){
+        const curAch=loadAchievementsState();
+        const incAch=sanitizeAchievementsState(obj.achievementsUnlocked);
+        saveAchievementsState({
+          unlocked:Object.assign({},curAch.unlocked,incAch.unlocked),
+          seen:Object.assign({},curAch.seen,incAch.seen),
+          challenges:Object.assign({},curAch.challenges,incAch.challenges)
+        });
+      }
       save();
       saveW();
     }
 
+    reconcileAchievementsWithHistory({awardBonus:false});
     markBackupSynced();
     syncBackupUiControls();
     triggerHaptic('success');
@@ -8884,6 +9703,14 @@ function infoHtml(){
     `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; XP-System</span><small>Wie funktioniert’s?</small></span><i class="chev"></i></button>`+
     `<div class="srow"><span>Lizenz &amp; Edition<small>${licSub}</small></span><span class="sv"><span class="pro-badge">${licVal}</span></span></div>`+
     [['Von',APP_AUTHOR],['Version',APP_VERSION],['Stand',APP_DATE]].map(([l,v])=>`<div class="srow"><span>${l}</span><span class="sv">${esc(v)}</span></div>`).join('')+
+    `<section class="inf-rules" aria-label="Regeln im Überblick">
+      <div class="inf-rules-hd">Regeln auf einen Blick</div>
+      <ul class="inf-rules-list">
+        <li><b>XP:</b> Reguläre App-XP gibt es für gültige Timer-Workouts (≥ 3 Min.; 10 XP/Min, kurzer Intervall-Boost und Abschluss-Bonus). Aktive Tages-Impulse (+25 XP) und Wochen-Challenges (+75 XP) vergeben kleine gedeckelte Boni; externe Aktivitäten geben 0 reguläre App-XP.</li>
+        <li><b>Streak:</b> Ein lokaler Kalendertag (<code>YYYY-MM-DD</code>) zählt durch mindestens 1 App-Workout oder 1 externe Aktivität als aktiv. Innerhalb von 48 Stunden bleibt der Streak aktiv; nach über 48 Stunden Pause greift automatisch 1 Streak Freeze – externe Aktivitäten verbrauchen keinen Freeze.</li>
+        <li><b>Erfolge &amp; Challenges:</b> Fortschritt wird aus deiner Trainingshistorie und dem bestehenden Streak berechnet (Tages-Impuls täglich, Wochen-Challenge Mo–So in lokaler Zeit). Nach einem Backup-Import werden Auszeichnungen und Challenges konsistent mit den geladenen Daten abgeglichen.</li>
+      </ul>
+    </section>`+
     '<div class="snote">Alles läuft lokal auf deinem Gerät. Einstellungen, eigene Übungen und Workouts bleiben im Browser gespeichert.</div>';
 }
 
@@ -9129,6 +9956,8 @@ applyTheme();
 GamificationEngine.renderStatusBar();
 GamificationEngine.renderAthleteCard();
 renderCalendarSummarySub();
+reconcileAchievementsWithHistory({awardBonus:false});
+renderAchievementsCard();
 renderBackupReminder();
 render();
 (function(){
