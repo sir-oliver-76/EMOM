@@ -1110,45 +1110,53 @@ button.wdel svg{width:16px;height:16px}
 .ach-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:7px;
+  gap:8px;
+  align-items:stretch;
 }
-@media (max-width:360px){
+@media (max-width:320px){
   .ach-grid{grid-template-columns:1fr}
 }
 .ach-item{
   width:100%;
-  padding:11px 10px 10px;
-  border-radius:13px;
+  height:100%;
+  padding:11px 11px 10px;
+  border-radius:14px;
   background:var(--card2);
-  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
   display:flex;
   flex-direction:column;
   align-items:stretch;
-  gap:5px;
+  gap:4px;
   min-width:0;
   text-align:left;
   font:inherit;
   color:inherit;
   cursor:pointer;
-  transition:transform .12s ease,border-color .15s ease;
+  overflow:hidden;
+  transition:transform .12s ease,border-color .15s ease,background-color .15s ease;
 }
-.ach-item:active{transform:scale(.98)}
-.ach-item.locked{opacity:.76}
+.ach-item:active{transform:scale(.985)}
+.ach-item.locked{opacity:.86}
 .ach-item.unlocked{
-  border-color:color-mix(in srgb,var(--acc) 48%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--card2)),var(--card2) 56%);
+  border-color:color-mix(in srgb,var(--acc) 54%,transparent);
 }
 .ach-itop{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:5px;
+  min-height:17px;
 }
 .ach-tier{
   font-size:.63rem;
   font-weight:800;
-  letter-spacing:.04em;
+  letter-spacing:.05em;
   text-transform:uppercase;
   color:var(--mut);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .ach-item.unlocked .ach-tier{color:var(--acc)}
 .ach-new{
@@ -1159,88 +1167,93 @@ button.wdel svg{width:16px;height:16px}
   background:color-mix(in srgb,var(--acc) 16%,transparent);
   color:var(--acc);
   white-space:nowrap;
+  flex-shrink:0;
 }
 .ach-crest{
-  width:42px;
-  height:42px;
-  margin:2px auto;
+  width:100%;
+  height:60px;
+  margin:2px 0 4px;
   display:grid;
   place-items:center;
   color:var(--acc);
   flex-shrink:0;
 }
 .ach-crest svg{
-  width:40px;
-  height:40px;
+  width:66px;
+  height:56px;
   display:block;
 }
 .ach-item.locked .ach-crest{
-  color:var(--mut);
-  filter:grayscale(1);
-  opacity:.62;
+  color:#64748b;
+  opacity:.82;
 }
 .ach-ititle{
-  font-size:.81rem;
+  font-size:.83rem;
   font-weight:800;
   color:var(--fg);
-  line-height:1.2;
+  line-height:1.22;
+  overflow-wrap:break-word;
 }
 .ach-idesc{
   font-size:.71rem;
   font-weight:600;
   color:var(--mut);
-  line-height:1.3;
+  line-height:1.32;
+  flex:1;
+  margin-bottom:6px;
+  overflow-wrap:break-word;
 }
 .ach-iprog{
   margin-top:auto;
-  padding-top:3px;
+  padding-top:2px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:6px;
+  gap:7px;
   font-size:.69rem;
   font-weight:700;
   color:var(--mut);
   font-variant-numeric:tabular-nums;
 }
-.ach-iprog .ach-pbar{flex:1;margin-top:0;height:4px}
+.ach-iprog .ach-pbar{flex:1;margin-top:0;height:4px;min-width:0}
+.ach-iprog span{white-space:nowrap;flex-shrink:0}
+.ach-item.unlocked .ach-iprog span{color:var(--fg)}
 .ach-modal-hero{
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
-  padding:4px 4px 2px;
+  padding:2px 4px 2px;
 }
 .ach-modal-stage{
-  width:154px;
-  height:154px;
-  border-radius:28px;
+  width:166px;
+  height:142px;
+  border-radius:24px;
   display:grid;
   place-items:center;
   margin:2px auto 12px;
-  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--acc) 12%,var(--card2)),var(--card2) 78%);
-  border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--card2)),var(--card2) 68%);
+  border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);
 }
 .ach-modal-stage.locked{
   background:var(--card2);
   border-color:color-mix(in srgb,var(--fg) 10%,transparent);
 }
 .ach-modal-crest{
-  width:132px;
-  height:132px;
+  width:140px;
+  height:119px;
   display:grid;
   place-items:center;
   color:var(--acc);
 }
 .ach-modal-crest svg{
-  width:132px;
-  height:132px;
+  width:140px;
+  height:119px;
   display:block;
 }
 .ach-modal-stage.locked .ach-modal-crest{
-  color:var(--mut);
-  filter:grayscale(1);
-  opacity:.64;
+  color:#64748b;
+  opacity:.84;
 }
 .ach-modal-tier{
   display:inline-flex;
@@ -1270,7 +1283,7 @@ button.wdel svg{width:16px;height:16px}
 }
 .ach-modal-desc{
   margin:0;
-  max-width:30ch;
+  max-width:32ch;
   font-size:.86rem;
   font-weight:600;
   color:var(--mut);
@@ -1307,31 +1320,6 @@ button.wdel svg{width:16px;height:16px}
   height:7px;
   margin-top:9px;
 }
-.inf-rules{
-  margin-top:12px;
-  padding:13px 14px;
-  border-radius:16px;
-  background:var(--card);
-  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
-}
-.inf-rules-hd{
-  font-size:.84rem;
-  font-weight:800;
-  color:var(--fg);
-  margin-bottom:8px;
-}
-.inf-rules-list{
-  margin:0;
-  padding-left:17px;
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  font-size:.8rem;
-  line-height:1.42;
-  color:var(--mut);
-}
-.inf-rules-list b{color:var(--fg)}
-
 /* Picker Sheet – rahmenlos */
 #pick{
   position:fixed;inset:0;z-index:10010;
@@ -1878,6 +1866,7 @@ button.wdel svg{width:16px;height:16px}
 .gbody p{margin:0}
 .gbody b{color:var(--fg)}
 .glist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.glist code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8em;color:var(--fg)}
 .granks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px}
 .grank{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
@@ -3758,7 +3747,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Light Theme: gedämpfte Kontraste, dezente Borders & klare Wappen-Lesbarkeit */
-:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.inf-rules,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item){
+:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item){
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(15,23,42,.04);
 }
@@ -3766,7 +3755,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 :root[data-theme="light"] .ach-ch-item.done,
 :root[data-theme="light"] .ach-modal-box.unlocked,
 :root[data-theme="light"] .ach-modal-stage:not(.locked){
-  border-color:color-mix(in srgb,var(--acc-ink) 45%,var(--border));
+  border-color:color-mix(in srgb,var(--acc-ink) 48%,var(--border));
+}
+:root[data-theme="light"] .ach-item.unlocked,
+:root[data-theme="light"] .ach-modal-stage:not(.locked){
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 6%,var(--surface-elevated)),var(--card2) 64%);
 }
 :root[data-theme="light"] .gam-bar{
   background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,var(--card)),var(--card) 72%);
@@ -7307,109 +7300,199 @@ function computeAchievementsMetrics(now=Date.now()){
 }
 function getAchievementCategoryLabel(def){
   if(!def)return 'Auszeichnung';
-  if(def.secret)return 'Geheim';
+  if(def.secret)return 'Besonderes · Geheim';
   if(def.metric==='sessions')return 'Meilensteine';
   if(def.metric==='streak')return 'Konstanz';
-  if(def.metric==='minutes')return 'Volumen';
-  if(def.metric==='modes')return 'Vielfalt';
+  if(def.metric==='minutes')return 'Dauer & Volumen';
+  if(def.metric==='modes')return 'Besonderes & Modi';
   return 'Auszeichnung';
 }
-function getAchievementCrestSvg(def,unlocked,sizePx=40){
-  const sz=Math.max(24,Math.round(Number(sizePx)||40));
+function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
+  const w=Math.max(28,Math.round(Number(sizePx)||66));
+  const h=Math.round(w*68/80);
+  const id=def&&def.id?def.id:'ach';
   const tier=def&&def.tier?def.tier:'Basis';
   const effectiveTier=(def&&def.secret&&unlocked)?'Fortgeschritten':tier;
-  const fillOp=effectiveTier==='Meister'?'.17':(effectiveTier==='Fortgeschritten'?'.10':'.03');
-  const outerSw=effectiveTier==='Meister'?'2.25':'2.05';
+  const gId=`ach-${scope}-${id}-${unlocked?'u':'l'}`;
+  const isMeister=effectiveTier==='Meister';
+  const isAdv=effectiveTier==='Fortgeschritten'||isMeister;
+  const rimSw=isMeister?'2.35':(isAdv?'2.15':'1.95');
 
-  // Secret locked crest: quiet dashed shield/seal outline with centered "?"
+  const defs=`<defs>
+    <linearGradient id="${gId}-rim" x1="16" y1="6" x2="64" y2="62" gradientUnits="userSpaceOnUse">
+      ${unlocked
+        ?`<stop offset="0%" stop-color="#f8fafc"/><stop offset="34%" stop-color="currentColor"/><stop offset="72%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="currentColor" stop-opacity=".82"/>`
+        :`<stop offset="0%" stop-color="#cbd5e1" stop-opacity=".75"/><stop offset="50%" stop-color="#64748b" stop-opacity=".9"/><stop offset="100%" stop-color="#334155"/>`}
+    </linearGradient>
+    <linearGradient id="${gId}-core" x1="20" y1="8" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      ${unlocked
+        ?`<stop offset="0%" stop-color="#232a3b"/><stop offset="52%" stop-color="#141925"/><stop offset="100%" stop-color="#0d111a"/>`
+        :`<stop offset="0%" stop-color="#242936"/><stop offset="55%" stop-color="#171b24"/><stop offset="100%" stop-color="#10131b"/>`}
+    </linearGradient>
+    <linearGradient id="${gId}-metal" x1="26" y1="16" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      ${unlocked
+        ?`<stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>`
+        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".82"/><stop offset="55%" stop-color="#64748b" stop-opacity=".72"/><stop offset="100%" stop-color="#3f4a5c" stop-opacity=".8"/>`}
+    </linearGradient>
+    <linearGradient id="${gId}-accent" x1="28" y1="18" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      ${unlocked
+        ?`<stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/><stop offset="42%" stop-color="currentColor"/><stop offset="100%" stop-color="currentColor" stop-opacity=".72"/>`
+        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".78"/><stop offset="100%" stop-color="#475569" stop-opacity=".85"/>`}
+    </linearGradient>
+  </defs>`;
+
+  // Secret locked crest: muted metallic diamond/crest with embossed "?"
   if(def&&def.secret&&!unlocked){
-    return `<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M24 5 L39 11 V23 C39 33 32.2 39.8 24 43 C15.8 39.8 9 33 9 23 V11 Z" fill="currentColor" fill-opacity=".03" stroke-width="1.9" stroke-dasharray="3.2 2.8"/>
-      <path d="M24 10.5 L34.5 14.8 V22.8 C34.5 30 29.7 35 24 37.6 C18.3 35 13.5 30 13.5 22.8 V14.8 Z" stroke-width="1.15" stroke-opacity=".42"/>
-      <path d="M20.8 19.6 C20.8 17.5 22.3 16.2 24.2 16.2 C26.2 16.2 27.6 17.4 27.6 19.3 C27.6 21.1 25.9 21.8 24.7 22.8 C24.1 23.3 24 23.9 24 25.1" stroke-width="2.1"/>
-      <circle cx="24" cy="29.4" r="1.25" fill="currentColor" stroke="none"/>
+    return `<svg viewBox="0 0 80 68" width="${w}" height="${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      ${defs}
+      <path d="M22 31 L11 26 L15.5 34 L22.5 37 Z M22.5 38.5 L13.5 35.5 L17.5 42.5 L24 44 Z M58 31 L69 26 L64.5 34 L57.5 37 Z M57.5 38.5 L66.5 35.5 L62.5 42.5 L56 44 Z" fill="url(#${gId}-core)" stroke="#475569" stroke-opacity=".55" stroke-width="1.2"/>
+      <polygon points="40,9 59.5,34 40,59 20.5,34" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="1.85" stroke-dasharray="3.2 2.4"/>
+      <polygon points="40,14.5 55,34 40,53.5 25,34" stroke="#64748b" stroke-opacity=".34" stroke-width="1.05"/>
+      <path d="M36.4 28.8 C36.4 26.2 38.1 24.6 40.3 24.6 C42.6 24.6 44.2 26 44.2 28.2 C44.2 30.3 42.2 31.2 40.9 32.3 C40.2 32.9 40.1 33.7 40.1 35.1" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
+      <circle cx="40.1" cy="39.8" r="1.6" fill="url(#${gId}-metal)"/>
     </svg>`;
   }
 
-  let baseShape='';
-  let innerFrame='';
-  let meisterHighlight='';
+  let frame='';
   let emblem='';
   const m=def?def.metric:'sessions';
 
-  if(m==='sessions'||m==='early'||m==='doubleDay'){
-    // Shield crest (Schild-Wappen)
-    baseShape=`<path d="M24 4.5 L40 10.6 V22.8 C40 33.4 32.7 40.5 24 43.8 C15.3 40.5 8 33.4 8 22.8 V10.6 Z" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
-    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
-      innerFrame=`<path d="M24 9 L35.8 13.6 V22.6 C35.8 30.8 30.3 36.4 24 39.2 C17.7 36.4 12.2 30.8 12.2 22.6 V13.6 Z" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
-    }
-    if(effectiveTier==='Meister'){
-      meisterHighlight=`<line x1="24" y1="9.2" x2="24" y2="14.5" stroke-width="1.2" stroke-opacity=".55"/><line x1="24" y1="34" x2="24" y2="39" stroke-width="1.2" stroke-opacity=".55"/><line x1="12.5" y1="16.5" x2="15.8" y2="18.2" stroke-width="1.15" stroke-opacity=".45"/><line x1="35.5" y1="16.5" x2="32.2" y2="18.2" stroke-width="1.15" stroke-opacity=".45"/>`;
-    }
-    if(def&&def.id==='sess_1'){
-      emblem=`<path d="M18.5 25 L24 19.5 L29.5 25" stroke-width="2.1"/><circle cx="24" cy="29.2" r="1.4" fill="currentColor" stroke="none"/>`;
-    }else if(def&&def.id==='sess_10'){
-      emblem=`<path d="M18.2 23.2 L24 17.6 L29.8 23.2" stroke-width="2"/><path d="M18.2 29.2 L24 23.6 L29.8 29.2" stroke-width="2"/>`;
-    }else if(def&&def.id==='sess_50'){
-      emblem=`<polygon points="24,16.8 30.2,23.5 24,30.2 17.8,23.5" fill="currentColor" fill-opacity=".22" stroke-width="1.85"/><path d="M17.8 31.4 L24 26.8 L30.2 31.4" stroke-width="1.65"/>`;
-    }else if(def&&def.id==='sess_100'){
-      emblem=`<polygon points="24,15.5 31,23 24,31 17,23" fill="currentColor" fill-opacity=".26" stroke-width="1.85"/><polygon points="24,20 27,23 24,26.4 21,23" fill="currentColor" stroke="none"/><path d="M18 16.5 L24 13 L30 16.5" stroke-width="1.5"/>`;
-    }else if(m==='early'){
-      // Sunrise horizon inside shield
-      emblem=`<line x1="15.5" y1="28" x2="32.5" y2="28" stroke-width="1.8"/><path d="M18.8 28 A5.2 5.2 0 0 1 29.2 28" fill="currentColor" fill-opacity=".22" stroke-width="1.8"/><line x1="24" y1="17.2" x2="24" y2="20" stroke-width="1.65"/><line x1="18.2" y1="19.8" x2="20" y2="21.6" stroke-width="1.55"/><line x1="29.8" y1="19.8" x2="28" y2="21.6" stroke-width="1.55"/>`;
+  if(m==='sessions'){
+    // Kategorie 1: Meilensteine -> Metallisches Schild-Wappen
+    frame=`
+      <path d="M40 6 L61 13 V31 C61 46 51.8 55.8 40 61.5 C28.2 55.8 19 46 19 31 V13 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
+      <path d="M40 10.6 L56.6 16.3 V30.8 C56.6 43.1 49.2 51.3 40 56.2 C30.8 51.3 23.4 43.1 23.4 30.8 V16.3 Z" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
+      ${isAdv?`<path d="M40 13.8 L53.4 18.4 V30.5 C53.4 40.8 47.4 47.7 40 52 C32.6 47.7 26.6 40.8 26.6 30.5 V18.4 Z" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
+      <path d="M23.8 16.5 L40 11 L52 15 L23.8 35.5 Z" fill="#ffffff" fill-opacity="${unlocked?'.06':'.03'}"/>
+      ${isMeister?`<circle cx="28" cy="19.5" r="1.15" fill="url(#${gId}-metal)"/><circle cx="52" cy="19.5" r="1.15" fill="url(#${gId}-metal)"/><line x1="40" y1="6.4" x2="40" y2="10.4" stroke="url(#${gId}-metal)" stroke-width="1.35"/>`:''}`;
+
+    if(id==='sess_1'){
+      // Sculpted A-Frame / Start Apex (wie im Screenshot)
+      emblem=`
+        <path d="M40 20.5 L31.2 43 H35.4 L40 30.2 L44.6 43 H48.8 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
+        <path d="M34.5 36.2 H45.5" stroke="url(#${gId}-metal)" stroke-width="2.4"/>
+        <circle cx="40" cy="21" r="2.1" fill="url(#${gId}-metal)"/>`;
+    }else if(id==='sess_10'){
+      // Sculpted Kettlebell (wie im Screenshot)
+      emblem=`
+        <path d="M35.5 27.6 C34.5 21.8 36.2 19.8 40 19.8 C43.8 19.8 45.5 21.8 44.5 27.6" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
+        <path d="M34.6 27.2 H45.4 C48 29.1 48.8 33.4 47.5 37.3 C46.4 40 44.7 41.6 42.9 42.4 H37.1 C35.3 41.6 33.6 40 32.5 37.3 C31.2 33.4 32 29.1 34.6 27.2 Z" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".45" stroke-width="1.1"/>
+        <path d="M35.5 31.6 A4.8 4.8 0 0 1 40.6 29.5" stroke="#ffffff" stroke-opacity="${unlocked?'.7':'.42'}" stroke-width="1.4"/>`;
+    }else if(id==='sess_50'){
+      // Sculpted Pull-up / Dip Frame (wie im Screenshot)
+      emblem=`
+        <rect x="28.5" y="21.5" width="23" height="2.8" rx="1.2" fill="url(#${gId}-metal)"/>
+        <line x1="32" y1="24" x2="32" y2="43.5" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
+        <line x1="48" y1="24" x2="48" y2="43.5" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
+        <line x1="36.2" y1="24" x2="36.2" y2="33" stroke="url(#${gId}-metal)" stroke-width="1.6"/>
+        <line x1="43.8" y1="24" x2="43.8" y2="33" stroke="url(#${gId}-metal)" stroke-width="1.6"/>
+        <circle cx="36.2" cy="35.6" r="2.7" stroke="url(#${gId}-accent)" stroke-width="2"/>
+        <circle cx="43.8" cy="35.6" r="2.7" stroke="url(#${gId}-accent)" stroke-width="2"/>`;
     }else{
-      // Double day twin chevron bars
-      emblem=`<path d="M17.5 22.8 L24 17.2 L30.5 22.8" stroke-width="2"/><path d="M17.5 29.4 L24 23.8 L30.5 29.4" stroke-width="2"/>`;
+      // Sculpted Hourglass (sess_100, wie im Screenshot)
+      emblem=`
+        <rect x="31.5" y="20" width="17" height="2.5" rx="1" fill="url(#${gId}-metal)"/>
+        <rect x="31.5" y="42.5" width="17" height="2.5" rx="1" fill="url(#${gId}-metal)"/>
+        <path d="M33.8 22.5 H46.2 L41.5 32.5 L46.2 42.5 H33.8 L38.5 32.5 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="1.85"/>
+        <path d="M36.2 24.5 H43.8 L40 30.8 Z" fill="url(#${gId}-accent)" fill-opacity=".65"/>
+        <path d="M35.6 41 H44.4 L40 35.8 Z" fill="url(#${gId}-accent)" fill-opacity=".85"/>`;
     }
   }else if(m==='streak'){
-    // Hexagon crest (Hexagon-Wappen)
-    baseShape=`<polygon points="24,4.5 40.9,14.2 40.9,33.8 24,43.5 7.1,33.8 7.1,14.2" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
-    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
-      innerFrame=`<polygon points="24,9.2 36.8,16.6 36.8,31.4 24,38.8 11.2,31.4 11.2,16.6" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
-    }
-    if(effectiveTier==='Meister'){
-      meisterHighlight=`<line x1="24" y1="4.8" x2="24" y2="9.2" stroke-width="1.2" stroke-opacity=".55"/><line x1="24" y1="38.8" x2="24" y2="43.2" stroke-width="1.2" stroke-opacity=".55"/><line x1="7.4" y1="14.4" x2="11.2" y2="16.6" stroke-width="1.15" stroke-opacity=".45"/><line x1="40.6" y1="14.4" x2="36.8" y2="16.6" stroke-width="1.15" stroke-opacity=".45"/><line x1="7.4" y1="33.6" x2="11.2" y2="31.4" stroke-width="1.15" stroke-opacity=".45"/><line x1="40.6" y1="33.6" x2="36.8" y2="31.4" stroke-width="1.15" stroke-opacity=".45"/>`;
-    }
-    if(def&&def.id==='streak_3'){
-      emblem=`<circle cx="24" cy="18.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="27.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="29" cy="27.2" r="1.8" fill="currentColor" stroke="none"/><polygon points="24,18.2 29,27.2 19,27.2" stroke-width="1.65"/>`;
-    }else if(def&&def.id==='streak_7'){
-      emblem=`<polygon points="24,15.5 31.4,19.8 31.4,28.2 24,32.5 16.6,28.2 16.6,19.8" fill="currentColor" fill-opacity=".18" stroke-width="1.7"/><circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/>`;
+    // Kategorie 2: Konstanz / Streak -> Metallisches Hexagon-Wappen
+    frame=`
+      ${id==='streak_30'?`<line x1="9" y1="28.5" x2="15" y2="28.5" stroke="url(#${gId}-metal)" stroke-opacity=".42" stroke-width="1.6"/><line x1="7" y1="33.5" x2="15" y2="33.5" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.6"/><line x1="10" y1="38.5" x2="15" y2="38.5" stroke="url(#${gId}-metal)" stroke-opacity=".42" stroke-width="1.6"/>`:''}
+      <polygon points="40,6 63.4,19.5 63.4,47.5 40,61 16.6,47.5 16.6,19.5" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
+      <polygon points="40,10.8 59.2,21.9 59.2,45.1 40,56.2 20.8,45.1 20.8,21.9" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
+      ${isAdv?`<polygon points="40,14.2 56.2,23.6 56.2,43.4 40,52.8 23.8,43.4 23.8,23.6" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
+      <path d="M21.2 22.1 L40 11.2 L52.5 18.4 L21.2 38 Z" fill="#ffffff" fill-opacity="${unlocked?'.06':'.03'}"/>`;
+
+    if(id==='streak_3'){
+      // Sculpted Push-up Silhouette (wie im Screenshot)
+      emblem=`
+        <line x1="27" y1="41.5" x2="53" y2="41.5" stroke="url(#${gId}-accent)" stroke-width="1.8"/>
+        <circle cx="49" cy="27.2" r="2.7" fill="url(#${gId}-metal)"/>
+        <path d="M46.5 30.2 L30.2 37.5 L28.5 40.8" stroke="url(#${gId}-metal)" stroke-width="3.2"/>
+        <path d="M44.6 31.2 L46.6 40.8" stroke="url(#${gId}-metal)" stroke-width="2.6"/>`;
+    }else if(id==='streak_7'){
+      // Sculpted Kettlebell with Lightning inside Hexagon (wie im Screenshot, sauber im Hex)
+      emblem=`
+        <path d="M35.5 27.2 C34.5 21.8 36.2 19.8 40 19.8 C43.8 19.8 45.5 21.8 44.5 27.2" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
+        <path d="M34.4 26.8 H45.6 C48.2 28.8 49 33.4 47.6 37.5 C46.5 40.2 44.7 41.8 42.9 42.6 H37.1 C35.3 41.8 33.5 40.2 32.4 37.5 C31 33.4 31.8 28.8 34.4 26.8 Z" fill="url(#${gId}-metal)"/>
+        <path d="M41.3 29 L37.4 34.6 H40.3 L38.7 40 L42.8 33.8 H39.9 Z" fill="#141925"/>`;
     }else{
-      emblem=`<polygon points="24,14.5 32.2,19.2 32.2,28.8 24,33.5 15.8,28.8 15.8,19.2" fill="currentColor" fill-opacity=".22" stroke-width="1.7"/><line x1="24" y1="14.5" x2="24" y2="33.5" stroke-width="1.2" stroke-opacity=".6"/><line x1="15.8" y1="19.2" x2="32.2" y2="28.8" stroke-width="1.2" stroke-opacity=".6"/><line x1="32.2" y1="19.2" x2="15.8" y2="28.8" stroke-width="1.2" stroke-opacity=".6"/><circle cx="24" cy="24" r="2.3" fill="currentColor" stroke="none"/>`;
+      // Sculpted Stopwatch (streak_30, wie im Screenshot)
+      emblem=`
+        <rect x="37" y="19.2" width="6" height="2.4" rx="1" fill="url(#${gId}-metal)"/>
+        <line x1="40" y1="21.6" x2="40" y2="23.8" stroke="url(#${gId}-metal)" stroke-width="2"/>
+        <circle cx="40" cy="34.2" r="10.4" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="2.2"/>
+        <circle cx="40" cy="34.2" r="7.8" stroke="#ffffff" stroke-opacity=".2" stroke-width="1"/>
+        <path d="M40 34.2 V28.4 M40 34.2 L44.4 36.8" stroke="url(#${gId}-accent)" stroke-width="2"/>
+        <circle cx="40" cy="34.2" r="1.5" fill="url(#${gId}-metal)"/>`;
     }
   }else if(m==='minutes'){
-    // Round Seal crest (Rundes Siegel-Wappen)
-    baseShape=`<circle cx="24" cy="24" r="19" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
-    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
-      innerFrame=`<circle cx="24" cy="24" r="14.8" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
-    }
-    if(effectiveTier==='Meister'){
-      meisterHighlight=`<line x1="24" y1="5.3" x2="24" y2="8.8" stroke-width="1.4" stroke-opacity=".6"/><line x1="24" y1="39.2" x2="24" y2="42.7" stroke-width="1.4" stroke-opacity=".6"/><line x1="5.3" y1="24" x2="8.8" y2="24" stroke-width="1.4" stroke-opacity=".6"/><line x1="39.2" y1="24" x2="42.7" y2="24" stroke-width="1.4" stroke-opacity=".6"/>`;
-    }
-    if(def&&def.id==='min_60'){
-      emblem=`<circle cx="24" cy="24" r="8.2" stroke-width="1.55" stroke-opacity=".75"/><path d="M24 19.2 V24 L27.6 26" stroke-width="1.9"/>`;
-    }else if(def&&def.id==='min_300'){
-      emblem=`<circle cx="24" cy="24" r="9" stroke-width="1.55" stroke-opacity=".8"/><path d="M24 16.5 A7.5 7.5 0 1 1 17.5 27.8" stroke-width="1.9"/><path d="M24 19.4 V24 L27.8 25.5" stroke-width="1.85"/>`;
+    // Kategorie 3: Dauer / Volumen -> Metallisches Siegel- / Lorbeer-Emblem
+    frame=`
+      <path d="M23 50 C14.5 45.2 11.5 34.5 15.8 23.2" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
+      <path d="M57 50 C65.5 45.2 68.5 34.5 64.2 23.2" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
+      <path d="M16.5 43.2 L12.5 40.5 M14.8 36.8 L11 33.6 M15.2 30.2 L12.4 26.8 M63.5 43.2 L67.5 40.5 M65.2 36.8 L69 33.6 M64.8 30.2 L67.6 26.8" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
+      ${isAdv?`<path d="M18.2 48.2 L15 47.6 M61.8 48.2 L65 47.6" stroke="url(#${gId}-metal)" stroke-width="1.9"/>`:''}
+      <circle cx="40" cy="34" r="19" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
+      <circle cx="40" cy="34" r="15" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
+      ${isAdv?`<circle cx="40" cy="34" r="12.2" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
+      ${isMeister?`<line x1="40" y1="15.2" x2="40" y2="18.2" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="40" y1="49.8" x2="40" y2="52.8" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="21.2" y1="34" x2="24.2" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="55.8" y1="34" x2="58.8" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/>`:''}`;
+
+    if(id==='min_60'){
+      // Sculpted Star inside Laurel Seal (wie im Screenshot)
+      emblem=`<polygon points="40,24 42.9,30.2 49.6,31.1 44.7,35.8 45.9,42.5 40,39.2 34.1,42.5 35.3,35.8 30.4,31.1 37.1,30.2" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.15"/>`;
+    }else if(id==='min_300'){
+      // Sculpted Endurance Dial / Gauge
+      emblem=`
+        <path d="M32 39.5 A9.5 9.5 0 1 1 48 39.5" stroke="url(#${gId}-accent)" stroke-width="2.3"/>
+        <path d="M40 34.8 L45.2 28.8" stroke="url(#${gId}-metal)" stroke-width="2.2"/>
+        <circle cx="40" cy="34.8" r="2.1" fill="url(#${gId}-metal)"/>`;
     }else{
-      emblem=`<circle cx="24" cy="24" r="9.4" fill="currentColor" fill-opacity=".2" stroke-width="1.65"/><polygon points="24,16.8 26.2,21.8 31.2,24 26.2,26.2 24,31.2 21.8,26.2 16.8,24 21.8,21.8" fill="currentColor" fill-opacity=".35" stroke-width="1.3"/>`;
+      // Sculpted Crown & Diamond Seal (min_1500)
+      emblem=`
+        <path d="M31 39.5 L29.4 29.8 L35 33.4 L40 26.8 L45 33.4 L50.6 29.8 L49 39.5 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
+        <line x1="31.5" y1="42" x2="48.5" y2="42" stroke="url(#${gId}-metal)" stroke-width="1.8"/>`;
     }
   }else{
-    // Diamond / Rhombus crest (Rauten-/Diamant-Wappen)
-    baseShape=`<polygon points="24,3.8 43.2,24 24,44.2 4.8,24" fill="currentColor" fill-opacity="${fillOp}" stroke-width="${outerSw}"/>`;
-    if(effectiveTier==='Fortgeschritten'||effectiveTier==='Meister'){
-      innerFrame=`<polygon points="24,9.2 38,24 24,38.8 10,24" stroke-width="1.25" stroke-opacity="${effectiveTier==='Meister'?'.82':'.58'}"/>`;
-    }
-    if(effectiveTier==='Meister'){
-      meisterHighlight=`<line x1="24" y1="4.2" x2="24" y2="9.2" stroke-width="1.2" stroke-opacity=".55"/><line x1="24" y1="38.8" x2="24" y2="43.8" stroke-width="1.2" stroke-opacity=".55"/>`;
-    }
-    if(def&&def.id==='modes_2'){
-      emblem=`<polygon points="24,16.2 30.8,24 24,31.8 17.2,24" stroke-width="1.8"/><line x1="24" y1="16.2" x2="24" y2="31.8" stroke-width="1.5"/>`;
+    // Kategorie 4: Besonderes / Modi (plus enthüllte Geheim-Wappen) -> Metallisches Flügel- / Rauten-Emblem
+    const fullWings=isAdv;
+    frame=`
+      <path d="M25 27 L8 19 L12.8 27.5 L23 32 Z M23.5 33.8 L10.5 29 L15 36.5 L24 39 Z ${fullWings?'M25.5 40.5 L14.5 38 L18.8 44 L27.5 45 Z':''} M55 27 L72 19 L67.2 27.5 L57 32 Z M56.5 33.8 L69.5 29 L65 36.5 L56 39 Z ${fullWings?'M54.5 40.5 L65.5 38 L61.2 44 L52.5 45 Z':''}" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.78':'.55'}" stroke-width="1.15"/>
+      <polygon points="40,8.5 60.5,34 40,59.5 19.5,34" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
+      <polygon points="40,13.8 56,34 40,54.2 24,34" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
+      ${isAdv?`<polygon points="40,17.5 52.6,34 40,50.5 27.4,34" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
+      <path d="M24.2 34 L40 14 L49.5 25.8 L28 38.8 Z" fill="#ffffff" fill-opacity="${unlocked?'.06':'.03'}"/>`;
+
+    if(id==='modes_2'){
+      // Twin-facet diamond core
+      emblem=`
+        <polygon points="40,23.5 48.2,34 40,44.5 31.8,34" fill="url(#${gId}-accent)" fill-opacity=".85" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
+        <line x1="40" y1="23.8" x2="40" y2="44.2" stroke="#141925" stroke-width="1.5"/>`;
+    }else if(id==='modes_3'){
+      // Triad prism triangle (EMOM / Tabata / AMRAP)
+      emblem=`
+        <polygon points="40,23.2 49,39.5 31,39.5" fill="url(#${gId}-accent)" fill-opacity=".82" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
+        <circle cx="40" cy="34.2" r="2.1" fill="#141925"/>`;
+    }else if(m==='early'){
+      // Sunrise horizon inside winged diamond
+      emblem=`
+        <line x1="30.5" y1="38.5" x2="49.5" y2="38.5" stroke="url(#${gId}-metal)" stroke-width="2"/>
+        <path d="M33.8 38.5 A6.2 6.2 0 0 1 46.2 38.5" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
+        <line x1="40" y1="25.2" x2="40" y2="28.4" stroke="url(#${gId}-metal)" stroke-width="1.7"/>
+        <line x1="33.4" y1="28.2" x2="35.6" y2="30.4" stroke="url(#${gId}-metal)" stroke-width="1.55"/>
+        <line x1="46.6" y1="28.2" x2="44.4" y2="30.4" stroke="url(#${gId}-metal)" stroke-width="1.55"/>`;
     }else{
-      emblem=`<polygon points="24,15.6 31.8,28.4 16.2,28.4" fill="currentColor" fill-opacity=".2" stroke-width="1.8"/><circle cx="24" cy="24" r="1.7" fill="currentColor" stroke="none"/>`;
+      // Double day twin stacked chevrons inside winged diamond
+      emblem=`
+        <path d="M32.5 32.5 L40 25.5 L47.5 32.5" stroke="url(#${gId}-accent)" stroke-width="2.5"/>
+        <path d="M32.5 39.8 L40 32.8 L47.5 39.8" stroke="url(#${gId}-metal)" stroke-width="2.5"/>`;
     }
   }
 
-  return `<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${baseShape}${innerFrame}${meisterHighlight}${emblem}</svg>`;
+  return `<svg viewBox="0 0 80 68" width="${w}" height="${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${defs}${frame}${emblem}</svg>`;
 }
 function fmtAchUnlockDate(iso){
   const d=new Date(iso);
@@ -7441,7 +7524,7 @@ function openAchievementModal(achId){
     ?'Durch reguläres App-Training entdecken. Die genaue Bedingung bleibt bis zur Freischaltung verborgen.'
     :def.desc;
   const catLbl=getAchievementCategoryLabel(def);
-  const crestSvg=getAchievementCrestSvg(def,unlocked,132);
+  const crestSvg=getAchievementCrestSvg(def,unlocked,140,'mod');
   const unlockDate=unlocked?fmtAchUnlockDate(unlockIso):'';
 
   const statusBoxHtml=unlocked
@@ -7560,7 +7643,7 @@ function renderAchievementsCard(now=Date.now()){
     const title=(def.secret&&!unlocked)?'Geheime Auszeichnung':def.title;
     const desc=(def.secret&&!unlocked)?'Durch reguläres App-Training entdecken':def.desc;
     const progTxt=unlocked?'Erreicht':(def.secret?'?':`${cur}/${def.target}`);
-    const crestSvg=getAchievementCrestSvg(def,unlocked,40);
+    const crestSvg=getAchievementCrestSvg(def,unlocked,66,'grid');
     return `<button type="button" class="ach-item ${unlocked?'unlocked':'locked'}" data-ach-id="${esc(def.id)}">
       <div class="ach-itop">
         <span class="ach-tier">${esc(def.tier)}</span>
@@ -9700,50 +9783,45 @@ function infoHtml(){
     </g>
   </svg>`;
   return `<div class="inf"><div class="inf-emblem" aria-hidden="true">${emblemHtml}</div><div class="inf-wordmark"><div class="inf-brand"><span class="inf-title">EMOM</span>${proBadgeHtml}</div><div class="inf-sub">EVERY MINUTE ON THE MINUTE</div></div></div>`+
-    `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; XP-System</span><small>Wie funktioniert’s?</small></span><i class="chev"></i></button>`+
+    `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; Regeln</span><small>Modi, XP, Streak, Kalender &amp; Backup</small></span><i class="chev"></i></button>`+
     `<div class="srow"><span>Lizenz &amp; Edition<small>${licSub}</small></span><span class="sv"><span class="pro-badge">${licVal}</span></span></div>`+
     [['Von',APP_AUTHOR],['Version',APP_VERSION],['Stand',APP_DATE]].map(([l,v])=>`<div class="srow"><span>${l}</span><span class="sv">${esc(v)}</span></div>`).join('')+
-    `<section class="inf-rules" aria-label="Regeln im Überblick">
-      <div class="inf-rules-hd">Regeln auf einen Blick</div>
-      <ul class="inf-rules-list">
-        <li><b>XP:</b> Reguläre App-XP gibt es für gültige Timer-Workouts (≥ 3 Min.; 10 XP/Min, kurzer Intervall-Boost und Abschluss-Bonus). Aktive Tages-Impulse (+25 XP) und Wochen-Challenges (+75 XP) vergeben kleine gedeckelte Boni; externe Aktivitäten geben 0 reguläre App-XP.</li>
-        <li><b>Streak:</b> Ein lokaler Kalendertag (<code>YYYY-MM-DD</code>) zählt durch mindestens 1 App-Workout oder 1 externe Aktivität als aktiv. Innerhalb von 48 Stunden bleibt der Streak aktiv; nach über 48 Stunden Pause greift automatisch 1 Streak Freeze – externe Aktivitäten verbrauchen keinen Freeze.</li>
-        <li><b>Erfolge &amp; Challenges:</b> Fortschritt wird aus deiner Trainingshistorie und dem bestehenden Streak berechnet (Tages-Impuls täglich, Wochen-Challenge Mo–So in lokaler Zeit). Nach einem Backup-Import werden Auszeichnungen und Challenges konsistent mit den geladenen Daten abgeglichen.</li>
-      </ul>
-    </section>`+
     '<div class="snote">Alles läuft lokal auf deinem Gerät. Einstellungen, eigene Übungen und Workouts bleiben im Browser gespeichert.</div>';
 }
 
 function guideHtml(){
   const ranks=GamificationEngine.RANKS;
+  const calIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="8" y1="2.5" x2="8" y2="6"/><line x1="16" y1="2.5" x2="16" y2="6"/><line x1="3" y1="9.5" x2="21" y2="9.5"/></svg>';
+  const trophyIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>';
+  const saveIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
   return `<div class="gwrap">
-    <details class="gcard" open>
+    <details class="gcard">
       <summary>
-        <span class="gsum-l"><span class="gico">${ICONS.clock}</span><span>So funktioniert der EMOM-Timer</span></span>
+        <span class="gsum-l"><span class="gico">${ICONS.clock}</span><span>Training &amp; Modi</span></span>
         <i class="gchev" aria-hidden="true"></i>
       </summary>
       <div class="gbody">
-        <p><b>EMOM</b> steht für <b>Every Minute On the Minute</b>: Zu Beginn jedes Intervalls startest du eine Übung. Je schneller du fertig bist, desto mehr Restzeit bleibt bis zur nächsten Runde.</p>
         <ul class="glist">
-          <li><b>Durchgänge &amp; Intervalle:</b> Stelle im Tab <i>Training</i> die Anzahl der Durchgänge, Arbeitsdauer sowie optionale Pausen zwischen Übungen und Sätzen ein.</li>
-          <li><b>Weitere Modi:</b> Nutze <b>Intervall</b> für feste Work/Rest-Zyklen, <b>AMRAP</b> für maximale Runden gegen die Uhr oder <b>Pause</b> als reinen Satzpausen-Timer.</li>
+          <li><b>EMOM:</b> Zu Beginn jeder Minute startest du eine Übung. Je schneller du fertig bist, desto mehr Restzeit bleibt bis zum nächsten Intervall.</li>
+          <li><b>Intervall:</b> Feste Wechsel zwischen Belastung und Pause über konfigurierbare Durchgänge und Sätze.</li>
+          <li><b>AMRAP &amp; Pause:</b> Bei <b>AMRAP</b> zählst du maximale Runden gegen die Uhr; <b>Pause</b> dient als reiner Satzpausen-Timer.</li>
         </ul>
       </div>
     </details>
 
-    <details class="gcard" open>
+    <details class="gcard">
       <summary>
-        <span class="gsum-l"><span class="gico">${getSymbolSvg('bolt','bolt')}</span><span>XP-Verdienste &amp; Ränge</span></span>
+        <span class="gsum-l"><span class="gico">${getSymbolSvg('bolt','bolt')}</span><span>XP, Ränge &amp; Streak</span></span>
         <i class="gchev" aria-hidden="true"></i>
       </summary>
       <div class="gbody">
         <ul class="glist">
-          <li><b>Basis-XP:</b> <b>10 XP</b> pro abgeschlossener Trainingsminute (anteilig bei kürzeren Intervallen). Bei kurzen Intervallen unter <b>60 s</b> gibt es automatisch einen <b>1,2× Intensitäts-Boost</b> (12 XP/Min).</li>
-          <li><b>Abschluss-Bonus:</b> <b>+50 XP</b> für jedes vollständig beendete Workout. Beim <b>ersten gültigen Workout des Tages</b> wird der Abschluss-Bonus auf <b>+100 XP</b> verdoppelt.</li>
-          <li><b>Live-Vorschau:</b> Deine voraussichtlichen XP werden bereits vor dem Start auf jeder Karte unter <i>Workouts</i> sowie live in der Zusammenfassung im Tab <i>Training</i> angezeigt.</li>
-          <li><b>Fairplay-Regel:</b> Workouts unter <b>3 Minuten</b> sowie reine Pausen-Timer geben 0 XP. Pro Kalendertag zählen maximal <b>60 Minuten</b> Trainingszeit für XP.</li>
+          <li><b>Reguläre App-XP:</b> Entstehen aus abgeschlossenen Timer-Workouts (<b>EMOM</b>, <b>AMRAP</b>, <b>Intervall</b>; ab 3 Min., 10 XP/Min., 1,2× Boost unter 60 s sowie Abschluss- &amp; Tagesbonus) und treiben Level und Rang an.</li>
+          <li><b>Challenges &amp; Externe Aktivitäten:</b> Challenges vergeben kleine, gedeckelte Bonus-XP (+25 / +75 XP), damit das Level-Tempo fair bleibt. Externe Aktivitäten geben <b>0 reguläre App-XP</b>.</li>
+          <li><b>Streak &amp; Wochen-Streak:</b> Ein Tag zählt als aktiv, sobald mindestens <b>1 App-Workout oder 1 externe Aktivität</b> vorliegt (lokaler Tageswechsel <code>YYYY-MM-DD</code>). Der Wochen-Tracker zeigt deine aktiven Tage der laufenden Woche im Athleten-Hero.</li>
+          <li><b>Streak-Schutz &amp; Freezes:</b> Externe Aktivitäten schützen den Streak direkt und <b>verbrauchen keinen Streak-Freeze</b>; ein Freeze (max. 2) greift erst bei Lücken über das 48h-Fenster hinaus.</li>
         </ul>
-        <p><b>Die 6 Ränge von Einsteiger bis EMOM-Legende</b> (Aufstieg über gesammelte Level-XP):</p>
+        <p><b>Die 6 Ränge von Einsteiger bis EMOM-Legende:</b></p>
         <div class="granks">
           ${ranks.map(r=>{
             const lvlTxt=r.max===Infinity?`Lv. ${r.min}+`:`Lv. ${r.min}–${r.max}`;
@@ -9753,14 +9831,43 @@ function guideHtml(){
       </div>
     </details>
 
-    <details class="gcard" open>
+    <details class="gcard">
       <summary>
-        <span class="gsum-l"><span class="gico">${getSymbolSvg('flame','flame')}</span><span>Streaks &amp; Ruhetags-Schutz</span></span>
+        <span class="gsum-l"><span class="gico">${calIco}</span><span>Kalender &amp; externe Aktivitäten</span></span>
         <i class="gchev" aria-hidden="true"></i>
       </summary>
       <div class="gbody">
-        <p><b>48-Stunden-Fenster:</b> Dein Streak zählt hoch, sobald du an einem neuen Kalendertag ein gültiges Workout (≥ 3 Min.) abschließt. Liegen zwischen zwei Workouts maximal <b>48 Stunden</b>, bleibt dein Streak aktiv – ein geplanter Ruhetag schadet dir also nicht.</p>
-        <p><b>Streak Freezes (Ruhetags-Schilde):</b> Du startest mit <b>2 Schilden</b>. Vergehen doch mehr als 48 Stunden, wird automatisch 1 Freeze verbraucht, um deinen Streak vor dem Verlust zu retten. Alle <b>7 abgeschlossenen Workout-Tage</b> verdienst du 1 neues Schild zurück (max. 2 gleichzeitig).</p>
+        <ul class="glist">
+          <li><b>Ruhetage:</b> Vergangene Tage ohne Eintrag werden automatisch als Ruhetage dargestellt.</li>
+          <li><b>Getrennte Ausweisung:</b> App-Training (automatisch), externe Aktivitäten und kombinierte Tage erscheinen klar unterscheidbar im Monatsraster und Tages-Detail-Sheet.</li>
+          <li><b>Quick-Chips:</b> Manuell nachtragbar für <i>Joggen, Wandern, Rad, Krafttraining, Inliner, Schwimmen, Reiten, Mobility</i> und <i>Sonstiges</i>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="gcard">
+      <summary>
+        <span class="gsum-l"><span class="gico">${trophyIco}</span><span>Auszeichnungen &amp; Challenges</span></span>
+        <i class="gchev" aria-hidden="true"></i>
+      </summary>
+      <div class="gbody">
+        <ul class="glist">
+          <li><b>Auszeichnungen:</b> Alle Wappen in <b>3 Stufen</b> (Basis, Fortgeschritten, Meister sowie geheime Erfolge) werden deterministisch aus Trainingshistorie und Streak berechnet; beim Antippen öffnet sich das Detail-Modal mit Fortschritt oder Freischaltdatum.</li>
+          <li><b>Challenges:</b> Laufen als wiederkehrende Ziele (<b>Wochen-Challenge</b> Mo–So und optionaler <b>Tages-Impuls</b> in lokaler Zeit).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="gcard">
+      <summary>
+        <span class="gsum-l"><span class="gico">${saveIco}</span><span>Backup &amp; Auto-Erinnerung</span></span>
+        <i class="gchev" aria-hidden="true"></i>
+      </summary>
+      <div class="gbody">
+        <ul class="glist">
+          <li><b>.json-Export/-Import:</b> Sichert Workouts, Gamification-Daten (XP, Level, Streak), externe Aktivitäten, Erfolge sowie Einstellungen.</li>
+          <li><b>Auto-Erinnerung:</b> Erscheint dezent direkt an der Backup-Karte erst ab mindestens <b>7 Tagen</b> seit dem letzten Export und mindestens <b>3 neuen oder geänderten Einträgen</b> – ohne Popups oder automatische Downloads.</li>
+        </ul>
       </div>
     </details>
   </div>`;
@@ -9803,7 +9910,7 @@ function soundPageHtml(){
     </div>`;
 }
 function renderSet(){
-  const p=sp.page,T={main:'Einstellungen',sound:'Start- & Finalsignale',voice:'Stimme',rate:'Sprechtempo',theme:'Darstellung',layout:'Layout',acc:'Akzentfarbe',pc:'Farben im Training',num:'Zahlenstil',prep:'Vorbereitung',font:'Schriftart',guide:'Anleitung & XP-System'};
+  const p=sp.page,T={main:'Einstellungen',sound:'Start- & Finalsignale',voice:'Stimme',rate:'Sprechtempo',theme:'Darstellung',layout:'Layout',acc:'Akzentfarbe',pc:'Farben im Training',num:'Zahlenstil',prep:'Vorbereitung',font:'Schriftart',guide:'Anleitung & Regeln'};
   $('#sh').hidden=p==='main';
   $('#sback').hidden=p==='main';
   $('#stitle').textContent=T[p];
