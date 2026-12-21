@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -c server.js && mkdir -p www && cp index.html www/index.html && cp -r assets www/ 2>/dev/null || true",
+    "build": "node -c server.js && mkdir -p www && cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png www/ && cp -r assets www/ 2>/dev/null || true",
     "lint": "node -c server.js"
   },
   "dependencies": {

@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <title>EMOM – Every Minute On the Minute</title>
 <meta name="theme-color" content="#0b0c12">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="EMOM">
-<link id="apple-icon" rel="apple-touch-icon" href="">
-<link id="fav-icon" rel="icon" type="image/png" href="">
+<meta name="apple-mobile-web-app-title" content="EMOM Pro">
+<link rel="manifest" href="/manifest.webmanifest">
+<link id="apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link id="fav-icon" rel="icon" type="image/png" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@300;400;600;700&family=Oswald:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -580,8 +582,8 @@ main#setup{
 }
 .ex-item{
   display:flex;
-  align-items:center;
-  gap:8px;
+  flex-direction:column;
+  gap:6px;
   background:var(--card);
   border:0;
   border-radius:15px;
@@ -589,6 +591,39 @@ main#setup{
   transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
   user-select:none;
   -webkit-user-select:none;
+}
+.ex-main{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+.ex-prog{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding-left:70px;
+  flex-wrap:wrap;
+}
+.ex-prog-btn{
+  border:0;
+  border-radius:8px;
+  background:var(--card2);
+  color:var(--fg);
+  font-size:.74rem;
+  font-weight:700;
+  padding:4px 9px;
+  line-height:1.2;
+  transition:background .15s,transform .12s;
+}
+.ex-prog-btn:active{transform:scale(.95)}
+.ex-lvl{
+  margin-left:auto;
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--mut);
+  letter-spacing:.02em;
 }
 .ex-item.dragging{
   position:relative;
@@ -657,6 +692,191 @@ main#setup{
 }
 .drag-handle:active{cursor:grabbing;color:var(--fg)}
 .drag-handle svg{width:18px;height:18px;pointer-events:none}
+
+/* Kompakter Calisthenics Workout-Generator (Dark Platinum Abgrenzung) */
+.gen-card{
+  background:linear-gradient(180deg,rgba(205,214,224,.085),rgba(148,160,175,.045)),var(--card);
+  border:1px solid rgba(210,220,232,.18);
+  border-radius:16px;
+  margin-bottom:14px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .18s,box-shadow .18s;
+}
+.gen-card[open]{
+  border-color:rgba(210,220,232,.28);
+  box-shadow:0 12px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.gen-sum{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 16px;
+  background:linear-gradient(180deg,rgba(226,232,240,.065),rgba(203,213,225,.02));
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.gen-card[open] .gen-sum{
+  background:linear-gradient(180deg,rgba(226,232,240,.11),rgba(203,213,225,.035));
+  border-bottom:1px solid rgba(210,220,232,.16);
+}
+.gen-sum::-webkit-details-marker{display:none}
+.gen-sum-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex:1;
+}
+.gen-ico{
+  width:28px;height:28px;
+  border-radius:9px;
+  background:color-mix(in srgb,var(--acc) 18%,transparent);
+  color:var(--acc);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.gen-ico svg{width:16px;height:16px}
+.gen-sum-txt{min-width:0;flex:1}
+.gen-sum-txt b{
+  display:block;
+  font-size:.9rem;
+  font-weight:800;
+  line-height:1.2;
+}
+.gen-sum-txt small{
+  display:block;
+  font-size:.74rem;
+  color:var(--mut);
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-top:2px;
+}
+.gen-chev{
+  width:18px;height:18px;
+  color:var(--mut);
+  flex-shrink:0;
+  transition:transform .2s ease;
+}
+.gen-card[open] .gen-chev{transform:rotate(180deg)}
+.gen-body{
+  padding:12px 16px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.gen-row{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-top:2px;
+}
+.gen-lbl{
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.gen-seg{
+  display:grid;
+  gap:6px;
+}
+.gen-seg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gen-seg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gen-seg button{
+  border:1px solid rgba(210,220,232,.11);
+  border-radius:10px;
+  background:rgba(15,19,28,.58);
+  color:var(--mut);
+  font-size:.78rem;
+  font-weight:700;
+  padding:8px 4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:background .15s,color .15s,border-color .15s,transform .12s;
+}
+.gen-seg button:active{transform:scale(.96)}
+.gen-seg button.on{
+  background:color-mix(in srgb,var(--acc) 22%,var(--card2));
+  border-color:color-mix(in srgb,var(--acc) 75%,transparent);
+  color:var(--fg);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent);
+}
+.gen-go{
+  margin-top:2px;
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:11px 14px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 75%,#000));
+  color:var(--on);
+  font-size:.9rem;
+  font-weight:800;
+  letter-spacing:.02em;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 32%,transparent);
+  transition:transform .12s;
+}
+.gen-go:active{transform:scale(.98)}
+
+/* Kompakte Warm-up- & Pacing-Presets */
+.qpre-bar{
+  margin-bottom:12px;
+}
+.qpre-lbl{
+  display:block;
+  margin:0 2px 6px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.qpre-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+}
+.qpre-btn{
+  border:0;
+  border-radius:13px;
+  background:var(--card);
+  color:var(--fg);
+  padding:9px 8px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:3px;
+  min-width:0;
+  transition:background .15s,box-shadow .15s,transform .12s;
+}
+.qpre-btn:active{transform:scale(.97)}
+.qpre-btn b{
+  display:block;
+  font-size:.78rem;
+  font-weight:800;
+  line-height:1.18;
+  color:var(--fg);
+}
+.qpre-btn small{
+  display:block;
+  font-size:.66rem;
+  font-weight:600;
+  line-height:1.2;
+  color:var(--mut);
+}
+.qpre-btn.on{
+  background:color-mix(in srgb,var(--acc) 18%,var(--card));
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 72%,transparent);
+}
 
 /* Summary Glow Card & Start CTA – komplett rahmenlos */
 .sum-card{
@@ -1459,9 +1679,8 @@ button.wdel svg{width:16px;height:16px}
 
 .run-head{
   width:100%;max-width:720px;
-  height:clamp(80px,13.5vh,108px);
-  min-height:clamp(80px,13.5vh,108px);
-  max-height:clamp(80px,13.5vh,108px);
+  min-height:clamp(94px,15.5vh,128px);
+  max-height:clamp(108px,18vh,144px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   flex-shrink:0;
   overflow:hidden;
@@ -1497,6 +1716,25 @@ button.wdel svg{width:16px;height:16px}
   overflow:hidden;
   text-overflow:ellipsis;
   flex-shrink:0;
+}
+#excue{
+  width:100%;
+  max-width:min(92vw,560px);
+  margin-top:3px;
+  font-size:clamp(.76rem,min(3.5vw,2vh),.95rem);
+  font-weight:600;
+  line-height:1.25;
+  opacity:.84;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex-shrink:0;
+}
+#excue:empty{display:none}
+:root[data-cues="0"] #excue{display:none !important}
+:root[data-cues="0"] .run-head{
+  min-height:clamp(76px,13vh,104px);
+  max-height:clamp(82px,14.5vh,112px);
 }
 #tw{
   display:grid;place-items:center;
@@ -1658,6 +1896,7 @@ button.wdel svg{width:16px;height:16px}
   .run-head{height:58px;min-height:58px;max-height:58px}
   #lab{height:24px;min-height:24px;max-height:24px;font-size:.82rem}
   #ex{height:28px;min-height:28px;max-height:28px;line-height:28px;font-size:6.2vh;margin-top:4px}
+  #excue{display:none}
   #tw,[data-layout=ring] #tw,[data-layout=combo] #tw{height:38vh;min-height:38vh;max-height:38vh;width:38vh}
   #time{font-size:min(22vw,34vh)}
   .run-meta{height:76px;min-height:76px;max-height:76px}
@@ -1715,13 +1954,22 @@ button.wdel svg{width:16px;height:16px}
   border:0;border-radius:14px;
   background:var(--card);color:var(--fg);font-size:1.02rem;font-weight:600;text-align:left;
 }
-.srow small{display:block;color:var(--mut);font-size:.78rem;font-weight:400;margin-top:2px}
-.srow .sv{margin-left:auto;color:var(--acc);font-size:.95rem;text-align:right;white-space:nowrap;flex-shrink:0;max-width:52%;overflow:hidden;text-overflow:ellipsis}
+.srow>span:first-child{flex:1;min-width:0}
+.srow small{display:block;color:var(--mut);font-size:.78rem;font-weight:400;line-height:1.3;margin-top:2px}
+.srow .sv{margin-left:auto;color:var(--acc);font-size:.95rem;text-align:right;white-space:nowrap;flex-shrink:0;max-width:44%;overflow:hidden;text-overflow:ellipsis}
 .srow.srow-guide{gap:10px;padding:12px 14px}
 .srow-guide .srow-txt{flex:1;min-width:0}
 .srow-guide .srow-lbl{display:block;font-size:clamp(.86rem,3.8vw,1.02rem);line-height:1.25;white-space:nowrap}
 .srow-guide small{font-size:clamp(.72rem,3.1vw,.8rem);white-space:nowrap}
 .srow.rst span{color:var(--acc)}
+.icon-audit-intro{font-size:.82rem;color:var(--mut);line-height:1.4;margin:2px 2px 10px}
+.icon-audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.icon-audit-card{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;background:var(--card);min-width:0}
+.icon-audit-svg{width:40px;height:40px;border-radius:11px;background:var(--card2);color:var(--fg);display:grid;place-items:center;flex-shrink:0}
+.icon-audit-svg svg{width:28px;height:28px;display:block}
+.icon-audit-meta{min-width:0;flex:1}
+.icon-audit-meta b{display:block;font-size:.82rem;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-audit-meta small{display:block;font-size:.7rem;color:var(--mut);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chev{flex-shrink:0;width:8px;height:8px;margin-right:4px;border-top:2.5px solid var(--mut);border-right:2.5px solid var(--mut);transform:rotate(45deg)}
 .dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle}
 .tg{
@@ -2810,6 +3058,55 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   letter-spacing:.05em;
   text-transform:uppercase;
   color:var(--mut);
+}
+.stat-ext-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:12px;
+}
+.stat-ext{
+  padding:10px 11px;
+  border-radius:14px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+  min-width:0;
+}
+.stat-ext-lbl{
+  display:block;
+  font-size:.64rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.stat-ext-val{
+  display:block;
+  margin-top:3px;
+  font-size:1rem;
+  font-weight:900;
+  color:var(--fg);
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+}
+.stat-ext-sub{
+  display:block;
+  margin-top:3px;
+  font-size:.68rem;
+  font-weight:600;
+  color:var(--mut);
+  line-height:1.25;
+}
+.stat-ext-wide{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.stat-ext-wide .stat-ext-sub{
+  margin-top:0;
+  text-align:right;
 }
 .stat-chart-box{
   padding:12px 12px 10px;
@@ -3972,7 +4269,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Light Theme: gedämpfte Kontraste, dezente Borders & klare Wappen-Lesbarkeit */
-:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item,.wdet-dur-card,.wdet-ex-item){
+:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item,.wdet-dur-card,.wdet-ex-item,.icon-audit-card){
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(15,23,42,.04);
 }
@@ -4118,6 +4415,40 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 :root[data-theme="light"] .hist-empty{
   border-color:rgba(15,23,42,.22);
+}
+:root[data-theme="light"] .gen-card{
+  background:linear-gradient(180deg,rgba(148,163,184,.16),rgba(203,213,225,.07)),var(--surface-elevated);
+  border:1px solid rgba(100,116,139,.28);
+  box-shadow:0 2px 8px rgba(15,23,42,.06);
+}
+:root[data-theme="light"] .gen-card[open]{
+  border-color:rgba(100,116,139,.44);
+  box-shadow:0 10px 24px rgba(15,23,42,.09);
+}
+:root[data-theme="light"] .gen-sum{
+  background:linear-gradient(180deg,rgba(148,163,184,.12),rgba(203,213,225,.03));
+}
+:root[data-theme="light"] .gen-card[open] .gen-sum{
+  background:linear-gradient(180deg,rgba(148,163,184,.20),rgba(203,213,225,.06));
+  border-bottom:1px solid rgba(100,116,139,.22);
+}
+:root[data-theme="light"] :is(.gen-seg button,.ex-prog-btn){
+  border:1px solid var(--border);
+  background:var(--surface-elevated);
+}
+:root[data-theme="light"] .gen-seg button.on{
+  background:color-mix(in srgb,var(--acc) 12%,var(--surface-elevated));
+  border-color:var(--acc-ink);
+  color:var(--acc-ink);
+  box-shadow:none;
+}
+:root[data-theme="light"] :is(.qpre-btn,.stat-ext){
+  border:1px solid var(--border);
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+:root[data-theme="light"] .qpre-btn.on{
+  background:color-mix(in srgb,var(--acc) 12%,var(--surface-elevated));
+  border-color:var(--acc-ink);
 }
 </style>
 </head>
@@ -4321,6 +4652,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       </div>
     </header>
 
+    <div id="gen-wrap"></div>
+    <div id="qpre-wrap"></div>
     <div class="tabs" id="tabs"></div>
     <div id="cfg"></div>
   </div>
@@ -4424,7 +4757,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 <div id="toast"></div>
 
 <div id="run" hidden>
-  <div class="run-head"><div id="lab"></div><div id="ex"></div></div>
+  <div class="run-head"><div id="lab"></div><div id="ex"></div><div id="excue"></div></div>
   <div id="tw">
     <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
       <circle class="rb" cx="50" cy="50" r="46"/>
@@ -4509,7 +4842,7 @@ const FINAL_SND_KEY='emom_final_sound';
 const DEF=()=>({
   font:'grotesk',vol:1,signalVol:1,tick:false,snd:'orig',startSnd:'classic',finalSnd:'tada_modern',layout:'ring',voiceName:'',rate:1.05,
   phaseSplit:false,roundRestCue:true,roundCountCue:false,cdLevel:0.6,
-  theme:'dark',acc:'#8b5cf6',num:'bold',intro:true,wakelock:true,
+  theme:'dark',acc:'#8b5cf6',num:'bold',intro:true,showCues:true,wakelock:true,
   pc:{work:'#22C55E',rest:'#F43F5E',prep:'#F59E0B'},
   mode:'emom',prep:10,voice:false,beep:true,
   ex:['Squats','Liegestütze','Klimmzüge','Dips'],
@@ -4525,6 +4858,7 @@ try{
   const s=JSON.parse(localStorage.getItem('cal-timer2')||'null');
   if(s){
     cfg=Object.assign(DEF(),s);
+    cfg.showCues=cfg.showCues!==false;
     for(const k of ['emom','tab','amrap','rest'])cfg[k]=Object.assign(DEF()[k],s[k]);
     if(!Array.isArray(cfg.ex))cfg.ex=DEF().ex;
     else cfg.ex=cfg.ex.map(x=>String(x||'').trim()).filter(Boolean);
@@ -4910,89 +5244,199 @@ function renderBackupReminder(now=Date.now()){
 function exIcon(name){
   const n=(name||'').toLowerCase();
   const s='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
-  if(/australian|inverted\s*row/.test(n)){
-    return s+'<line x1="3" y1="20" x2="21" y2="20" stroke-opacity=".3"/><path d="M19 7V20M12 7H20"/><circle cx="17" cy="10.8" r="1.7" fill="currentColor" stroke="none"/><path d="M4.5 19.5L14.5 12.5L15 7"/></svg>';
+  // 1. Handstand & Inverted Push-up Varianten (vor Push-ups prüfen!)
+  if(/handstand.*(push|liegestütz|press)|hspu/.test(n)){
+    // Überkopf an Wand mit gebeugten Armen
+    return s+'<line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity=".35"/><line x1="18.5" y1="2.5" x2="18.5" y2="21" stroke-opacity=".42"/><circle cx="14" cy="18.3" r="1.6" fill="currentColor" stroke="none"/><path d="M12.2 21L10.4 17.2L14 15.2L16.8 17.2L15.8 21M14 15.2L16 3.5H18.2"/></svg>';
   }
-  if(/knee\s*raise|knieheben/.test(n)){
+  if(/wall\s*handstand|wand.*handstand|handstand/.test(n)){
+    // Wall Handstand Hold: Kopf unten, Körper vertikal nach oben an Wandlinie
+    return s+'<line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity=".35"/><line x1="18.5" y1="2.5" x2="18.5" y2="21" stroke-opacity=".42"/><circle cx="12.2" cy="17.6" r="1.6" fill="currentColor" stroke="none"/><path d="M14.5 21V15.4L16.1 3.5H18.2M14.5 15.4L12.8 13.8"/></svg>';
+  }
+  if(/pike\s*push|pike.*liegestütz/.test(n)){
+    // Umgekehrtes V (Pike Push-up)
+    return s+'<line x1="2" y1="20.5" x2="22" y2="20.5" stroke-opacity=".35"/><circle cx="17.6" cy="16.8" r="1.6" fill="currentColor" stroke="none"/><path d="M4.5 20.5L10.5 7.5L15.8 13.4L16.4 20.5"/></svg>';
+  }
+  if(/wand[-\s]*liegestütz|wall\s*push/.test(n)){
+    // Stehend gegen vertikale Wand drücken
+    return s+'<line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity=".35"/><line x1="19" y1="3" x2="19" y2="21" stroke-opacity=".42"/><circle cx="13.8" cy="7.2" r="1.7" fill="currentColor" stroke="none"/><path d="M6.2 21L13.5 10.6L19 10.6M13.5 10.6L14.5 8.8"/></svg>';
+  }
+  if(/knie[-\s]*liegestütz|knee\s*push/.test(n)){
+    // Knie am Boden, Füße hinten hoch
+    return s+'<line x1="2" y1="20.5" x2="22" y2="20.5" stroke-opacity=".35"/><circle cx="18.6" cy="10.4" r="1.7" fill="currentColor" stroke="none"/><path d="M4.5 16.5L7.6 19.8L16.2 12.6L17.2 16.2L16.2 20.2"/></svg>';
+  }
+  if(/diamant[-\s]*liegestütz|diamond\s*push/.test(n)){
+    // Enge Hände als Dreieck/Diamant unter Brust
+    return s+'<line x1="2" y1="20.5" x2="22" y2="20.5" stroke-opacity=".35"/><circle cx="18.4" cy="10.4" r="1.7" fill="currentColor" stroke="none"/><path d="M4 19.8L15.8 12.2L16.5 16.4L15.4 19.8M15.4 19.8L16.8 18.2L18.2 19.8"/></svg>';
+  }
+  if(/archer\s*push|archer[-\s]*liegestütz/.test(n)){
+    // Ein Arm gebeugt unter Schulter, zweiter Arm weit seitlich gestreckt
+    return s+'<line x1="2" y1="20.5" x2="22" y2="20.5" stroke-opacity=".35"/><circle cx="17.8" cy="10.8" r="1.7" fill="currentColor" stroke="none"/><path d="M3.8 19.6L15 12.8L14.4 20M15 12.8L20.8 19.8"/></svg>';
+  }
+
+  // 2. Pull-up / Lever / Muscle-up / Bar-Varianten (spezifisch vor allgemein!)
+  if(/front\s*lever|tucked\s*lever/.test(n)){
+    // Tucked Front Lever: horizontale Rückenlinie unter Stange + angezogene Knie
+    return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="6.2" cy="12.5" r="1.6" fill="currentColor" stroke="none"/><path d="M7.5 4L9.8 12.5H17.5L14.5 9L17.5 8.5"/></svg>';
+  }
+  if(/muscle[\s-]*up/.test(n)){
+    // Muscle-up: Übergang über die Stange
+    return s+'<line x1="3" y1="11.5" x2="21" y2="11.5"/><circle cx="12" cy="4.2" r="1.7" fill="currentColor" stroke="none"/><path d="M8 11.5L7.5 8.2L12 7.2L16.5 8.2L16 11.5M12 7.2V14.5L10.6 20.8M12 14.5L13.4 20.8"/></svg>';
+  }
+  if(/australian|inverted\s*row/.test(n)){
+    return s+'<line x1="3" y1="20" x2="21" y2="20" stroke-opacity=".35"/><path d="M19 7V20M12 7H20"/><circle cx="17" cy="10.8" r="1.7" fill="currentColor" stroke="none"/><path d="M4.5 19.5L14.5 12.5L15 7"/></svg>';
+  }
+  if(/scapula\s*pull/.test(n)){
+    // Gestreckte Arme an Stange, Schultern aktiv nach unten gezogen
+    return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="9.2" r="1.7" fill="currentColor" stroke="none"/><path d="M8.8 4L9.5 11.5H14.5L15.2 4M12 11.5V16.8L10.6 21.2M12 16.8L13.4 21.2M7 10.5L8.2 12M17 10.5L15.8 12"/></svg>';
+  }
+  if(/negativ.*klimm|negative\s*pull/.test(n)){
+    // Negativ-Klimmzüge: oben an Stange + Abwärtspfeil
+    return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="11" cy="6.6" r="1.7" fill="currentColor" stroke="none"/><path d="M7.5 4L7.2 8.2L11 9.8L14.8 8.2L14.5 4M11 9.8V16.5L9.5 21M11 16.5L12.5 21"/><path d="M19 10.5V17.5M17.3 15.8L19 17.5L20.7 15.8"/></svg>';
+  }
+  if(/archer\s*pull/.test(n)){
+    // Archer Pull-up: ein Arm gebeugt zur Seite, anderer Arm lang gestreckt
+    return s+'<line x1="2" y1="4" x2="22" y2="4"/><circle cx="8.5" cy="6.8" r="1.6" fill="currentColor" stroke="none"/><path d="M5 4L5.5 8.5L8.5 9.5L18.5 4M8.5 9.5V16L7.2 21M8.5 16L9.8 21"/></svg>';
+  }
+  if(/chin[\s-]*up/.test(n)){
+    // Chin-up: enger Griff, Kinn klar über/an der Stange
+    return s+'<line x1="3" y1="5.5" x2="21" y2="5.5"/><circle cx="12" cy="3.6" r="1.6" fill="currentColor" stroke="none"/><path d="M9.5 5.5L9.2 9.5L12 8.5L14.8 9.5L14.5 5.5M12 8.5V15.5L10.4 21M12 15.5L13.6 21"/></svg>';
+  }
+  if(/knee\s*raise|knieheben(?![a-zäöü])/.test(n)){
     return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M8.5 4L10 9.5H14L15.5 4M12 9.5V14.5L17 12L15.5 16.8"/></svg>';
   }
   if(/leg\s*raise|hängend|hanging/.test(n)){
     return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M8.5 4L10 9.5H14L15.5 4M12 9.5V15.5L19 14.5"/></svg>';
   }
-  if(/box\s*jump|kastensprung|plyo\s*box/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><path d="M14 21V13.5H20.5V21"/><circle cx="9.5" cy="5" r="1.7" fill="currentColor" stroke="none"/><path d="M9 7.6L7.2 12.2L11.5 10.6L10.5 14.5M7.2 12.2L5 16.2M9 8.6L13 6.8"/></svg>';
-  }
-  if(/klimm|pull|chin/.test(n)){
+  if(/klimm|pull/.test(n)){
     return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M7.5 4L6.8 8.5L9.5 10.5H14.5L17.2 8.5L16.5 4M12 10.5V16M12 16L10.3 21.5M12 16L13.7 21.5"/></svg>';
   }
-  if(/(kurzhantel|dumbbell|\bkh\b).*(ruder|row)|einarmig.*ruder/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="17" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M15 9.2L9.5 12.2L8.2 21M9.5 12.2L12.5 21M14.2 9.8L13.8 14.5"/><line x1="11.5" y1="15.8" x2="16.1" y2="15.8"/><line x1="11.5" y1="14.2" x2="11.5" y2="17.4"/><line x1="16.1" y1="14.2" x2="16.1" y2="17.4"/></svg>';
-  }
-  if(/(kurzhantel|dumbbell|\bkh\b).*(ausfall|lunge)/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="11.5" cy="4.8" r="1.7" fill="currentColor" stroke="none"/><path d="M11.5 7.4V13.6H16.8V20.5M11.5 13.6L7.2 18.2L4.2 20.5M11.5 9L14.5 12.2"/><line x1="13" y1="12.2" x2="16" y2="12.2"/><line x1="13" y1="10.9" x2="13" y2="13.5"/><line x1="16" y1="10.9" x2="16" y2="13.5"/></svg>';
-  }
-  if(/(kurzhantel|dumbbell|\bkh\b).*(squat|kniebeug)/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="13" cy="5.2" r="1.7" fill="currentColor" stroke="none"/><path d="M12.2 8.2L8.4 13.8L14.2 14.4L12.6 20.5H15.2M12.2 8.8L16.2 11.4"/><line x1="16.2" y1="9.6" x2="16.2" y2="13.2"/><line x1="15" y1="9.6" x2="17.4" y2="9.6"/><line x1="15" y1="13.2" x2="17.4" y2="13.2"/></svg>';
-  }
-  if(/goblet/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="12.5" cy="5.2" r="1.7" fill="currentColor" stroke="none"/><path d="M12 8.2L8.4 13.8L14.2 14.4L12.6 20.5H15.2M12 9L16.2 10.6"/><circle cx="17.6" cy="11.2" r="1.9"/></svg>';
-  }
-  if(/hammer\s*curl/.test(n)){
-    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".3"/><circle cx="11" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M11 8V14.5L9.2 20.5M11 14.5L13 20.5M11 9.5L13.5 13.2L16.5 10.5"/><line x1="16.5" y1="7.2" x2="16.5" y2="12.2"/><line x1="15.1" y1="7.2" x2="17.9" y2="7.2"/><line x1="15.1" y1="12.2" x2="17.9" y2="12.2"/></svg>';
-  }
-  if(/curl/.test(n)){
-    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".3"/><circle cx="11" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M11 8V14.5L9.2 20.5M11 14.5L13 20.5M11 9.5L14 13L15.8 9.2"/><line x1="13.8" y1="8.8" x2="17.8" y2="8.8"/><line x1="13.8" y1="7.4" x2="13.8" y2="10.2"/><line x1="17.8" y1="7.4" x2="17.8" y2="10.2"/></svg>';
-  }
-  if(/schulterdrück|shoulder\s*press|overhead\s*press|military\s*press|arnold\s*press/.test(n)){
-    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".3"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M12 10V15L10 20.5M12 15L14 20.5M7.5 4.8L8.2 9.8H15.8L16.5 4.8"/><line x1="5.6" y1="4.5" x2="9.4" y2="4.5"/><line x1="14.6" y1="4.5" x2="18.4" y2="4.5"/><line x1="5.6" y1="3.3" x2="5.6" y2="5.7"/><line x1="9.4" y1="3.3" x2="9.4" y2="5.7"/><line x1="14.6" y1="3.3" x2="14.6" y2="5.7"/><line x1="18.4" y1="3.3" x2="18.4" y2="5.7"/></svg>';
-  }
-  if(/seitheb|lateral\s*raise|frontheb|front\s*raise/.test(n)){
-    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".3"/><circle cx="12" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><path d="M12 8.2V14.8L10 20.5M12 14.8L14 20.5M5 10.5H19"/><line x1="4.2" y1="8.8" x2="4.2" y2="12.2"/><line x1="19.8" y1="8.8" x2="19.8" y2="12.2"/></svg>';
-  }
-  if(/kreuzheb|deadlift|rdl|rumän/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="16.5" cy="8.2" r="1.7" fill="currentColor" stroke="none"/><path d="M14.5 9.8L8.8 12.2L9.8 20.5M14 10.2L15.6 17.2"/><line x1="13" y1="18.2" x2="18.2" y2="18.2"/><line x1="13" y1="16.6" x2="13" y2="19.8"/><line x1="18.2" y1="16.6" x2="18.2" y2="19.8"/></svg>';
-  }
-  if(/bankdrück|bench\s*press|chest\s*press/.test(n)){
-    return s+'<path d="M3 16.5H19M5.5 16.5V20.5M16.5 16.5V20.5"/><circle cx="6.2" cy="13.5" r="1.6" fill="currentColor" stroke="none"/><path d="M8.5 14.2H16.5L18.5 16.5M12.5 14.2V7.8"/><line x1="10" y1="7.5" x2="15" y2="7.5"/><line x1="10" y1="6" x2="10" y2="9"/><line x1="15" y1="6" x2="15" y2="9"/></svg>';
-  }
-  if(/liegestütz|push/.test(n)){
-    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".3"/><circle cx="18.5" cy="9.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4.5 19.2L16.5 11.5M16 11.8L17.2 15.5L15.8 19.5"/></svg>';
+
+  // 3. Push & Dip Varianten
+  if(/bank[-\s]*dip|bench\s*dip/.test(n)){
+    // Bank-Dips: Hände auf Bank hinten, Beine nach vorn auf Boden
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><path d="M3 13H8V21"/><circle cx="10.2" cy="8.5" r="1.7" fill="currentColor" stroke="none"/><path d="M7 13L9.5 15.8L14.5 19.8H20M9.5 11.2L9.5 15.8"/></svg>';
   }
   if(/dip/.test(n)){
     return s+'<path d="M4.5 12H7.5M6 12V21M16.5 12H19.5M18 12V21"/><circle cx="12" cy="5.5" r="1.8" fill="currentColor" stroke="none"/><path d="M6.5 12L9.5 9H14.5L17.5 12M12 9V15.5M12 15.5L10.2 21M12 15.5L13.8 21"/></svg>';
   }
+  if(/liegestütz|push/.test(n)){
+    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".35"/><circle cx="18.5" cy="9.5" r="1.8" fill="currentColor" stroke="none"/><path d="M4.5 19.2L16.5 11.5M16 11.8L17.2 15.5L15.8 19.5"/></svg>';
+  }
+
+  // 4. Equipment (Kurzhantel / Kettlebell / Langhantel)
+  if(/(kurzhantel|dumbbell|\bkh\b).*(ruder|row)|einarmig.*ruder/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="17" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M15 9.2L9.5 12.2L8.2 21M9.5 12.2L12.5 21M14.2 9.8L13.8 14.5"/><line x1="11.5" y1="15.8" x2="16.1" y2="15.8"/><line x1="11.5" y1="14.2" x2="11.5" y2="17.4"/><line x1="16.1" y1="14.2" x2="16.1" y2="17.4"/></svg>';
+  }
+  if(/(kurzhantel|dumbbell|\bkh\b).*(ausfall|lunge)/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="11.5" cy="4.8" r="1.7" fill="currentColor" stroke="none"/><path d="M11.5 7.4V13.6H16.8V20.5M11.5 13.6L7.2 18.2L4.2 20.5M11.5 9L14.5 12.2"/><line x1="13" y1="12.2" x2="16" y2="12.2"/><line x1="13" y1="10.9" x2="13" y2="13.5"/><line x1="16" y1="10.9" x2="16" y2="13.5"/></svg>';
+  }
+  if(/(kurzhantel|dumbbell|\bkh\b).*(squat|kniebeug)/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="13" cy="5.2" r="1.7" fill="currentColor" stroke="none"/><path d="M12.2 8.2L8.4 13.8L14.2 14.4L12.6 20.5H15.2M12.2 8.8L16.2 11.4"/><line x1="16.2" y1="9.6" x2="16.2" y2="13.2"/><line x1="15" y1="9.6" x2="17.4" y2="9.6"/><line x1="15" y1="13.2" x2="17.4" y2="13.2"/></svg>';
+  }
+  if(/goblet/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="12.5" cy="5.2" r="1.7" fill="currentColor" stroke="none"/><path d="M12 8.2L8.4 13.8L14.2 14.4L12.6 20.5H15.2M12 9L16.2 10.6"/><circle cx="17.6" cy="11.2" r="1.9"/></svg>';
+  }
+  if(/hammer\s*curl/.test(n)){
+    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".35"/><circle cx="11" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M11 8V14.5L9.2 20.5M11 14.5L13 20.5M11 9.5L13.5 13.2L16.5 10.5"/><line x1="16.5" y1="7.2" x2="16.5" y2="12.2"/><line x1="15.1" y1="7.2" x2="17.9" y2="7.2"/><line x1="15.1" y1="12.2" x2="17.9" y2="12.2"/></svg>';
+  }
+  if(/curl/.test(n)){
+    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".35"/><circle cx="11" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M11 8V14.5L9.2 20.5M11 14.5L13 20.5M11 9.5L14 13L15.8 9.2"/><line x1="13.8" y1="8.8" x2="17.8" y2="8.8"/><line x1="13.8" y1="7.4" x2="13.8" y2="10.2"/><line x1="17.8" y1="7.4" x2="17.8" y2="10.2"/></svg>';
+  }
+  if(/schulterdrück|shoulder\s*press|overhead\s*press|military\s*press|arnold\s*press/.test(n)){
+    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".35"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M12 10V15L10 20.5M12 15L14 20.5M7.5 4.8L8.2 9.8H15.8L16.5 4.8"/><line x1="5.6" y1="4.5" x2="9.4" y2="4.5"/><line x1="14.6" y1="4.5" x2="18.4" y2="4.5"/><line x1="5.6" y1="3.3" x2="5.6" y2="5.7"/><line x1="9.4" y1="3.3" x2="9.4" y2="5.7"/><line x1="14.6" y1="3.3" x2="14.6" y2="5.7"/><line x1="18.4" y1="3.3" x2="18.4" y2="5.7"/></svg>';
+  }
+  if(/seitheb|lateral\s*raise|frontheb|front\s*raise/.test(n)){
+    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".35"/><circle cx="12" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><path d="M12 8.2V14.8L10 20.5M12 14.8L14 20.5M5 10.5H19"/><line x1="4.2" y1="8.8" x2="4.2" y2="12.2"/><line x1="19.8" y1="8.8" x2="19.8" y2="12.2"/></svg>';
+  }
+  if(/kreuzheb|deadlift|rdl|rumän/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="16.5" cy="8.2" r="1.7" fill="currentColor" stroke="none"/><path d="M14.5 9.8L8.8 12.2L9.8 20.5M14 10.2L15.6 17.2"/><line x1="13" y1="18.2" x2="18.2" y2="18.2"/><line x1="13" y1="16.6" x2="13" y2="19.8"/><line x1="18.2" y1="16.6" x2="18.2" y2="19.8"/></svg>';
+  }
+  if(/bankdrück|bench\s*press|chest\s*press/.test(n)){
+    return s+'<path d="M3 16.5H19M5.5 16.5V20.5M16.5 16.5V20.5"/><circle cx="6.2" cy="13.5" r="1.6" fill="currentColor" stroke="none"/><path d="M8.5 14.2H16.5L18.5 16.5M12.5 14.2V7.8"/><line x1="10" y1="7.5" x2="15" y2="7.5"/><line x1="10" y1="6" x2="10" y2="9"/><line x1="15" y1="6" x2="15" y2="9"/></svg>';
+  }
+
+  // 5. Legs & Jumps (spezifische zuerst!)
+  if(/wall\s*sit|wandsitz/.test(n)){
+    // Rücken an vertikaler Wand, Knie 90°
+    return s+'<line x1="6" y1="3" x2="6" y2="21" stroke-opacity=".42"/><line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity=".35"/><circle cx="8.8" cy="5.4" r="1.7" fill="currentColor" stroke="none"/><path d="M8.5 8.2V14.5H15V20.5M8.5 10.2L13.5 10.8"/></svg>';
+  }
+  if(/pistol/.test(n)){
+    // Einbeinige Kniebeuge mit nach vorn gestrecktem Freibein
+    return s+'<line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity=".35"/><circle cx="10.2" cy="5.4" r="1.7" fill="currentColor" stroke="none"/><path d="M9.8 8.2L7.8 14L11.2 16.8L9.8 20.5M7.8 14H19.5M9.8 9.6L16.5 10.6"/></svg>';
+  }
+  if(/bulgarian|split\s*squat/.test(n)){
+    // Hinterer Fuß auf Bank/Erhöhung, vorderes Bein gebeugt
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><path d="M3 15.8H7.2V21"/><circle cx="12.5" cy="5.2" r="1.7" fill="currentColor" stroke="none"/><path d="M12.2 8L11.5 13.8H17.2V20.5M11.5 13.8L7.2 15.6M12.2 9.8L15.2 11.4"/></svg>';
+  }
+  if(/box\s*jump|kastensprung|plyo\s*box/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><path d="M14 21V13.5H20.5V21"/><circle cx="9.5" cy="5" r="1.7" fill="currentColor" stroke="none"/><path d="M9 7.6L7.2 12.2L11.5 10.6L10.5 14.5M7.2 12.2L5 16.2M9 8.6L13 6.8"/></svg>';
+  }
+  if(/jump\s*squat|sprung.*kniebeug/.test(n)){
+    // Dynamischer Squat Jump in der Luft
+    return s+'<line x1="3" y1="21.5" x2="21" y2="21.5" stroke-opacity=".35"/><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M7.5 5.4L12 8.2L16.5 5.4M12 7.5V12.8L8.6 15.8L10.4 18.2M12 12.8L15.4 15.8L13.6 18.2"/></svg>';
+  }
   if(/squat|kniebeuge/.test(n)){
-    return s+'<line x1="3" y1="21" x2="21" y2="21" stroke-opacity=".3"/><circle cx="13.5" cy="5.5" r="1.8" fill="currentColor" stroke="none"/><path d="M12.5 8.5L8.5 14L14.5 14.5L13 20H15.5M12.5 9L18.5 9.5"/></svg>';
+    return s+'<line x1="3" y1="21" x2="21" y2="21" stroke-opacity=".35"/><circle cx="13.5" cy="5.5" r="1.8" fill="currentColor" stroke="none"/><path d="M12.5 8.5L8.5 14L14.5 14.5L13 20H15.5M12.5 9L18.5 9.5"/></svg>';
   }
   if(/ausfall|lunge/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="11.5" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M11.5 7.8V13.5H17V20M11.5 13.5L7.5 18.5L4.5 20M11.5 9.5L14.5 11.5"/></svg>';
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="11.5" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M11.5 7.8V13.5H17V20M11.5 13.5L7.5 18.5L4.5 20M11.5 9.5L14.5 11.5"/></svg>';
   }
-  if(/mountain\s*climb/.test(n)){
-    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".3"/><circle cx="18.5" cy="9.5" r="1.7" fill="currentColor" stroke="none"/><path d="M16.5 11.8V19.2M16.5 11.8L10.5 14.5L4 19.2M10.5 14.5L14 15.5L12.5 19.2"/></svg>';
+
+  // 6. Core, Bodenlagen & Rückentraining
+  if(/superman/.test(n)){
+    // Bauchlage auf Boden: Brust, Arme und Beine nach oben gewölbt
+    return s+'<line x1="2" y1="19.5" x2="22" y2="19.5" stroke-opacity=".35"/><circle cx="18.2" cy="11.6" r="1.6" fill="currentColor" stroke="none"/><path d="M3.2 12.2L8.4 16.8Q12.2 18.2 16 13.4L21.2 10.6"/></svg>';
+  }
+  if(/hollow/.test(n)){
+    // Rückenlage Hollow Body Hold: Lendenwirbelsäule am Boden, Schultern & Beine schalenförmig gehoben
+    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".35"/><circle cx="6.2" cy="12.2" r="1.6" fill="currentColor" stroke="none"/><path d="M3 10.6L6.8 14.4Q10.5 18.6 14 18.2L21 14"/></svg>';
+  }
+  if(/dead\s*bug/.test(n)){
+    // Rückenlage, ein Arm hoch + Knie 90° Tabletop + Gegenbein gestreckt
+    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".35"/><circle cx="5.2" cy="16.5" r="1.6" fill="currentColor" stroke="none"/><path d="M7.2 18.2H14.5L14.5 12.6H18.5M14.5 18.2L20.5 17M9.2 18.2V10.5"/></svg>';
+  }
+  if(/side\s*plank|seitstütz/.test(n)){
+    // Seitstütz: schräge gerade Linie auf einem Unterarm, oberer Arm hoch
+    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".35"/><circle cx="17.8" cy="9.2" r="1.6" fill="currentColor" stroke="none"/><path d="M3.5 19.4L15.4 11.2M15.4 11.2L15 19.4H18.2M15.4 11.2V5.6"/></svg>';
   }
   if(/l-sit/.test(n)){
-    return s+'<line x1="3" y1="20" x2="21" y2="20" stroke-opacity=".3"/><circle cx="10.5" cy="6.5" r="1.8" fill="currentColor" stroke="none"/><path d="M10.5 9.2V16H19M9.2 13L8.5 19.5M12 13L12.7 19.5"/></svg>';
+    // Gestützt auf Händen, aufrechter Oberkörper, gestreckte Beine horizontal
+    return s+'<line x1="2.5" y1="20" x2="21.5" y2="20" stroke-opacity=".35"/><circle cx="10.2" cy="6.2" r="1.7" fill="currentColor" stroke="none"/><path d="M10.2 8.8V15.4H19.5M8.8 12.6L8.2 19.6M11.6 12.6L12.2 19.6"/></svg>';
   }
-  if(/plank/.test(n)){
-    return s+'<line x1="2" y1="19" x2="22" y2="19" stroke-opacity=".3"/><circle cx="19" cy="11.8" r="1.7" fill="currentColor" stroke="none"/><path d="M16 13.5L10 13.8L4.5 15.5V18.2M16 13.5L16.5 18H19.5"/></svg>';
+  if(/plank|unterarmstütz/.test(n)){
+    // Klassischer horizontaler Unterarmstütz (90°-Ellbogen am Boden)
+    return s+'<line x1="2" y1="19.5" x2="22" y2="19.5" stroke-opacity=".35"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M3.6 18.8L16.2 13.8M16.2 13.8V18.8H19.6"/></svg>';
   }
-  if(/sit-?up|russian\s*twist|crunch|bauch/.test(n)){
-    return s+'<line x1="2.5" y1="19.5" x2="21.5" y2="19.5" stroke-opacity=".3"/><circle cx="6.2" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="M7.2 12.8Q8.8 18 11.5 18.5L16.5 12.5L19.5 18.5"/><path d="M7.5 12.1L14.5 10.6M8.2 14.9L14.8 13.4"/></svg>';
+  if(/mountain\s*climb/.test(n)){
+    return s+'<line x1="2" y1="20" x2="22" y2="20" stroke-opacity=".35"/><circle cx="18.5" cy="9.5" r="1.7" fill="currentColor" stroke="none"/><path d="M16.5 11.8V19.2M16.5 11.8L10.5 14.5L4 19.2M10.5 14.5L14 15.5L12.5 19.2"/></svg>';
   }
+  if(/russian\s*twist/.test(n)){
+    // Sitzender V-Twist mit angehobenen Beinen
+    return s+'<line x1="2.5" y1="20" x2="21.5" y2="20" stroke-opacity=".35"/><circle cx="7" cy="8.8" r="1.7" fill="currentColor" stroke="none"/><path d="M7.6 11.4L10.8 18.4L15.4 13.6L18.6 16.8M7.8 12.8L13.5 11.8"/></svg>';
+  }
+  if(/sit-?up|crunch|bauch/.test(n)){
+    return s+'<line x1="2.5" y1="19.5" x2="21.5" y2="19.5" stroke-opacity=".35"/><circle cx="6.2" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="M7.2 12.8Q8.8 18 11.5 18.5L16.5 12.5L19.5 18.5"/><path d="M7.5 12.1L14.5 10.6M8.2 14.9L14.8 13.4"/></svg>';
+  }
+
+  // 7. Cardio & Conditioning
   if(/burpee/.test(n)){
-    return s+'<line x1="5" y1="21.5" x2="19" y2="21.5" stroke-opacity=".3"/><circle cx="12" cy="5.8" r="1.8" fill="currentColor" stroke="none"/><path d="M8 4.5L12 9.5L16 4.5M12 8.5V14.5M12 14.5L9.5 19.5M12 14.5L14.5 19.5"/></svg>';
+    // Stütz-/Hochsprung-Dynamik mit Sprungpfeil
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="13.5" cy="10.2" r="1.6" fill="currentColor" stroke="none"/><path d="M4 20.2L11.5 13L13 20.2M11.5 13L14 14.5"/><path d="M19 15V6.2M16.8 8.5L19 6.2L21.2 8.5"/></svg>';
   }
-  if(/high\s*knee|kniehebe|running|sprint/.test(n)){
+  if(/high\s*knee|kniehebe(lauf)?|running|sprint/.test(n)){
     return s+'<circle cx="12.5" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M12 7.8L11 13.5L16 12.5L15.5 17M11 13.5L8 20M8 10.5L12 9L16 10"/></svg>';
   }
   if(/jumping\s*jack|hampelmann/.test(n)){
     return s+'<circle cx="12" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M6.5 5.5L12 9.5L17.5 5.5M12 7.8V14.5M12 14.5L7.5 20.5M12 14.5L16.5 20.5"/></svg>';
   }
+
+  // 8. Kettlebell & Hantel-Fallbacks
   if(/kettlebell.*(ruder|row)|kb.*row/.test(n)){
-    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><circle cx="17" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M15 9.2L9.5 12.2L8.2 21M9.5 12.2L12.5 21M14.2 9.8L14.2 13.8"/><path d="M12.8 14.5a1.4 1.4 0 0 1 2.8 0"/><circle cx="14.2" cy="16.8" r="2.1"/></svg>';
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="17" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M15 9.2L9.5 12.2L8.2 21M9.5 12.2L12.5 21M14.2 9.8L14.2 13.8"/><path d="M12.8 14.5a1.4 1.4 0 0 1 2.8 0"/><circle cx="14.2" cy="16.8" r="2.1"/></svg>';
   }
   if(/kettlebell|swing|snatch|turkish/.test(n)){
-    return s+'<line x1="2.5" y1="20.5" x2="21.5" y2="20.5" stroke-opacity=".3"/><circle cx="13" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><path d="M11.5 8.2L7 13.5L9.5 16.8L8.5 20M11.5 8.5L16.5 10.8"/><path d="M16.5 10.8a1.6 1.6 0 0 1 3.2 0"/><circle cx="18.1" cy="13.5" r="2.3"/></svg>';
+    return s+'<line x1="2.5" y1="20.5" x2="21.5" y2="20.5" stroke-opacity=".35"/><circle cx="13" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><path d="M11.5 8.2L7 13.5L9.5 16.8L8.5 20M11.5 8.5L16.5 10.8"/><path d="M16.5 10.8a1.6 1.6 0 0 1 3.2 0"/><circle cx="18.1" cy="13.5" r="2.3"/></svg>';
   }
   if(/kurzhantel|dumbbell|hantel/.test(n)){
     return s+'<path d="M6.5 12H17.5M4.5 9V15M6.5 7.5V16.5M17.5 7.5V16.5M19.5 9V15"/></svg>';
@@ -5026,12 +5470,289 @@ const ICONS=Object.freeze({
   bolt:APP_SYMBOL_SVGS.bolt
 });
 
+/* Kuratierte Calisthenics-Übungsbibliothek (erweiterbar) & Generator */
+const EX_DB=[
+  {id:'wall_pushups',name:'Wand-Liegestütze',pattern:'push',eq:'wall',lvl:1,cue:'Hände schulterbreit an der Wand, Rumpf fest anspannen',easier:null,harder:'knee_pushups'},
+  {id:'knee_pushups',name:'Knie-Liegestütze',pattern:'push',eq:'none',lvl:1,cue:'Gerade Linie von Knie bis Schulter, Brust kontrolliert senken',easier:'wall_pushups',harder:'pushups'},
+  {id:'pushups',name:'Liegestütze',pattern:'push',eq:'none',lvl:2,cue:'Körper wie ein Brett, Ellbogen 45° nach hinten führen',easier:'knee_pushups',harder:'diamond_pushups'},
+  {id:'diamond_pushups',name:'Diamant-Liegestütze',pattern:'push',eq:'none',lvl:3,cue:'Daumen und Zeigefinger bilden ein Dreieck unter der Brust',easier:'pushups',harder:'archer_pushups'},
+  {id:'archer_pushups',name:'Archer Push-ups',pattern:'push',eq:'none',lvl:4,cue:'Einen Arm gestreckt zur Seite führen, tief zur Arbeitshand',easier:'diamond_pushups',harder:null},
+  {id:'bench_dips',name:'Bank-Dips',pattern:'push',eq:'none',lvl:1,cue:'Schultern weg von den Ohren, sauber bis 90° beugen',easier:null,harder:'dips'},
+  {id:'dips',name:'Dips',pattern:'push',eq:'bar',lvl:3,cue:'Schultern tief drücken, Ellbogen eng nach hinten führen',easier:'bench_dips',harder:'pike_pushups'},
+  {id:'pike_pushups',name:'Pike Push-ups',pattern:'push',eq:'none',lvl:3,cue:'Hüfte hoch im umgekehrten V, Kopf kontrolliert vor die Hände',easier:'dips',harder:'wall_handstand_hold'},
+  {id:'wall_handstand_hold',name:'Wall Handstand Hold',pattern:'push',eq:'wall',lvl:4,cue:'Schultern aktiv herausdrücken, Bauch und Gesäß fest anspannen',easier:'pike_pushups',harder:'handstand_pushups'},
+  {id:'handstand_pushups',name:'Handstand-Liegestütze (HSPU)',pattern:'push',eq:'wall',lvl:4,cue:'Kontrolliert bis kurz über den Boden absenken, über Kopf hochdrücken',easier:'wall_handstand_hold',harder:null},
+
+  {id:'superman_hold',name:'Superman Hold',pattern:'pull',eq:'none',lvl:1,cue:'Brust und Beine leicht anheben, Schulterblätter zusammenziehen',easier:null,harder:'australian_pullups'},
+  {id:'scapula_pulls',name:'Scapula Pull-ups',pattern:'pull',eq:'bar',lvl:1,cue:'Arme gestreckt lassen, Schulterblätter kraftvoll nach unten ziehen',easier:'superman_hold',harder:'australian_pullups'},
+  {id:'australian_pullups',name:'Australian Pull-ups',pattern:'pull',eq:'bar',lvl:2,cue:'Körper gestreckt halten, Brust aktiv zur Stange ziehen',easier:'scapula_pulls',harder:'negative_pullups'},
+  {id:'negative_pullups',name:'Negativ-Klimmzüge',pattern:'pull',eq:'bar',lvl:2,cue:'Oben kurz halten und 3–4 Sekunden kontrolliert ablassen',easier:'australian_pullups',harder:'chinups'},
+  {id:'chinups',name:'Chin-ups',pattern:'pull',eq:'bar',lvl:3,cue:'Untergriff schulterbreit, Kinn sauber über die Stange ziehen',easier:'negative_pullups',harder:'pullups'},
+  {id:'pullups',name:'Klimmzüge',pattern:'pull',eq:'bar',lvl:3,cue:'Kein Schwung, Brust Richtung Stange ziehen, Schultern tief',easier:'chinups',harder:'archer_pullups'},
+  {id:'archer_pullups',name:'Archer Pull-ups',pattern:'pull',eq:'bar',lvl:4,cue:'Zu einer Hand hochziehen, den anderen Arm weit strecken',easier:'pullups',harder:'tucked_front_lever'},
+  {id:'tucked_front_lever',name:'Tucked Front Lever',pattern:'pull',eq:'bar',lvl:4,cue:'Arme lang lassen, Rücken waagerecht unter der Stange halten',easier:'archer_pullups',harder:'muscle_ups'},
+  {id:'muscle_ups',name:'Muscle-ups',pattern:'pull',eq:'bar',lvl:4,cue:'Explosiv bis zur Hüfte ziehen und schnell über die Stange drücken',easier:'tucked_front_lever',harder:null},
+
+  {id:'wall_sit',name:'Wall Sit',pattern:'legs',eq:'wall',lvl:1,cue:'Rücken flach an die Wand, Knie stabil im 90°-Winkel',easier:null,harder:'squats'},
+  {id:'squats',name:'Squats',pattern:'legs',eq:'none',lvl:1,cue:'Knie in Zehenrichtung führen, Brust stolz und Fersen am Boden',easier:'wall_sit',harder:'lunges'},
+  {id:'lunges',name:'Ausfallschritte',pattern:'legs',eq:'none',lvl:2,cue:'Aufrechter Oberkörper, hinteres Knie kontrolliert tief absenken',easier:'squats',harder:'bulgarian_split_squats'},
+  {id:'bulgarian_split_squats',name:'Bulgarian Split Squats',pattern:'legs',eq:'none',lvl:3,cue:'Gewicht aufs vordere Bein, sauber tief und stabil hochdrücken',easier:'lunges',harder:'jump_squats'},
+  {id:'jump_squats',name:'Jump Squats',pattern:'legs',eq:'none',lvl:3,cue:'Explosiv abspringen und weich über den Mittelfuß abfedern',easier:'bulgarian_split_squats',harder:'pistol_squats'},
+  {id:'box_jumps',name:'Box Jumps',pattern:'legs',eq:'none',lvl:3,cue:'Mit Armschwung abspringen, weich und voll auf der Box landen',easier:'jump_squats',harder:'pistol_squats'},
+  {id:'pistol_squats',name:'Pistol Squats',pattern:'legs',eq:'none',lvl:4,cue:'Standbein stabil halten, kontrolliert tief und kraftvoll hoch',easier:'jump_squats',harder:null},
+
+  {id:'dead_bug',name:'Dead Bug',pattern:'core',eq:'none',lvl:1,cue:'Unteren Rücken fest am Boden halten, gegengleich strecken',easier:null,harder:'plank'},
+  {id:'plank',name:'Plank',pattern:'core',eq:'none',lvl:1,cue:'Bauch und Gesäß fest anspannen, Becken nicht durchhängen lassen',easier:'dead_bug',harder:'side_plank'},
+  {id:'side_plank',name:'Side Plank',pattern:'core',eq:'none',lvl:2,cue:'Hüfte hoch drücken, Körper bildet eine gerade Seitenlinie',easier:'plank',harder:'hollow_hold'},
+  {id:'knee_raises',name:'Knee Raises',pattern:'core',eq:'bar',lvl:2,cue:'Ohne Schwung hängen, Knie aus der Bauchspannung hochziehen',easier:'plank',harder:'hanging_leg_raises'},
+  {id:'hollow_hold',name:'Hollow Body Hold',pattern:'core',eq:'none',lvl:3,cue:'Lendenwirbelsäule fest in den Boden pressen, Rippen nach unten',easier:'side_plank',harder:'lsit'},
+  {id:'hanging_leg_raises',name:'Hanging Leg Raises',pattern:'core',eq:'bar',lvl:3,cue:'Beine gestreckt heben, Pendeln aus den Schultern kontrollieren',easier:'knee_raises',harder:'lsit'},
+  {id:'lsit',name:'L-Sit',pattern:'core',eq:'none',lvl:4,cue:'Schultern aktiv nach unten drücken, Beine gestreckt auf Hüfthöhe',easier:'hollow_hold',harder:null},
+
+  {id:'jumping_jacks',name:'Jumping Jacks',pattern:'cardio',eq:'none',lvl:1,cue:'Leichtfüßig auf dem Vorfuß bleiben, gleichmäßiger Atemrhythmus',easier:null,harder:'high_knees'},
+  {id:'high_knees',name:'High Knees',pattern:'cardio',eq:'none',lvl:2,cue:'Knie zügig auf Hüfthöhe ziehen, Arme aktiv mitschwingen',easier:'jumping_jacks',harder:'mountain_climbers'},
+  {id:'mountain_climbers',name:'Mountain Climbers',pattern:'cardio',eq:'none',lvl:2,cue:'Schultern über den Händen halten, Knie zügig zur Brust ziehen',easier:'high_knees',harder:'burpees'},
+  {id:'burpees',name:'Burpees',pattern:'cardio',eq:'none',lvl:3,cue:'Ruhiges Tempo finden, sauber abstützen und explosiv aufrichten',easier:'mountain_climbers',harder:null}
+];
+const EX_ALIASES=Object.freeze({
+  'plank hold':'plank',
+  'unterarmstütz':'plank',
+  'seitstütz':'side_plank',
+  'push-ups':'pushups',
+  'pushups':'pushups',
+  'pull-ups':'pullups',
+  'pullups':'pullups',
+  'chin-ups':'chinups',
+  'hspu':'handstand_pushups',
+  'handstand-liegestütze':'handstand_pushups',
+  'handstand pushups':'handstand_pushups',
+  'front lever':'tucked_front_lever',
+  'muscle ups':'muscle_ups',
+  'lunges':'lunges',
+  'air squats':'squats',
+  'kniebeugen':'squats',
+  'hampelmann':'jumping_jacks',
+  'kastensprünge':'box_jumps',
+  'knieheben':'knee_raises'
+});
+function findEx(nameOrId){
+  if(!nameOrId)return null;
+  if(typeof nameOrId==='object'&&nameOrId.id)return EX_DB.find(x=>x.id===nameOrId.id)||null;
+  const q=String(nameOrId).trim().toLowerCase();
+  if(!q)return null;
+  const aliased=EX_ALIASES[q]||q;
+  return EX_DB.find(x=>x.id.toLowerCase()===aliased)||EX_DB.find(x=>x.name.toLowerCase()===q)||EX_DB.find(x=>x.name.toLowerCase()===aliased)||null;
+}
+function getExIconAuditList(){
+  const extra=[
+    {id:'unterarmstuetz',name:'Unterarmstütz',pattern:'core',eq:'none',lvl:1},
+    {id:'situps',name:'Situps',pattern:'core',eq:'none',lvl:1},
+    {id:'russian_twists',name:'Russian Twists',pattern:'core',eq:'none',lvl:2},
+    {id:'kettlebell_swings',name:'Kettlebell Swings',pattern:'cardio',eq:'none',lvl:2},
+    {id:'goblet_squats',name:'Goblet Squats',pattern:'legs',eq:'none',lvl:2},
+    {id:'kurzhantel_curls',name:'Kurzhantel Curls',pattern:'pull',eq:'none',lvl:1}
+  ];
+  return [...EX_DB,...extra].map(x=>({
+    id:x.id,
+    name:x.name,
+    pattern:x.pattern,
+    eq:x.eq,
+    lvl:x.lvl,
+    svg:exIcon(x.name)
+  }));
+}
+window.getExIconAuditList=getExIconAuditList;
+
 const LIMITS={
   emom:{d:[1,20,1],iv:[10,300,5],re:[0,120,5],rs:[0,300,5]},
   tab:{d:[1,20,1],w:[5,300,5],re:[0,120,5],rs:[0,300,5]},
   amrap:{m:[1,60,1]},
   rest:{s:[10,600,10]}
 };
+
+function generateCalisthenicsWorkout(opts={}){
+  const rawLvl=Number(opts.level);
+  const level=Number.isFinite(rawLvl)?Math.max(1,Math.min(4,Math.round(rawLvl))):2;
+  const equipment=(opts.equipment==='bar'||opts.equipment==='full')?opts.equipment:'none';
+  const goal=(opts.goal==='strength'||opts.goal==='conditioning')?opts.goal:'balanced';
+  const rawMin=Number(opts.minutes);
+  const minutes=Number.isFinite(rawMin)?Math.max(4,Math.min(40,Math.round(rawMin))):12;
+
+  const allowedEq=equipment==='none'?['none']:equipment==='bar'?['none','bar']:['none','bar','wall'];
+  const eqRank={bar:3,wall:2,none:1};
+  const pool=EX_DB.filter(x=>allowedEq.includes(x.eq));
+
+  const useFive=minutes>=15||(goal==='conditioning'&&minutes>=10);
+  let patternSeq;
+  if(goal==='conditioning'){
+    if(equipment==='none'){
+      patternSeq=useFive?['push','legs','cardio','core','cardio']:['push','legs','cardio','core'];
+    }else{
+      patternSeq=useFive?['pull','legs','cardio','push','core']:['pull','push','legs','cardio'];
+    }
+  }else if(goal==='strength'){
+    patternSeq=useFive?['pull','push','legs','core','push']:['pull','push','legs','core'];
+  }else{
+    patternSeq=useFive?['pull','push','legs','core','cardio']:['pull','push','legs','core'];
+  }
+
+  const usedIds=new Set();
+  const chosen=[];
+  const pickScore=(x,preferCompound)=>{
+    const lvlDiff=x.lvl<=level?(level-x.lvl):((x.lvl-level)*4+5);
+    const eqBoost=(equipment!=='none'&&preferCompound&&x.eq!=='none')?-0.45:0;
+    return lvlDiff+eqBoost-(eqRank[x.eq]||0)*0.05;
+  };
+  for(let idx=0;idx<patternSeq.length;idx++){
+    const pat=patternSeq[idx];
+    const prevPat=chosen.length?chosen[chosen.length-1].pattern:'';
+    const preferCompound=goal==='strength'||goal==='balanced';
+    let candidates=pool.filter(x=>x.pattern===pat&&!usedIds.has(x.id)&&x.lvl<=level);
+    if(!candidates.length)candidates=pool.filter(x=>x.pattern===pat&&!usedIds.has(x.id));
+    if(!candidates.length)candidates=pool.filter(x=>!usedIds.has(x.id)&&x.pattern!==prevPat&&x.lvl<=level);
+    if(!candidates.length)candidates=pool.filter(x=>!usedIds.has(x.id));
+    if(!candidates.length)break;
+    candidates.sort((a,b)=>pickScore(a,preferCompound)-pickScore(b,preferCompound)||a.lvl-b.lvl);
+    const pick=candidates[0];
+    usedIds.add(pick.id);
+    chosen.push(pick);
+  }
+
+  const exCount=Math.max(1,chosen.length);
+  const clampStep=(v,min,max,step)=>Math.max(min,Math.min(max,Math.round(v/step)*step));
+  if(goal==='conditioning'){
+    const w=clampStep(level===1?30:level===2?35:level===3?40:45,LIMITS.tab.w[0],LIMITS.tab.w[1],LIMITS.tab.w[2]);
+    const re=clampStep(60-w,LIMITS.tab.re[0],LIMITS.tab.re[1],LIMITS.tab.re[2]);
+    const stationSec=w+re;
+    const d=Math.max(LIMITS.tab.d[0],Math.min(LIMITS.tab.d[1],Math.round((minutes*60)/(exCount*stationSec))));
+    const tabCfg={d,w,re,rs:0};
+    return {
+      mode:'tab',
+      ex:chosen.map(x=>x.name),
+      exIds:chosen.map(x=>x.id),
+      emom:{d,iv:60,re:0,rs:0},
+      interval:tabCfg,
+      tab:tabCfg,
+      meta:{level,equipment,goal,minutes,patterns:chosen.map(x=>x.pattern)}
+    };
+  }
+  const iv=goal==='strength'?clampStep(level<=2?40:45,LIMITS.emom.iv[0],LIMITS.emom.iv[1],LIMITS.emom.iv[2]):60;
+  const re=goal==='strength'?clampStep(60-iv,LIMITS.emom.re[0],LIMITS.emom.re[1],LIMITS.emom.re[2]):0;
+  const stationSec=iv+re;
+  const d=Math.max(LIMITS.emom.d[0],Math.min(LIMITS.emom.d[1],Math.round((minutes*60)/(exCount*stationSec))));
+  const emomCfg={d,iv,re,rs:0};
+  const tabFallback={d,w:40,re:20,rs:0};
+  return {
+    mode:'emom',
+    ex:chosen.map(x=>x.name),
+    exIds:chosen.map(x=>x.id),
+    emom:emomCfg,
+    interval:tabFallback,
+    tab:tabFallback,
+    meta:{level,equipment,goal,minutes,patterns:chosen.map(x=>x.pattern)}
+  };
+}
+
+let genCfg={level:2,equipment:'none',goal:'balanced',minutes:12};
+let genOpen=false;
+const GEN_LBL={
+  level:{1:'Einsteiger',2:'Mittel',3:'Fortgeschritten',4:'Pro'},
+  equipment:{none:'Ohne Gerät',bar:'Stange',full:'Voll'},
+  goal:{balanced:'Ausgewogen',strength:'Kraft',conditioning:'Kondition'}
+};
+function renderGeneratorCard(){
+  const host=$('#gen-wrap');
+  if(!host)return;
+  const summary=`${GEN_LBL.level[genCfg.level]} · ${GEN_LBL.equipment[genCfg.equipment]} · ${GEN_LBL.goal[genCfg.goal]} · ${genCfg.minutes} Min`;
+  host.innerHTML=`<details class="gen-card" id="gen-card"${genOpen?' open':''}>
+    <summary class="gen-sum">
+      <div class="gen-sum-left">
+        <span class="gen-ico" aria-hidden="true">${getSymbolSvg('bolt','bolt')}</span>
+        <div class="gen-sum-txt">
+          <b>Workout-Generator</b>
+          <small>${esc(summary)}</small>
+        </div>
+      </div>
+      <svg class="gen-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="gen-body">
+      <div class="gen-row"><span class="gen-lbl">Level</span><div class="gen-seg c4">${[1,2,3,4].map(l=>`<button type="button" data-genlvl="${l}" class="${genCfg.level===l?'on':''}">${l===3?'Fortg.':GEN_LBL.level[l]}</button>`).join('')}</div></div>
+      <div class="gen-row"><span class="gen-lbl">Equipment</span><div class="gen-seg c3">${[['none','Ohne Gerät'],['bar','Stange'],['full','Voll']].map(([k,lbl])=>`<button type="button" data-geneq="${k}" class="${genCfg.equipment===k?'on':''}">${lbl}</button>`).join('')}</div></div>
+      <div class="gen-row"><span class="gen-lbl">Ziel</span><div class="gen-seg c3">${[['balanced','Ausgewogen'],['strength','Kraft'],['conditioning','Kondition']].map(([k,lbl])=>`<button type="button" data-gengoal="${k}" class="${genCfg.goal===k?'on':''}">${lbl}</button>`).join('')}</div></div>
+      <div class="gen-row"><span class="gen-lbl">Dauer</span><div class="gen-seg c4">${[8,12,16,20].map(m=>`<button type="button" data-genmin="${m}" class="${genCfg.minutes===m?'on':''}">${m} Min</button>`).join('')}</div></div>
+      <button type="button" class="gen-go" data-gengo="1">Generieren &amp; laden</button>
+    </div>
+  </details>`;
+  const det=$('#gen-card');
+  if(det)det.addEventListener('toggle',()=>{genOpen=det.open;});
+}
+function applyGeneratedWorkout(){
+  const res=generateCalisthenicsWorkout(genCfg);
+  activeWorkoutName='';
+  cfg.mode=res.mode==='interval'?'tab':res.mode;
+  cfg.ex=res.ex.slice();
+  if(cfg.mode==='emom')cfg.emom=Object.assign({},DEF().emom,res.emom);
+  else if(cfg.mode==='tab')cfg.tab=Object.assign({},DEF().tab,res.tab||res.interval);
+  genOpen=false;
+  renderGeneratorCard();
+  render();
+  toast(`${MODES[cfg.mode]||cfg.mode} · ${cfg.ex.length} Übungen geladen`);
+}
+
+const QUICK_PRESETS=[
+  {
+    id:'shoulder_bar',
+    title:'Schulter & Stange mobilisieren',
+    short:'Schulter & Stange',
+    sub:'4:15 Min · 30/15s',
+    mode:'tab',
+    ex:['Scapula Pull-ups','Wand-Liegestütze','Plank'],
+    tab:{d:2,w:30,re:15,rs:0}
+  },
+  {
+    id:'fullbody_ramp',
+    title:'Ganzkörper-Ramp',
+    short:'Ganzkörper-Ramp',
+    sub:'5:40 Min · 40/20s',
+    mode:'emom',
+    ex:['Jumping Jacks','Squats','Knie-Liegestütze'],
+    emom:{d:2,iv:40,re:20,rs:0}
+  },
+  {
+    id:'pacing_check',
+    title:'Tempo-/Pacing-Check',
+    short:'Tempo-Pacing',
+    sub:'5:00 Min · EMOM 60s',
+    mode:'emom',
+    ex:['Squats','Liegestütze','Australian Pull-ups','Plank','Jumping Jacks'],
+    emom:{d:1,iv:60,re:0,rs:0}
+  }
+];
+function renderQuickPresets(){
+  const host=$('#qpre-wrap');
+  if(!host)return;
+  host.innerHTML=`<div class="qpre-bar" aria-label="Warm-up & Pacing Presets">
+    <span class="qpre-lbl">Einstieg &amp; Warm-up</span>
+    <div class="qpre-list">${QUICK_PRESETS.map(p=>{
+      const on=activeWorkoutName===p.title&&cfg.mode===p.mode;
+      return `<button type="button" class="qpre-btn${on?' on':''}" data-qpre="${p.id}" title="${esc(p.title)}">
+        <b>${esc(p.short)}</b>
+        <small>${esc(p.sub)}</small>
+      </button>`;
+    }).join('')}</div>
+  </div>`;
+}
+function applyQuickPreset(id){
+  const p=QUICK_PRESETS.find(x=>x.id===id);
+  if(!p)return;
+  cfg.mode=p.mode;
+  cfg.ex=p.ex.slice();
+  if(p.mode==='emom'&&p.emom)cfg.emom=Object.assign({},DEF().emom,p.emom);
+  if(p.mode==='tab'&&p.tab)cfg.tab=Object.assign({},DEF().tab,p.tab);
+  activeWorkoutName=p.title;
+  render();
+  toast(p.title+' geladen');
+}
 
 function build(){
   const p=[],c=cfg[cfg.mode],E=names();
@@ -5106,16 +5827,28 @@ function render(){
 
   if(cfg.mode!=='rest'){
     h+=`<div class="ex-head"><b>${cfg.mode==='amrap'?'Übungen im Zirkel':'Deine Übungen'}</b><button class="add-pill" data-add="1"><i>+</i>Übung hinzufügen</button></div>`;
-    h+='<div class="ex-list" id="ex-list">'+cfg.ex.map((e,i)=>`
-      <div class="ex-item" data-idx="${i}">
-        <span class="ex-num">${i+1}</span>
-        <span class="ex-sil">${exIcon(e)}</span>
-        <button class="exb" data-pick="${i}">${esc(e)||'Übung wählen…'}</button>
-        <div class="ex-act">
-          <button class="btn-trash" data-x="${i}" aria-label="Löschen">${ICONS.trash}</button>
-          <span class="drag-handle" role="button" tabindex="0" aria-label="Verschieben">${ICONS.grip}</span>
+    h+='<div class="ex-list" id="ex-list">'+cfg.ex.map((e,i)=>{
+      const exMeta=findEx(e);
+      const easierEx=exMeta&&exMeta.easier?findEx(exMeta.easier):null;
+      const harderEx=exMeta&&exMeta.harder?findEx(exMeta.harder):null;
+      const hasProg=Boolean(easierEx||harderEx);
+      return `<div class="ex-item" data-idx="${i}">
+        <div class="ex-main">
+          <span class="ex-num">${i+1}</span>
+          <span class="ex-sil">${exIcon(e)}</span>
+          <button class="exb" data-pick="${i}">${esc(e)||'Übung wählen…'}</button>
+          <div class="ex-act">
+            <button class="btn-trash" data-x="${i}" aria-label="Löschen">${ICONS.trash}</button>
+            <span class="drag-handle" role="button" tabindex="0" aria-label="Verschieben">${ICONS.grip}</span>
+          </div>
         </div>
-      </div>`).join('')+'</div>';
+        ${hasProg?`<div class="ex-prog">
+          ${easierEx?`<button type="button" class="ex-prog-btn" data-stepex="${i}" data-dir="-1" title="${esc(easierEx.name)}">↓ Leichter</button>`:''}
+          ${harderEx?`<button type="button" class="ex-prog-btn" data-stepex="${i}" data-dir="1" title="${esc(harderEx.name)}">↑ Schwerer</button>`:''}
+          <span class="ex-lvl">Stufe ${exMeta.lvl}</span>
+        </div>`:''}
+      </div>`;
+    }).join('')+'</div>';
   }
 
   const phPreview=build();
@@ -5164,6 +5897,7 @@ function render(){
   h+=`<p class="tip">ⓘ Tipp: ${esc(pickWorkoutTip(false))}</p>`;
   $('#cfg').innerHTML=h;
   $('#go').onclick=startWorkout;
+  renderQuickPresets();
   save();
 }
 
@@ -5306,6 +6040,27 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='sback'){triggerHaptic('medium');sp.page='main';renderSet();resetMainScroll();return;}
   const d=b.dataset;
+  if(d.genlvl!==undefined){triggerHaptic('tick');genCfg.level=+d.genlvl;genOpen=true;renderGeneratorCard();return;}
+  if(d.geneq){triggerHaptic('tick');genCfg.equipment=d.geneq;genOpen=true;renderGeneratorCard();return;}
+  if(d.gengoal){triggerHaptic('tick');genCfg.goal=d.gengoal;genOpen=true;renderGeneratorCard();return;}
+  if(d.genmin!==undefined){triggerHaptic('tick');genCfg.minutes=+d.genmin;genOpen=true;renderGeneratorCard();return;}
+  if(d.gengo){triggerHaptic('medium');applyGeneratedWorkout();return;}
+  if(d.qpre){triggerHaptic('medium');applyQuickPreset(d.qpre);return;}
+  if(d.pwainstall){triggerHaptic('medium');triggerPwaInstall();return;}
+  if(d.stepex!==undefined){
+    const idx=+d.stepex,dir=+d.dir;
+    const cur=findEx(cfg.ex[idx]);
+    const nextId=cur?(dir<0?cur.easier:cur.harder):null;
+    const nextEx=nextId?findEx(nextId):null;
+    if(nextEx){
+      triggerHaptic('medium');
+      cfg.ex[idx]=nextEx.name;
+      activeWorkoutName='';
+      render();
+      toast(nextEx.name);
+    }
+    return;
+  }
   if(d.m){triggerHaptic('tick');if(cfg.mode!==d.m){activeWorkoutName='';if(d.m==='emom')cfg.emom=Object.assign({},DEF().emom);}cfg.mode=d.m;pickWorkoutTip(true);render();}
   else if(d.k){triggerHaptic('medium');adj(d.k,+d.d);render();}
   else if(d.p){triggerHaptic('medium');cfg.rest.s=+d.p;render();}
@@ -5323,7 +6078,7 @@ document.addEventListener('click',e=>{
   else if(d.act==='dreset'){
     triggerHaptic('medium');
     const x=DEF();
-    cfg.theme=x.theme;cfg.acc=x.acc;cfg.num=x.num;cfg.intro=x.intro;cfg.layout=x.layout;cfg.font=x.font;cfg.pc=x.pc;
+    cfg.theme=x.theme;cfg.acc=x.acc;cfg.num=x.num;cfg.intro=x.intro;cfg.showCues=x.showCues;cfg.layout=x.layout;cfg.font=x.font;cfg.pc=x.pc;
     applyTheme();renderSet();save();toast('Design zurückgesetzt');
   }
   else if(d.vk!==undefined){if(VOICE_DISABLED)return;triggerHaptic('medium');cfg.voiceName=d.vk;save();renderSet();say('So klingt diese Stimme.',true);}
@@ -7136,6 +7891,11 @@ function startPhase(i){
   const exEl=$('#ex');
   exEl.textContent=p.ex||'';
   fitSingleLine(exEl);
+  const cueEl=$('#excue');
+  if(cueEl){
+    const cueObj=(cfg.showCues!==false&&p.t==='work'&&p.ex)?findEx(p.ex):null;
+    cueEl.textContent=cueObj?cueObj.cue:'';
+  }
   $('#info').textContent=cfg.mode==='amrap'?`Runden: ${rounds}`:(p.info||'');
   const em=p.t!=='work';
   const nxEl=$('#nx');
@@ -7276,6 +8036,7 @@ async function finish(){
   say(notFulfilled?'Workout beendet.':'Geschafft! Gut gemacht.');
   triggerHaptic('success');
   $('#run').hidden=true;$('#run').className='';
+  const cueElDone=$('#excue');if(cueElDone)cueElDone.textContent='';
   if(typeof showView==='function')showView('train');
   GamificationEngine.openSummaryModal(gamResult);
 }
@@ -7285,6 +8046,7 @@ function stopAll(){
   unlock();
   if(!VOICE_DISABLED)try{speechSynthesis.cancel();}catch(e){}
   $('#run').hidden=true;$('#run').className='';$('#pause').style.display='';$('#pause').textContent='PAUSE';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';$('#plus').hidden=true;
+  const cueElStop=$('#excue');if(cueElStop)cueElStop.textContent='';
   pickWorkoutTip(true);
   render();
 }
@@ -7363,6 +8125,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&iv&&e.target.tagNam
 /* Übungsauswahl inkl. dauerhafter eigener Übungsbibliothek */
 const COMMON=[
   ['Körpergewicht',['Klimmzüge','Liegestütze','Dips','Pike Push-ups','Squats','Australian Pull-ups','Ausfallschritte','Hanging Leg Raises','Knee Raises','Burpees','Box Jumps','Plank','Mountain Climbers','L-Sit']],
+  ['Calisthenics-Progressionen',['Wand-Liegestütze','Knie-Liegestütze','Diamant-Liegestütze','Archer Push-ups','Bank-Dips','Wall Handstand Hold','Handstand-Liegestütze (HSPU)','Superman Hold','Scapula Pull-ups','Negativ-Klimmzüge','Chin-ups','Archer Pull-ups','Tucked Front Lever','Muscle-ups','Wall Sit','Bulgarian Split Squats','Jump Squats','Pistol Squats','Dead Bug','Side Plank','Hollow Body Hold','Jumping Jacks','High Knees']],
   ['Kettlebell',['Kettlebell Swings','Goblet Squats','Kettlebell Clean & Press','Turkish Get-up','Kettlebell Snatch','Kettlebell Rows']],
   ['Kurzhantel',['Kurzhantel Curls','Hammer Curls','Kurzhantel Schulterdrücken','Kurzhantel Seitheben','Kurzhantel Rudern','Kurzhantel Kreuzheben','Kurzhantel Ausfallschritte']]
 ];
@@ -8709,6 +9472,114 @@ function buildStatCurveSVG(buckets,seriesList,singleColor){
     </div>
   </div>`;
 }
+function deriveEntryWorkRest(item){
+  if(!item||typeof item!=='object')return null;
+  const mode=String(item.mode||'');
+  const dur=Math.max(0,Number(item.durationSec)||0);
+  if(dur<=0)return null;
+  if(mode==='rest')return {workSec:0,restSec:dur,approx:false};
+  const tc=item.timerConfig&&typeof item.timerConfig==='object'
+    ?sanitizeWorkoutBackupItem(item.timerConfig)
+    :(item.title&&W[item.title]?sanitizeWorkoutBackupItem(W[item.title]):null);
+  const exSum=Array.isArray(item.exercises)
+    ?item.exercises.reduce((a,e)=>a+Math.max(0,Number(e&&e.totalWorkSeconds)||0),0)
+    :0;
+  if(mode==='tab'&&tc&&tc.tab){
+    const k=Math.max(1,(tc.ex&&tc.ex.length)||(Array.isArray(item.exercises)?item.exercises.length:1));
+    const r=Math.max(1,tc.tab.d||Number(item.rounds)||1);
+    const pWork=r*k*(tc.tab.w||0);
+    const pRest=r*Math.max(0,k-1)*(tc.tab.re||0)+Math.max(0,r-1)*(tc.tab.rs||0);
+    const pTot=pWork+pRest;
+    if(pTot>0){
+      const wSec=exSum>0?Math.min(dur,exSum):Math.round(dur*(pWork/pTot));
+      return {workSec:wSec,restSec:Math.max(0,dur-wSec),approx:false};
+    }
+  }
+  if(mode==='emom'&&tc&&tc.emom&&((tc.emom.re||0)>0||(tc.emom.rs||0)>0)){
+    const k=Math.max(1,(tc.ex&&tc.ex.length)||(Array.isArray(item.exercises)?item.exercises.length:1));
+    const r=Math.max(1,tc.emom.d||Number(item.rounds)||1);
+    const pWork=r*k*(tc.emom.iv||0);
+    const pRest=r*Math.max(0,k-1)*(tc.emom.re||0)+Math.max(0,r-1)*(tc.emom.rs||0);
+    const pTot=pWork+pRest;
+    if(pTot>0){
+      const wSec=exSum>0?Math.min(dur,exSum):Math.round(dur*(pWork/pTot));
+      return {workSec:wSec,restSec:Math.max(0,dur-wSec),approx:true};
+    }
+  }
+  return null;
+}
+
+function computeExtendedStatMetrics(list,now,selectedEx,period){
+  const todayKey=toLocalDayKey(now);
+  let sessions4w=0,sec4w=0,sessions12w=0,sec12w=0;
+  let ratioWork=0,ratioRest=0,derivedCount=0,eligibleCount=0,hasApprox=false;
+
+  for(const item of (list||[])){
+    if(!item||!item.dateISO)continue;
+    const d=new Date(item.dateISO);
+    if(Number.isNaN(d.getTime()))continue;
+    const itemKey=toLocalDayKey(d);
+    const dayDiff=diffLocalDays(todayKey,itemKey);
+    const itemEx=getEntryExercises(item);
+    const hit=selectedEx==='__all__'?null:itemEx.find(e=>e.name===selectedEx);
+    if(selectedEx!=='__all__'&&!hit)continue;
+
+    const addSec=selectedEx==='__all__'?Math.max(0,Number(item.durationSec)||0):hit.totalWorkSeconds;
+    if(dayDiff>=0&&dayDiff<28){
+      sessions4w+=1;
+      sec4w+=addSec;
+    }
+    if(dayDiff>=0&&dayDiff<84){
+      sessions12w+=1;
+      sec12w+=addSec;
+    }
+    if(statInPeriod(d,period,now)){
+      eligibleCount+=1;
+      const wr=deriveEntryWorkRest(item);
+      if(wr){
+        derivedCount+=1;
+        ratioWork+=wr.workSec;
+        ratioRest+=wr.restSec;
+        if(wr.approx)hasApprox=true;
+      }
+    }
+  }
+
+  const fmtDec=v=>v===0?'0':(v<10?v.toFixed(1).replace('.',','):String(Math.round(v)));
+  const freq4=sessions4w/4,freq12=sessions12w/12;
+  const minW4=(sec4w/60)/4,minW12=(sec12w/60)/12;
+  const approxMode=hasApprox||derivedCount<eligibleCount;
+
+  let ratioMain='k. A.',ratioSub='EMOM/AMRAP ohne fixe Pause';
+  if(eligibleCount===0){
+    ratioSub='Keine Einheiten im Zeitraum';
+  }else if(derivedCount>0){
+    const tot=ratioWork+ratioRest;
+    if(ratioRest<=0){
+      ratioMain=approxMode?'~ 100% Arbeit':'100% Arbeit';
+      ratioSub=approxMode?`Näherung · ${derivedCount}/${eligibleCount} Einh.`:`Keine Timer-Pause (${derivedCount} Einh.)`;
+    }else if(ratioWork<=0){
+      ratioMain='0 : 1';
+      ratioSub='Nur Pausen-Timer';
+    }else{
+      const rVal=(ratioWork/ratioRest).toFixed(1).replace('.',',');
+      const wPct=Math.round((ratioWork/tot)*100);
+      const rPct=100-wPct;
+      ratioMain=(approxMode?'~ ':'')+`${rVal} : 1`;
+      ratioSub=approxMode
+        ?`${wPct}% / ${rPct}% · Näherung (${derivedCount}/${eligibleCount})`
+        :`${wPct}% Arbeit / ${rPct}% Pause · Exakt`;
+    }
+  }
+
+  return {
+    sessions4w,sessions12w,
+    freq4Str:fmtDec(freq4),freq12Str:fmtDec(freq12),
+    minW4Str:fmtDec(minW4),minW12Str:fmtDec(minW12),
+    ratioMain,ratioSub
+  };
+}
+
 function renderStatsModal(){
   const sheet=$('#stat-msheet');
   if(!sheet)return;
@@ -8793,6 +9664,26 @@ function renderStatsModal(){
     <div class="stat-kpi"><b>${totalCount}</b><small>${countLabel}</small></div>
     <div class="stat-kpi"><b><span class="stat-kpi-xp">${getSymbolSvg('bolt','bolt')}<span>${totalXp}</span></span></b><small>Gesammelte XP</small></div>
   </div>`;
+  const ext=computeExtendedStatMetrics(list,now,statFilter.ex,statFilter.period);
+  const extHtml=`<div class="stat-ext-grid">
+    <div class="stat-ext">
+      <span class="stat-ext-lbl">Frequenz (4W / 12W)</span>
+      <span class="stat-ext-val">${esc(ext.freq4Str)} · ${esc(ext.freq12Str)} /Wo</span>
+      <span class="stat-ext-sub">${ext.sessions4w} Einh. (4W) · ${ext.sessions12w} Einh. (12W)</span>
+    </div>
+    <div class="stat-ext">
+      <span class="stat-ext-lbl">Minuten / Woche</span>
+      <span class="stat-ext-val">${esc(ext.minW4Str)} · ${esc(ext.minW12Str)} Min</span>
+      <span class="stat-ext-sub">4W-Schnitt · 12W-Schnitt</span>
+    </div>
+    <div class="stat-ext stat-ext-wide">
+      <div>
+        <span class="stat-ext-lbl">Belastung : Pause</span>
+        <span class="stat-ext-val">${esc(ext.ratioMain)}</span>
+      </div>
+      <span class="stat-ext-sub">${esc(ext.ratioSub)}</span>
+    </div>
+  </div>`;
   const chartHtml=buildStatCurveSVG(buckets,chartSeries,singleCol);
   const listHtml=visibleRows.length?visibleRows.map(r=>{
     const pct=Math.max(4,Math.round((r.sec/maxExSec)*100));
@@ -8829,6 +9720,7 @@ function renderStatsModal(){
     ${segHtml}
     ${chipsHtml}
     ${kpiHtml}
+    ${extHtml}
     ${chartHtml}
     <div class="stat-ex-head">Übungen nach Belastungszeit</div>
     <div class="stat-ex-list">${listHtml}</div>`;
@@ -9367,6 +10259,7 @@ function sanitizeCfgBackup(raw){
     acc:cleanHexColor(s.acc,def.acc),
     num:s.num==='bold'||s.num==='thin'||s.num==='mono'?s.num:def.num,
     intro:typeof s.intro==='boolean'?s.intro:def.intro,
+    showCues:typeof s.showCues==='boolean'?s.showCues:def.showCues,
     wakelock:typeof s.wakelock==='boolean'?s.wakelock:def.wakelock,
     pc:{
       work:cleanHexColor(s.pc&&s.pc.work,def.pc.work),
@@ -10138,6 +11031,7 @@ function applyTheme(){
   makeAppIcon();
   if(!LAYOUTS.some(l=>l[0]===cfg.layout))cfg.layout='ring';
   r.dataset.num=cfg.num;r.dataset.layout=cfg.layout;
+  r.dataset.cues=cfg.showCues===false?'0':'1';
   const FO=FONTS.find(f=>f[0]===cfg.font)||FONTS[0];
   cfg.font=FO[0];st.setProperty('--font',FO[3]);st.setProperty('--fs',FO[4]);
   if(FO[5])r.dataset.up='1';else r.removeAttribute('data-up');
@@ -10408,8 +11302,20 @@ function infoHtml(){
       <rect x="71.1" y="76.5" width="3.75" height="28.6" rx="1.875" fill="url(#info-light-sil)" stroke="#f8fafc" stroke-width=".6"/>
     </g>
   </svg>`;
+  const pwaInstallRow=(()=>{
+    if(isAppStandalone())return '';
+    if(pwaInstallPrompt){
+      return `<button type="button" class="srow" data-pwainstall="1"><span>App installieren<small>Offline-Start vom Home-Bildschirm</small></span><span class="sv">Installieren</span></button>`;
+    }
+    if(isIosDevice()){
+      return `<button type="button" class="srow" data-pwainstall="1"><span>Zum Home-Bildschirm<small>Safari: Teilen → „Zum Home-Bildschirm“</small></span><span class="sv">Anleitung</span></button>`;
+    }
+    return '';
+  })();
   return `<div class="inf"><div class="inf-emblem" aria-hidden="true">${emblemHtml}</div><div class="inf-wordmark"><div class="inf-brand"><span class="inf-title">EMOM</span>${proBadgeHtml}</div><div class="inf-sub">EVERY MINUTE ON THE MINUTE</div></div></div>`+
     `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; Regeln</span><small>Modi, XP, Streak, Kalender &amp; Backup</small></span><i class="chev"></i></button>`+
+    goRow('icons','Übungs-Icon-Matrix',`${getExIconAuditList().length} Icons`,false,'Alle Übungs-Silhouetten mit Name im Überblick')+
+    pwaInstallRow+
     `<div class="srow"><span>Lizenz &amp; Edition<small>${licSub}</small></span><span class="sv"><span class="pro-badge">${licVal}</span></span></div>`+
     [['Von',APP_AUTHOR],['Version',APP_VERSION],['Stand',APP_DATE]].map(([l,v])=>`<div class="srow"><span>${l}</span><span class="sv">${esc(v)}</span></div>`).join('')+
     '<div class="snote">Alles läuft lokal auf deinem Gerät. Einstellungen, eigene Übungen und Workouts bleiben im Browser gespeichert.</div>';
@@ -10511,9 +11417,15 @@ const SPK1='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 const SPK2='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const vlabel=o=>o.base+(o.q===2?' (Premium)':o.q===1?' (Erweitert)':o.dup?' (Standard)':'')+(o.q?' ★':'');
 const tog=(k,on,label,sub,disabled,badge)=>`<div class="srow ${disabled?'is-disabled':''}"${disabled?' aria-disabled="true"':''}><span>${label}${badge?`<span class="sbadge">${badge}</span>`:''}${sub?`<small>${sub}</small>`:''}</span><button class="tg ${!disabled&&on?'on':''}" data-tg="${k}" role="switch" aria-checked="${!disabled&&!!on}" ${disabled?'disabled aria-disabled="true" tabindex="-1"':''} aria-label="${label}"></button></div>`;
-const goRow=(page,label,val,disabled)=>`<button class="srow ${disabled?'is-disabled':''}" data-go="${page}" ${disabled?'disabled aria-disabled="true" tabindex="-1"':''}><span>${label}</span><span class="sv">${val}</span><i class="chev"></i></button>`;
+const goRow=(page,label,val,disabled,sub)=>`<button class="srow ${disabled?'is-disabled':''}" data-go="${page}" ${disabled?'disabled aria-disabled="true" tabindex="-1"':''}><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="sv">${val}</span><i class="chev"></i></button>`;
 const li=(attr,text,on,icon)=>`<button class="li ${on?'on':''}" ${attr}>${icon||''}<span>${text}</span></button>`;
 
+function iconMatrixHtml(){
+  const items=getExIconAuditList();
+  const patLbl={push:'Push',pull:'Pull',legs:'Legs',core:'Core',cardio:'Cardio'};
+  return `<div class="icon-audit-intro">Übersicht aller ${items.length} kuratierten Übungen inklusive Spezial-Varianten und ihrer SVG-Silhouetten.</div>`
+    +`<div class="icon-audit-grid">${items.map(it=>`<div class="icon-audit-card" data-icon-id="${esc(it.id)}"><span class="icon-audit-svg" aria-hidden="true">${it.svg}</span><span class="icon-audit-meta"><b>${esc(it.name)}</b><small>${esc(patLbl[it.pattern]||it.pattern)} · ${esc(it.id)}</small></span></div>`).join('')}</div>`;
+}
 function soundRowHtml(group,k,name,sub,active){
   const pickAttr=group==='start'?`data-sstart="${k}"`:`data-sfinal="${k}"`;
   return `<div class="snd-row ${active?'on':''}">
@@ -10536,7 +11448,7 @@ function soundPageHtml(){
     </div>`;
 }
 function renderSet(){
-  const p=sp.page,T={main:'Einstellungen',sound:'Start- & Finalsignale',voice:'Stimme',rate:'Sprechtempo',theme:'Darstellung',layout:'Layout',acc:'Akzentfarbe',pc:'Farben im Training',num:'Zahlenstil',prep:'Vorbereitung',font:'Schriftart',guide:'Anleitung & Regeln'};
+  const p=sp.page,T={main:'Einstellungen',sound:'Start- & Finalsignale',voice:'Stimme',rate:'Sprechtempo',theme:'Darstellung',layout:'Layout',acc:'Akzentfarbe',pc:'Farben im Training',num:'Zahlenstil',prep:'Vorbereitung',font:'Schriftart',guide:'Anleitung & Regeln',icons:'Übungs-Icon-Matrix'};
   $('#sh').hidden=p==='main';
   $('#sback').hidden=p==='main';
   $('#stitle').textContent=T[p];
@@ -10567,14 +11479,15 @@ function renderSet(){
         +goRow('rate','Sprechtempo',VOICE_DISABLED?'Deaktiviert':(RATES.find(r=>r[0]===cfg.rate)||RATES[1])[1],VOICE_DISABLED)
         +tog('tick',cfg.tick,'Tickender Ton','Jede Sekunde ein leiser Tick');
     }else if(sp.tab==='design'){
-      h+=goRow('layout','Layout',LAYOUTS.find(l=>l[0]===cfg.layout)[1])
-        +goRow('font','Schriftart',(FONTS.find(f=>f[0]===cfg.font)||FONTS[0])[1])
-        +goRow('theme','Darstellung',THEMES.find(x=>x[0]===cfg.theme)[1])
-        +goRow('acc','Akzentfarbe',`<span class="dot" style="background:${cfg.acc||'var(--acc)'}"></span>`)
-        +goRow('pc','Farben im Training','')
-        +goRow('num','Zahlenstil',NUMS.find(x=>x[0]===cfg.num)[1])
-        +tog('intro',cfg.intro,'Startanimation')
-        +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen</span></button>';
+      h+=goRow('layout','Layout',LAYOUTS.find(l=>l[0]===cfg.layout)[1],false,'Vollfarbe, Minimal oder Ring-Ansicht im Timer')
+        +goRow('font','Schriftart',(FONTS.find(f=>f[0]===cfg.font)||FONTS[0])[1],false,'Typografie für Timer-Zahlen, Buttons und Menüs')
+        +goRow('theme','Darstellung',THEMES.find(x=>x[0]===cfg.theme)[1],false,'Dunkles, helles oder automatisches System-Design')
+        +goRow('acc','Akzentfarbe',`<span class="dot" style="background:${cfg.acc||'var(--acc)'}"></span>`,false,'Hauptfarbe für aktive Elemente und Highlights')
+        +goRow('pc','Farben im Training','',false,'Eigene Farben für Belastung, Pause und Bereit')
+        +goRow('num','Zahlenstil',NUMS.find(x=>x[0]===cfg.num)[1],false,'Fett, dünn oder gleich breite Ziffern im Timer')
+        +tog('intro',cfg.intro,'Startanimation','Kurzes 60→00-Intro beim Öffnen der App')
+        +tog('showCues',cfg.showCues!==false,'Timer-Tipps','Kurzer Technik-Hinweis zur Übung unter dem Timer')
+        +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen<small>Setzt Farben, Layout, Schrift und Tipps auf Standard</small></span></button>';
     }else if(sp.tab==='info')h+=infoHtml();
     else{
       const wlSup=WakeLockManager.isSupported();
@@ -10588,6 +11501,7 @@ function renderSet(){
           :tog('wakelock',false,'Display an','Wird von diesem Browser/Gerät nicht unterstützt',true,'Nicht unterstützt'));
     }
   }else if(p==='guide')h+=guideHtml();
+  else if(p==='icons')h+=iconMatrixHtml();
   else if(p==='sound')h+=soundPageHtml();
   else if(p==='voice'){
     const l=vlist();
@@ -10619,6 +11533,12 @@ function toggleSet(k){
     triggerHaptic('medium');
     cfg.wakelock=cfg.wakelock===false?true:false;
     save();renderSet();WakeLockManager.sync();
+    return;
+  }
+  if(k==='showCues'){
+    triggerHaptic('medium');
+    cfg.showCues=cfg.showCues===false;
+    applyTheme();save();renderSet();
     return;
   }
   if(k==='phaseSplit'||k==='roundRestCue'){
@@ -10684,6 +11604,44 @@ function toggleSet(k){
   s.addEventListener('click',hide);requestAnimationFrame(f);
 })();
 
+let pwaInstallPrompt=null;
+function isAppStandalone(){
+  try{
+    return Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
+  }catch(e){return false;}
+}
+function isIosDevice(){
+  try{
+    return /iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  }catch(e){return false;}
+}
+async function triggerPwaInstall(){
+  if(pwaInstallPrompt){
+    try{
+      await pwaInstallPrompt.prompt();
+      const ch=await pwaInstallPrompt.userChoice;
+      if(ch&&ch.outcome==='accepted')pwaInstallPrompt=null;
+      renderSet();
+      return;
+    }catch(e){}
+  }
+  toast('Safari: Teilen-Symbol tippen → „Zum Home-Bildschirm“',3200);
+}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  pwaInstallPrompt=e;
+  if(sp.page==='main'&&sp.tab==='info')renderSet();
+});
+window.addEventListener('appinstalled',()=>{
+  pwaInstallPrompt=null;
+  if(sp.page==='main'&&sp.tab==='info')renderSet();
+});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
+  });
+}
+
 makeAppIcon();
 loadVoices();
 applyTheme();
@@ -10693,6 +11651,8 @@ renderCalendarSummarySub();
 reconcileAchievementsWithHistory({awardBonus:false});
 renderAchievementsCard();
 renderBackupReminder();
+renderGeneratorCard();
+renderQuickPresets();
 render();
 (function(){
   const ALLOW_SEL='input, textarea, select, [contenteditable="true"], [data-allow-copy="true"]';
