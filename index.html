@@ -1916,13 +1916,39 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 #toast.on{opacity:1}
 
 /* Startanimation */
-#splash{position:fixed;inset:0;z-index:10060;background:#000;overflow:hidden;opacity:0;visibility:hidden}
+#splash{
+  position:fixed;
+  top:0;left:0;right:0;
+  width:100%;
+  height:100vh;height:100dvh;
+  min-height:100vh;min-height:100dvh;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10060;
+  background:#000;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+}
 #splash.go{opacity:1;visibility:visible}
 #splash.out{opacity:0;transform:scale(1.15);filter:blur(8px);pointer-events:none;transition:opacity .5s,transform .5s,filter .5s}
-#splash .rings{position:absolute;inset:-60%;background:repeating-radial-gradient(circle,transparent 0 46px,color-mix(in srgb,var(--acc) 22%,transparent) 47px 48px);transform:scale(.4);opacity:0;transform-origin:center center;will-change:transform,opacity}
+#splash .splash-stage{
+  position:relative;
+  width:min(66vw,340px);
+  height:min(66vw,340px);
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+#splash .rings{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-radial-gradient(circle,transparent 0 46px,color-mix(in srgb,var(--acc) 22%,transparent) 47px 48px);transform:scale(.4);opacity:0;transform-origin:center center;will-change:transform,opacity}
 #splash.go .rings{animation:srg 2s cubic-bezier(.5,0,1,1) both}
 #splash .vig{position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 25%,transparent),transparent 55%),radial-gradient(circle,transparent 40%,#000 100%)}
-#sring{position:absolute;left:50%;top:50%;width:min(66vw,340px);height:min(66vw,340px);transform:translate(-50%,-50%) scale(1);transform-origin:center center;overflow:visible;pointer-events:none;will-change:transform,opacity}
+#sring{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1);transform-origin:center center;overflow:visible;pointer-events:none;will-change:transform,opacity}
 #sring .srb{fill:none;stroke:rgba(255,255,255,.12);stroke-width:6}
 #sring .srf{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0;filter:drop-shadow(0 0 10px var(--acc))}
 #ssub{position:absolute;left:50%;top:calc(50% + min(43vw,225px));transform:translateX(-50%) translateY(0) scale(1);transform-origin:center center;font-family:system-ui,-apple-system,'Space Grotesk',sans-serif;font-size:clamp(14px,3.6vw,22px);font-weight:900;font-style:italic;letter-spacing:.16em;color:#ffffff;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 18px color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none}
@@ -3858,7 +3884,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   <input type="checkbox" switch id="ios-haptic-toggle">
   <label for="ios-haptic-toggle" id="ios-haptic-label"></label>
 </div>
-<div id="splash"><div class="rings"></div><div class="vig"></div><svg id="sring" viewBox="0 0 100 100" aria-hidden="true"><circle class="srb" cx="50" cy="50" r="46"/><circle class="srf" id="srf" cx="50" cy="50" r="46" transform="rotate(-135 50 50)"/></svg><div class="sg" id="g2">60</div><div class="sg" id="g1">60</div><div class="sn" id="sn">60</div><div id="ssub">EVERY MINUTE ON THE MINUTE</div></div>
+<div id="splash"><div class="vig"></div><div class="splash-stage"><div class="rings"></div><svg id="sring" viewBox="0 0 100 100" aria-hidden="true"><circle class="srb" cx="50" cy="50" r="46"/><circle class="srf" id="srf" cx="50" cy="50" r="46" transform="rotate(-135 50 50)"/></svg><div class="sg" id="g2">60</div><div class="sg" id="g1">60</div><div class="sn" id="sn">60</div><div id="ssub">EVERY MINUTE ON THE MINUTE</div></div></div>
 
 <nav id="nav" aria-label="Hauptmenü">
   <div class="nav-in">
@@ -10013,6 +10039,7 @@ function toggleSet(k){
 (function(){
   const s=$('#splash');
   if(!cfg.intro){s.remove();return;}
+  const st=$('#splash .splash-stage')||s;
   const n=$('#sn'),g1=$('#g1'),g2=$('#g2'),rg=$('#sring'),rf=$('#srf'),sub=$('#ssub'),N=60,D=2000,C=289;
   let done=false,t0=null;
   const curve=p=>Math.pow(Math.min(Math.max(p,0),1),3.6);
@@ -10021,13 +10048,13 @@ function toggleSet(k){
   function hide(){if(done)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),550);}
   function boom(){
     if(done)return;
-    const add=c=>{const d=document.createElement('div');d.className=c;s.appendChild(d);return d;};
+    const add=(c,parent=st)=>{const d=document.createElement('div');d.className=c;parent.appendChild(d);return d;};
     n.animate([{transform:n.style.transform,opacity:1,filter:'blur(0px)'},{transform:'translate(-50%,-50%) scale(14)',opacity:0,filter:'blur(30px)'}],{duration:520,easing:'cubic-bezier(.1,.8,.2,1)',fill:'forwards'});
     rg.animate([{transform:rg.style.transform||'translate(-50%,-50%) scale(1)',opacity:1,filter:'blur(0px)'},{transform:'translate(-50%,-50%) scale(6)',opacity:0,filter:'blur(16px)'}],{duration:520,easing:'cubic-bezier(.1,.8,.2,1)',fill:'forwards'});
     sub.style.willChange='transform,opacity';
     sub.animate([{transform:'translateX(-50%) translateY(0) scale(1)',opacity:1,filter:'blur(0px)'},{transform:'translateX(-50%) translateY(28px) scale(1.6)',opacity:0,filter:'blur(12px)'}],{duration:460,easing:'cubic-bezier(.1,.8,.2,1)',fill:'forwards'});
     [g1,g2].forEach(g=>g.animate([{opacity:g.style.opacity},{opacity:0}],{duration:200,fill:'forwards'}));
-    add('flash').animate([{opacity:.7},{opacity:.15,offset:.25},{opacity:0}],{duration:800,fill:'forwards'});
+    add('flash',s).animate([{opacity:.7},{opacity:.15,offset:.25},{opacity:0}],{duration:800,fill:'forwards'});
     [0,120].forEach(dl=>add('shock').animate([{transform:'scale(.2)',opacity:1},{transform:'scale(16)',opacity:0}],{duration:900,delay:dl,easing:'ease-out',fill:'both'}));
     s.animate([{transform:'translate(0,0)'},{transform:'translate(-16px,10px)'},{transform:'translate(14px,-12px)'},{transform:'translate(-9px,7px)'},{transform:'translate(5px,-3px)'},{transform:'translate(0,0)'}],{duration:420});
     for(let i=0;i<130;i++){
