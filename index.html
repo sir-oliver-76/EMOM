@@ -1952,7 +1952,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 #sring{display:block;position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1);transform-box:border-box;transform-origin:center center;overflow:visible;pointer-events:none;will-change:transform,opacity}
 #sring .srb,#sring .srf{transform-box:fill-box;transform-origin:center}
 #sring .srb{fill:none;stroke:rgba(255,255,255,.12);stroke-width:6}
-#sring .srf{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0;filter:drop-shadow(0 0 10px var(--acc))}
+#sring .srf{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0;transform:rotate(-135deg);filter:drop-shadow(0 0 10px var(--acc))}
 #ssub{position:absolute;left:50%;top:calc(50% + min(43vw,225px));transform:translateX(-50%) translateY(0) scale(1);transform-origin:center center;font-family:system-ui,-apple-system,'Space Grotesk',sans-serif;font-size:clamp(14px,3.6vw,22px);font-weight:900;font-style:italic;letter-spacing:.16em;color:#ffffff;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 18px color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none}
 .sn,.sg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);transform-origin:center center;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:200;font-size:min(19vw,108px);line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;will-change:transform,opacity}
 .sg{mix-blend-mode:screen;filter:blur(3px);opacity:.1}
@@ -3886,7 +3886,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   <input type="checkbox" switch id="ios-haptic-toggle">
   <label for="ios-haptic-toggle" id="ios-haptic-label"></label>
 </div>
-<div id="splash"><div class="splash-stage"><div class="vig"></div><div class="rings"></div><svg id="sring" viewBox="0 0 100 100" aria-hidden="true"><circle class="srb" cx="50" cy="50" r="46"/><circle class="srf" id="srf" cx="50" cy="50" r="46" transform="rotate(-135 50 50)"/></svg><div class="sg" id="g2">60</div><div class="sg" id="g1">60</div><div class="sn" id="sn">60</div><div id="ssub">EVERY MINUTE ON THE MINUTE</div></div></div>
+<div id="splash"><div class="splash-stage"><div class="vig"></div><div class="rings"></div><svg id="sring" viewBox="0 0 100 100" aria-hidden="true"><circle class="srb" cx="50" cy="50" r="46"/><circle class="srf" id="srf" cx="50" cy="50" r="46"/></svg><div class="sg" id="g2">60</div><div class="sg" id="g1">60</div><div class="sn" id="sn">60</div><div id="ssub">EVERY MINUTE ON THE MINUTE</div></div></div>
 
 <nav id="nav" aria-label="Hauptmenü">
   <div class="nav-in">
