@@ -1349,6 +1349,10 @@ button.wdel svg{width:16px;height:16px}
   padding:10px 14px;font-size:.92rem;font-weight:700;
   border-radius:999px;border:0;background:var(--card2);color:var(--fg);
 }
+.chips button.on,.chip-own.on{
+  background:color-mix(in srgb,var(--acc) 22%,var(--card2));
+  box-shadow:inset 0 0 0 1.5px var(--acc);
+}
 .chip-own{padding:0;overflow:hidden}
 .chip-own button:first-child{
   padding:10px 12px 10px 14px;border:0;background:none;color:var(--fg);font-size:.92rem;font-weight:700;
@@ -2565,7 +2569,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal, Achievements Modal & Import Preview Modal */
-#gam-modal,#rank-modal,#hist-modal,#stat-modal,#cal-modal,#ach-modal,#ext-modal,#imp-modal{
+#gam-modal,#rank-modal,#hist-modal,#stat-modal,#cal-modal,#ach-modal,#ext-modal,#imp-modal,#wdet-modal{
   position:fixed;
   inset:0;
   z-index:10030;
@@ -2583,8 +2587,9 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 #ach-modal{z-index:10038}
 #ext-modal{z-index:10039}
 #rank-modal{z-index:10040}
+#wdet-modal{z-index:10041}
 #imp-modal{z-index:10042}
-#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ach-modal[hidden],#ext-modal[hidden],#imp-modal[hidden]{display:none}
+#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ach-modal[hidden],#ext-modal[hidden],#imp-modal[hidden],#wdet-modal[hidden]{display:none}
 .imp-file{
   display:inline-block;
   max-width:100%;
@@ -2965,6 +2970,128 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   border-radius:15px;
   background:var(--card2);
   border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+}
+.hist-item-btn,.cal-entry-btn{
+  width:100%;
+  text-align:left;
+  font-family:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:transform .12s ease,border-color .14s ease;
+}
+.hist-item-btn:active,.cal-entry-btn:active{transform:scale(.99)}
+.hist-item-r{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.wdet-top-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:4px;
+}
+.wdet-dur-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+  margin-bottom:12px;
+}
+.wdet-dur-card small{
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.wdet-dur-card b{
+  font-size:1.02rem;
+  font-weight:900;
+  color:var(--fg);
+  font-variant-numeric:tabular-nums;
+}
+.wdet-ex-head{
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mut);
+  margin:4px 0 8px;
+}
+.wdet-ex-list{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-bottom:14px;
+}
+.wdet-ex-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 11px;
+  border-radius:13px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+}
+.wdet-ex-num{
+  width:22px;
+  height:22px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  font-size:.74rem;
+  font-weight:800;
+  background:color-mix(in srgb,var(--acc) 16%,transparent);
+  color:var(--acc);
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+.wdet-ex-sil{
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  background:color-mix(in srgb,var(--fg) 5%,var(--card));
+  color:var(--fg);
+  flex-shrink:0;
+}
+.wdet-ex-sil svg{width:22px;height:22px;display:block}
+.wdet-ex-body{
+  flex:1;
+  min-width:0;
+}
+.wdet-ex-name{
+  font-size:.88rem;
+  font-weight:800;
+  color:var(--fg);
+  line-height:1.25;
+  word-break:break-word;
+}
+.wdet-ex-sub{
+  font-size:.73rem;
+  font-weight:600;
+  color:var(--mut);
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+.wdet-empty{
+  padding:16px 14px;
+  border-radius:14px;
+  background:var(--card2);
+  border:1px dashed color-mix(in srgb,var(--fg) 14%,transparent);
+  color:var(--mut);
+  font-size:.8rem;
+  font-weight:600;
+  text-align:center;
+  margin-bottom:14px;
 }
 .hist-main{
   flex:1;
@@ -3775,7 +3902,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 
 /* Light Theme: gedämpfte Kontraste, dezente Borders & klare Wappen-Lesbarkeit */
-:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item){
+:root[data-theme="light"] :is(.tabs,.card,.ex-item,.wk-card,.hist-entry-card,.ach-card,.ach-ch-item,.ach-item,.ach-modal-box,.ach-modal-stage.locked,.srow,.stabs button,.gcard,.lay,.li,.snd-row,.rank-gal-item,.stat-kpi,.stat-chart-box,.stat-ex-row,.hist-item,.cal-detail,.cal-entry-item,.wdet-dur-card,.wdet-ex-item){
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(15,23,42,.04);
 }
@@ -3835,7 +3962,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 :root[data-theme="light"] .ach-modal-stage:not(.locked) .ach-modal-crest,
 :root[data-theme="light"] .ach-modal-tier:not(.locked),
 :root[data-theme="light"] .ach-modal-box.unlocked .ach-modal-stat b,
-:root[data-theme="light"] .ach-new{
+:root[data-theme="light"] .ach-new,
+:root[data-theme="light"] .wdet-ex-num{
   color:var(--acc-ink);
 }
 :root[data-theme="light"] .gam-sheet{
@@ -4237,6 +4365,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 
 <div id="imp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="imp-mtitle">
   <div class="gam-sheet" id="imp-msheet"></div>
+</div>
+
+<div id="wdet-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wdet-mtitle">
+  <div class="gam-sheet" id="wdet-msheet"></div>
 </div>
 
 <div id="pick" hidden>
@@ -4669,8 +4801,14 @@ function exIcon(name){
   if(/australian|inverted\s*row/.test(n)){
     return s+'<line x1="3" y1="20" x2="21" y2="20" stroke-opacity=".3"/><path d="M19 7V20M12 7H20"/><circle cx="17" cy="10.8" r="1.7" fill="currentColor" stroke="none"/><path d="M4.5 19.5L14.5 12.5L15 7"/></svg>';
   }
+  if(/knee\s*raise|knieheben/.test(n)){
+    return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M8.5 4L10 9.5H14L15.5 4M12 9.5V14.5L17 12L15.5 16.8"/></svg>';
+  }
   if(/leg\s*raise|hängend|hanging/.test(n)){
     return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M8.5 4L10 9.5H14L15.5 4M12 9.5V15.5L19 14.5"/></svg>';
+  }
+  if(/box\s*jump|kastensprung|plyo\s*box/.test(n)){
+    return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".3"/><path d="M14 21V13.5H20.5V21"/><circle cx="9.5" cy="5" r="1.7" fill="currentColor" stroke="none"/><path d="M9 7.6L7.2 12.2L11.5 10.6L10.5 14.5M7.2 12.2L5 16.2M9 8.6L13 6.8"/></svg>';
   }
   if(/klimm|pull|chin/.test(n)){
     return s+'<line x1="3" y1="4" x2="21" y2="4"/><circle cx="12" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M7.5 4L6.8 8.5L9.5 10.5H14.5L17.2 8.5L16.5 4M12 10.5V16M12 16L10.3 21.5M12 16L13.7 21.5"/></svg>';
@@ -5171,7 +5309,10 @@ function out(){
   const sigVol=clampSignalVol(cfg.signalVol);
   const gain=baseVol*sigVol*MASTER_GAIN_BOOST;
   master.gain.value=gain;
-  try{if(master.gain.setValueAtTime)master.gain.setValueAtTime(gain,ac.currentTime);}catch(e){}
+  try{
+    if(master.gain.cancelScheduledValues)master.gain.cancelScheduledValues(0);
+    if(master.gain.setValueAtTime)master.gain.setValueAtTime(gain,ac.currentTime);
+  }catch(e){}
   return master;
 }
 function reverb(){
@@ -5193,43 +5334,60 @@ const clampCdLevel=(v=cfg.cdLevel)=>{
   return Math.max(0.4,Math.min(0.8,Math.round(n*20)/20));
 };
 
+function primeSilentAudioBuffer(ctx){
+  if(!ctx||ctx.state==='closed')return;
+  try{
+    const b=ctx.createBuffer(1,1,ctx.sampleRate||22050);
+    const s=ctx.createBufferSource();
+    s.buffer=b;s.connect(ctx.destination);s.start(0);
+  }catch(e){}
+}
+
 function unlockAudio(){
   try{
-    if(!ac||ac.state==='closed'){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return Promise.resolve(false);
+    if(!ac||ac.state==='closed'||ac.state==='interrupted'){
+      if(ac&&ac.state==='interrupted'){try{ac.close().catch(()=>{});}catch(e){}}
       master=null;rvb=null;noiseB=null;_audioPrimed=false;
-      ac=new (window.AudioContext||window.webkitAudioContext)();
+      ac=new AC();
     }
     out();
     const needsResume=ac.state!=='running';
+    let resumeP=null;
     if(needsResume){
-      try{
-        const p=ac.resume();
-        if(p&&typeof p.catch==='function')p.catch(()=>{});
-      }catch(e){}
+      try{resumeP=ac.resume();}catch(e){}
     }
     if(needsResume||!_audioPrimed){
       _audioPrimed=true;
-      try{
-        const b=ac.createBuffer(1,1,ac.sampleRate||22050);
-        const s=ac.createBufferSource();
-        s.buffer=b;s.connect(ac.destination);s.start(0);
-      }catch(e){}
+      primeSilentAudioBuffer(ac);
     }
-  }catch(e){}
+    if(resumeP&&typeof resumeP.then==='function'){
+      return resumeP.then(()=>{
+        if(ac&&ac.state==='running'){out();return true;}
+        return false;
+      }).catch(()=>false);
+    }
+    return Promise.resolve(Boolean(ac&&ac.state==='running'));
+  }catch(e){
+    return Promise.resolve(false);
+  }
 }
 
 function runAudio(fn){
   try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return Promise.resolve(false);
     if(!ac||ac.state==='closed'){
       master=null;rvb=null;noiseB=null;_audioPrimed=false;
-      ac=new (window.AudioContext||window.webkitAudioContext)();
+      ac=new AC();
     }
-  }catch(e){return;}
-  if(!ac||ac.state==='closed')return;
+  }catch(e){return Promise.resolve(false);}
+  if(!ac||ac.state==='closed')return Promise.resolve(false);
   const exec=()=>{
-    if(!ac||ac.state==='closed')return;
+    if(!ac||ac.state==='closed')return false;
     const o=out();
-    if(!o)return;
+    if(!o)return false;
     const t=ac.currentTime;
     const chain=(n,fl)=>{for(const flt of (fl||[])){const b=ac.createBiquadFilter();b.type=flt[0];b.frequency.value=flt[1];if(flt[2])b.Q.value=flt[2];n.connect(b);n=b;}return n;};
     const V=q=>{try{
@@ -5271,15 +5429,20 @@ function runAudio(fn){
       s.start(a);s.stop(a+q.dur+.05);
     }catch(e){}};
     fn(V,N);
+    return true;
   };
-  if(ac.state==='running'){exec();return;}
-  let ran=false;
-  const once=()=>{if(ran)return;ran=true;exec();};
-  try{
-    const p=ac.resume();
-    if(p&&typeof p.then==='function')p.then(once).catch(()=>{});
-  }catch(e){}
-  if(ac.state==='running')once();
+  if(ac.state==='running')return Promise.resolve(exec());
+  let settled=false;
+  return new Promise(resolve=>{
+    const done=ok=>{if(settled)return;settled=true;resolve(Boolean(ok));};
+    const tryExec=()=>{if(settled)return;settled=true;resolve(exec());};
+    try{
+      const p=ac.resume();
+      if(p&&typeof p.then==='function')p.then(()=>tryExec()).catch(()=>done(false));
+    }catch(e){done(false);}
+    if(ac.state==='running')tryExec();
+    setTimeout(()=>done(false),240);
+  });
 }
 
 function playStartSound(kind='work',style,force,opts){
@@ -5402,9 +5565,9 @@ function playStartSound(kind='work',style,force,opts){
 }
 
 function playFinalSound(style,force){
-  if(!cfg.beep&&!force)return;
+  if(!cfg.beep&&!force)return Promise.resolve(false);
   const st=finalSndId(style||cfg.finalSnd);
-  runAudio((V,N)=>{
+  return runAudio((V,N)=>{
     switch(st){
       case 'tada_chord':{
         V({type:'triangle',fr:783.99,dur:.14,vol:.24,atk:.006,rel:.035,fl:[['lowpass',3400]],wet:.1});
@@ -6461,7 +6624,7 @@ const GamificationEngine=(()=>{
         </div>
       </div>
 
-      <button class="gam-btn" id="gam-mclose">WEITER</button>`;
+      <button type="button" class="gam-btn" id="gam-mclose">Schließen</button>`;
 
     modal.hidden=false;
     requestAnimationFrame(()=>{
@@ -6474,7 +6637,12 @@ const GamificationEngine=(()=>{
 
   function closeSummaryModal(){
     const modal=$('#gam-modal');
+    const wasOpen=Boolean(modal&&!modal.hidden);
     if(modal)modal.hidden=true;
+    if(wasOpen||finished||($('#run')&&!$('#run').hidden)){
+      if(typeof stopAll==='function')stopAll();
+      if(typeof showView==='function')showView('train');
+    }
   }
 
   function exportState(){
@@ -6688,7 +6856,7 @@ const GamificationEngine=(()=>{
 })();
 
 document.addEventListener('click',e=>{
-  if(e.target.id==='gam-modal'||e.target.id==='gam-mclose'){
+  if(e.target.id==='gam-modal'||(e.target.closest&&e.target.closest('#gam-mclose'))){
     GamificationEngine.closeSummaryModal();
     return;
   }
@@ -6703,7 +6871,17 @@ document.addEventListener('click',e=>{
 });
 
 /* Timer-Engine */
-let ph=[],idx=0,end=0,paused=false,remMs=0,iv=null,lastSec=null,total=0,rounds=0,finished=false,justStartedInitial=false,workoutTiming=null;
+let ph=[],idx=0,end=0,paused=false,remMs=0,iv=null,lastSec=null,total=0,rounds=0,finished=false,justStartedInitial=false,workoutTiming=null,workoutRunId=0,finishCuePlayedForRun=0,_lastAudioKeepAliveAt=0;
+function resetTimerSessionState(){
+  clearInterval(iv);iv=null;
+  if(typeof stArm!=='undefined'&&stArm){clearTimeout(stArm);stArm=null;}
+  ph=[];idx=0;end=0;remMs=0;lastSec=null;total=0;rounds=0;
+  paused=false;finished=false;justStartedInitial=false;workoutTiming=null;
+}
+function flushAudioCue(cuePromise,minFlushMs=80){
+  const waitMs=ms=>new Promise(r=>setTimeout(r,ms));
+  return Promise.race([Promise.resolve(cuePromise).catch(()=>false),waitMs(220)]).then(()=>waitMs(minFlushMs));
+}
 function flushPhaseTiming(completedNaturally){
   if(!workoutTiming)return;
   const p=ph[idx];
@@ -6874,8 +7052,15 @@ function startPhase(i){
   if(!VOICE_DISABLED)say(s);
 }
 function tick(){
-  if(paused)return;
-  const p=ph[idx],rem=end-performance.now();
+  if(paused||finished)return;
+  if(cfg.beep&&ac&&(performance.now()-_lastAudioKeepAliveAt>=15000)){
+    _lastAudioKeepAliveAt=performance.now();
+    if(ac.state==='suspended'){try{ac.resume().catch(()=>{});}catch(e){}}
+    else if(ac.state==='running')primeSilentAudioBuffer(ac);
+  }
+  const p=ph[idx];
+  if(!p)return;
+  const rem=end-performance.now();
   if(rem<=0){next();return;}
   const sec=Math.ceil(rem/1000);
   $('#rf').style.strokeDashoffset=289*(1-rem/1000/p.d);
@@ -6896,6 +7081,7 @@ function tick(){
   if(cfg.mode==='amrap'&&p.d>=240&&sec===Math.round(p.d/2))say('Halbzeit');
 }
 function next(wasSkipped){
+  if(finished)return;
   const cur=ph[idx];
   flushPhaseTiming(!wasSkipped);
   if(wasSkipped&&workoutTiming&&cur&&cur.t!=='prep'){
@@ -6906,8 +7092,19 @@ function next(wasSkipped){
   if(idx+1<ph.length)startPhase(idx+1);
   else finish();
 }
-function finish(){
-  clearInterval(iv);iv=null;finished=true;unlock();
+async function finish(){
+  if(finished)return;
+  const myRun=workoutRunId;
+  clearInterval(iv);iv=null;finished=true;
+  if(stArm){clearTimeout(stArm);stArm=null;}
+  let cuePromise=Promise.resolve(false);
+  if(cfg.beep&&finishCuePlayedForRun!==myRun){
+    finishCuePlayedForRun=myRun;
+    cuePromise=playFinalSound();
+  }
+  await flushAudioCue(cuePromise,80);
+  if(myRun!==workoutRunId)return;
+  unlock();
   const actualSec=workoutTiming
     ?Math.max(0,Math.min(Math.round(workoutTiming.activeElapsedMs/1000),Math.round(workoutTiming.wallUnpausedMs/1000)))
     :total;
@@ -6944,7 +7141,15 @@ function finish(){
       xpStatus:gamResult.xpStatus,
       xpReason:gamResult.xpReason||'',
       skippedCount:skipCount,
-      exercises:validForStats?computeWorkoutExercises(ph,cfg.mode,rounds):[]
+      exercises:validForStats?computeWorkoutExercises(ph,cfg.mode,rounds):[],
+      timerConfig:sanitizeWorkoutBackupItem({
+        mode:cfg.mode,
+        ex:cfg.mode==='rest'?[]:names(),
+        emom:Object.assign({},cfg.emom),
+        tab:Object.assign({},cfg.tab),
+        amrap:Object.assign({},cfg.amrap),
+        rest:Object.assign({},cfg.rest)
+      })
     });
   }finally{
     _workoutFinishBumpLock=false;
@@ -6956,29 +7161,18 @@ function finish(){
   renderAchievementsCard();
   renderBackupReminder();
   const notFulfilled=gamResult.xpStatus==='too_short'||gamResult.xpStatus==='incomplete_zero';
-  $('#run').className='done';
-  $('#lab').textContent=notFulfilled?'UNVOLLSTÄNDIG':(gamResult.xpStatus==='reduced'?'TEILWEISE':'GESCHAFFT');
-  $('#ex').textContent='';$('#time').textContent='0:00';
-  [...$('#bar').children].forEach(u=>{u.firstChild.style.width='100%';});
-  if(notFulfilled){
-    $('#info').textContent=`Ist ${fmt(activeSec)} / Soll ${fmt(plannedSec)} · Zeit nicht eingehalten · 0 XP`;
-  }else if(gamResult.xpStatus==='reduced'){
-    $('#info').innerHTML=`Ist ${esc(fmt(activeSec))} / Soll ${esc(fmt(plannedSec))} · <span class="run-xp-inline">${getSymbolSvg('bolt','bolt')}<span>+${Math.max(0,Number(gamResult.totalEarned)||0)} XP</span></span>`;
-  }else{
-    $('#info').textContent='Dauer '+fmt(activeSec)+(cfg.mode==='amrap'?' · '+rounds+' Runden':'');
-  }
-  $('#nx').textContent='';$('#tot').textContent='';$('#plus').hidden=true;
-  $('#pause').style.display='none';$('#skip').textContent='NOCHMAL';$('#stop').textContent='ZURÜCK';
-  playFinalSound();
   say(notFulfilled?'Workout beendet.':'Geschafft! Gut gemacht.');
   triggerHaptic('success');
+  $('#run').hidden=true;$('#run').className='';
+  if(typeof showView==='function')showView('train');
   GamificationEngine.openSummaryModal(gamResult);
 }
 function stopAll(){
-  clearInterval(iv);iv=null;workoutTiming=null;unlock();
+  workoutRunId++;
+  resetTimerSessionState();
+  unlock();
   if(!VOICE_DISABLED)try{speechSynthesis.cancel();}catch(e){}
-  $('#run').hidden=true;$('#pause').style.display='';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';
-  finished=false;
+  $('#run').hidden=true;$('#run').className='';$('#pause').style.display='';$('#pause').textContent='PAUSE';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';$('#plus').hidden=true;
   pickWorkoutTip(true);
   render();
 }
@@ -6990,6 +7184,7 @@ function setPause(v){
     if(!VOICE_DISABLED)try{speechSynthesis.cancel();}catch(e){}
     WakeLockManager.releaseWakeLock();
   }else if(!v&&paused){
+    unlockAudio();
     paused=false;end=performance.now()+remMs;$('#pause').textContent='PAUSE';
     const cur=ph[idx];
     if(workoutTiming&&cur&&cur.t!=='prep'){
@@ -6999,10 +7194,17 @@ function setPause(v){
     WakeLockManager.acquireWakeLock();
   }
 }
-function startWorkout(){
-  unlockAudio();
+async function startWorkout(){
+  const myRun=++workoutRunId;
+  resetTimerSessionState();
+  const unlockP=unlockAudio();
   triggerHaptic('medium');
   if(!VOICE_DISABLED)try{speechSynthesis.getVoices();}catch(e){}
+  if(!ac||ac.state!=='running'){
+    await Promise.race([unlockP,new Promise(r=>setTimeout(r,120))]);
+    if(myRun!==workoutRunId)return;
+  }
+  _lastAudioKeepAliveAt=performance.now();
   ph=build();total=ph.reduce((a,x)=>a+x.d,0);rounds=0;paused=false;finished=false;justStartedInitial=false;
   workoutTiming={
     startedAtWall:Date.now(),
@@ -7018,13 +7220,14 @@ function startWorkout(){
   $('#pause').textContent='PAUSE';setMute();
   $('#pause').style.display='';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';
   $('#plus').hidden=cfg.mode!=='amrap';
+  $('#run').className='';
   $('#run').hidden=false;
   startPhase(0);
   iv=setInterval(tick,100);tick();
   WakeLockManager.acquireWakeLock();
 }
-$('#pause').onclick=()=>{triggerHaptic('medium');setPause(!paused);};
-$('#skip').onclick=()=>{if(finished){startWorkout();return;}triggerHaptic('medium');if(paused)paused=false;$('#pause').textContent='PAUSE';WakeLockManager.acquireWakeLock();next(true);};
+$('#pause').onclick=()=>{unlockAudio();triggerHaptic('medium');setPause(!paused);};
+$('#skip').onclick=()=>{if(finished)return;unlockAudio();triggerHaptic('medium');if(paused)paused=false;$('#pause').textContent='PAUSE';WakeLockManager.acquireWakeLock();next(true);};
 const VOICE_ICON=off=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 8.5h8M8 11.5h5"/>${off?'<path d="M3 21 21 3" stroke-width="2.8"/>':''}</svg>`;
 function setMute(){
   const b=$('#mute');
@@ -7042,22 +7245,23 @@ $('#stop').onclick=()=>{
   const b=$('#stop');b.textContent='SICHER?';
   stArm=setTimeout(()=>{stArm=null;if(!finished)b.textContent='STOPP';},2500);
 };
-$('#plus').onclick=()=>{triggerHaptic('medium');rounds++;$('#info').textContent=`Runden: ${rounds}`;beep(1000,.1);};
+$('#plus').onclick=()=>{unlockAudio();triggerHaptic('medium');rounds++;$('#info').textContent=`Runden: ${rounds}`;beep(1000,.1);};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&iv&&e.target.tagName!=='INPUT'){e.preventDefault();setPause(!paused);}});
 
 /* Übungsauswahl inkl. dauerhafter eigener Übungsbibliothek */
 const COMMON=[
-  ['Körpergewicht',['Klimmzüge','Liegestütze','Dips','Pike Push-ups','Squats','Australian Pull-ups','Ausfallschritte','Hanging Leg Raises','Burpees','Plank','Mountain Climbers','L-Sit']],
+  ['Körpergewicht',['Klimmzüge','Liegestütze','Dips','Pike Push-ups','Squats','Australian Pull-ups','Ausfallschritte','Hanging Leg Raises','Knee Raises','Burpees','Box Jumps','Plank','Mountain Climbers','L-Sit']],
   ['Kettlebell',['Kettlebell Swings','Goblet Squats','Kettlebell Clean & Press','Turkish Get-up','Kettlebell Snatch','Kettlebell Rows']],
   ['Kurzhantel',['Kurzhantel Curls','Hammer Curls','Kurzhantel Schulterdrücken','Kurzhantel Seitheben','Kurzhantel Rudern','Kurzhantel Kreuzheben','Kurzhantel Ausfallschritte']]
 ];
 let pi=-1,armDelCust=null,armDelTimer=null;
 function renderPickGroups(){
+  const curEx=(pi>=0&&pi<cfg.ex.length)?(cfg.ex[pi]||'').trim().toLowerCase():'';
   let h='';
   if(cfg.customEx&&cfg.customEx.length){
-    h+='<div class="pg">Eigene Übungen</div><div class="chips">'+cfg.customEx.map((n,i)=>`<span class="chip-own"><button data-chip="${esc(n)}">${esc(n)}</button><button data-delcust="${i}" aria-label="Löschen">${armDelCust===i?'Sicher?':'✕'}</button></span>`).join('')+'</div>';
+    h+='<div class="pg">Eigene Übungen</div><div class="chips">'+cfg.customEx.map((n,i)=>`<span class="chip-own${curEx&&curEx===n.toLowerCase()?' on':''}"><button data-chip="${esc(n)}">${esc(n)}</button><button data-delcust="${i}" aria-label="Löschen">${armDelCust===i?'Sicher?':'✕'}</button></span>`).join('')+'</div>';
   }
-  h+=COMMON.map(([g,l])=>`<div class="pg">${g}</div><div class="chips">${l.map(n=>`<button data-chip="${esc(n)}">${esc(n)}</button>`).join('')}</div>`).join('');
+  h+=COMMON.map(([g,l])=>`<div class="pg">${g}</div><div class="chips">${l.map(n=>`<button data-chip="${esc(n)}" class="${curEx&&curEx===n.toLowerCase()?'on':''}">${esc(n)}</button>`).join('')}</div>`).join('');
   $('#pgrps').innerHTML=h;
 }
 function openPick(i){
@@ -7743,15 +7947,18 @@ function openHistoryModal(){
     }else if(st==='reduced'){
       badgeHtml=`<span class="hist-badge partial">${esc(item.xpReason||'Unvollständig')}</span>`;
     }
-    return `<div class="hist-item">
+    return `<button type="button" class="hist-item hist-item-btn" data-wdet-id="${esc(item.id||'')}" data-wdet-date="${esc(item.dateISO||'')}" data-wdet-title="${esc(item.title||'')}">
       <div class="hist-main">
         <div class="hist-title">${esc(item.title||'EMOM Training')}</div>
         <div class="hist-date">${esc(fmtHistoryDate(item.dateISO))}</div>
         <div class="hist-meta">${esc(metaTxt)}</div>
         ${badgeHtml}
       </div>
-      <span class="hist-xp ${xp>0?'':'zero'}">${getSymbolSvg('bolt','bolt')}<span>+ ${xp} XP</span></span>
-    </div>`;
+      <div class="hist-item-r">
+        <span class="hist-xp ${xp>0?'':'zero'}">${getSymbolSvg('bolt','bolt')}<span>+ ${xp} XP</span></span>
+        <i class="chev" aria-hidden="true"></i>
+      </div>
+    </button>`;
   }).join(''):`<div class="hist-empty"><b>Noch keine abgeschlossenen Workouts</b><small>Schließe ein Training regulär ab, um deine Einheiten hier zu sehen.</small></div>`;
 
   sheet.innerHTML=`
@@ -7769,6 +7976,173 @@ function openHistoryModal(){
 function closeHistoryModal(){
   const modal=$('#hist-modal');
   if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+}
+let activeWorkoutDetailEntry=null;
+function findHistoryEntry(id,dateISO,title){
+  const list=loadHistory();
+  if(id){
+    const byId=list.find(h=>h&&String(h.id||'')===String(id));
+    if(byId)return byId;
+  }
+  if(dateISO){
+    const byDateTitle=list.find(h=>h&&h.dateISO===dateISO&&(!title||String(h.title||'')===title));
+    if(byDateTitle)return byDateTitle;
+    const byDate=list.find(h=>h&&h.dateISO===dateISO);
+    if(byDate)return byDate;
+  }
+  return null;
+}
+function buildWorkoutRestartConfig(item){
+  const def=DEF();
+  const md=Object.prototype.hasOwnProperty.call(MODES,item&&item.mode)?String(item.mode):'emom';
+  if(item&&item.timerConfig&&typeof item.timerConfig==='object'){
+    return sanitizeWorkoutBackupItem(item.timerConfig);
+  }
+  if(item&&item.title&&W[item.title]&&typeof W[item.title]==='object'){
+    return sanitizeWorkoutBackupItem(W[item.title]);
+  }
+  const exFromItem=Array.isArray(item&&item.exercises)&&item.exercises.length
+    ?item.exercises.map(x=>String((x&&x.name)||'').trim()).filter(Boolean)
+    :(md==='rest'?[]:names());
+  const roundsVal=Math.max(1,Math.min(20,Math.round(Number(item&&item.rounds)||def[md]?.d||3)));
+  const targetSec=Math.max(10,Math.round(Number(item&&item.plannedSec)||Number(item&&item.durationSec)||60));
+  const outCfg=sanitizeWorkoutBackupItem({
+    mode:md,
+    ex:exFromItem,
+    emom:Object.assign({},def.emom),
+    tab:Object.assign({},def.tab),
+    amrap:Object.assign({},def.amrap),
+    rest:Object.assign({},def.rest)
+  });
+  if(md==='amrap'){
+    outCfg.amrap.m=Math.max(1,Math.min(60,Math.round(targetSec/60)||def.amrap.m));
+  }else if(md==='rest'){
+    outCfg.rest.s=Math.max(10,Math.min(600,Math.round(targetSec/10)*10||def.rest.s));
+  }else if(md==='emom'){
+    const exCnt=Math.max(1,outCfg.ex.length||1);
+    const perSlot=Math.max(10,Math.min(300,Math.round((targetSec/(roundsVal*exCnt))/5)*5||def.emom.iv));
+    outCfg.emom.d=roundsVal;
+    outCfg.emom.iv=perSlot;
+  }else if(md==='tab'){
+    const exCnt=Math.max(1,outCfg.ex.length||1);
+    const perSlot=Math.max(5,Math.min(300,Math.round((targetSec/(roundsVal*exCnt))/5)*5||def.tab.w));
+    outCfg.tab.d=roundsVal;
+    outCfg.tab.w=perSlot;
+  }
+  return outCfg;
+}
+function resolveWorkoutDetailExercises(item){
+  const md=Object.prototype.hasOwnProperty.call(MODES,item&&item.mode)?String(item.mode):'emom';
+  const tc=item&&item.timerConfig&&typeof item.timerConfig==='object'
+    ?sanitizeWorkoutBackupItem(item.timerConfig)
+    :(item&&item.title&&W[item.title]?sanitizeWorkoutBackupItem(W[item.title]):null);
+  const r=Math.max(1,Math.round(Number(item&&item.rounds)||1));
+  const statsMap=new Map();
+  if(Array.isArray(item&&item.exercises)){
+    item.exercises.forEach(x=>{
+      if(x&&x.name){
+        const k=String(x.name).trim();
+        if(!statsMap.has(k))statsMap.set(k,{totalWorkSeconds:Math.max(0,Number(x.totalWorkSeconds)||0),sets:Math.max(1,Number(x.sets)||1)});
+      }
+    });
+  }
+  if(tc&&Array.isArray(tc.ex)&&tc.ex.length){
+    return tc.ex.map(name=>{
+      const st=statsMap.get(name);
+      let detail='';
+      if(md==='emom'){
+        const dCnt=tc.emom.d||r;
+        detail=`${dCnt} ${dCnt===1?'Durchgang':'Durchgänge'} · ${tc.emom.iv} s${tc.emom.re>0?` · ${tc.emom.re} s Pause`:''}`;
+      }else if(md==='tab'){
+        const dCnt=tc.tab.d||r;
+        detail=`${dCnt} ${dCnt===1?'Durchgang':'Durchgänge'} · ${tc.tab.w} s Arbeit${tc.tab.re>0?` · ${tc.tab.re} s Pause`:''}`;
+      }else if(md==='amrap'){
+        detail=`${r} ${r===1?'Runde':'Runden'} · ${tc.amrap.m} Min. Zirkel`;
+      }else if(st){
+        detail=`${st.sets} ${st.sets===1?'Set':'Sets'}`;
+      }
+      return {name,detail};
+    });
+  }
+  if(Array.isArray(item&&item.exercises)&&item.exercises.length){
+    return item.exercises.filter(x=>x&&x.name).map(x=>{
+      const nm=String(x.name).trim();
+      const sets=Math.max(1,Math.round(Number(x.sets)||1));
+      const sec=Math.max(0,Math.round(Number(x.totalWorkSeconds)||0));
+      const unitLbl=md==='amrap'?(sets===1?'Runde':'Runden'):(sets===1?'Durchgang':'Durchgänge');
+      const secTxt=sec>0?(sets>1?` · ca. ${Math.round(sec/sets)} s/Set`:` · ${fmt(sec)} Min.`):'';
+      return {name:nm,detail:`${sets} ${unitLbl}${secTxt}`};
+    });
+  }
+  return [];
+}
+function openWorkoutDetailModal(item){
+  const modal=$('#wdet-modal'),sheet=$('#wdet-msheet');
+  if(!modal||!sheet||!item)return;
+  activeWorkoutDetailEntry=item;
+  const md=Object.prototype.hasOwnProperty.call(MODES,item.mode)?String(item.mode):'emom';
+  const modeLbl=MODES[md]||'EMOM';
+  const dur=item.durationFormatted||fmt(Number(item.durationSec)||0);
+  const planned=Number(item.plannedSec)||0;
+  const durVal=(planned>0&&planned!==Number(item.durationSec))?`${dur} / ${fmt(planned)}`:`${dur} Min`;
+
+  const exList=resolveWorkoutDetailExercises(item);
+  const exHtml=exList.length
+    ?`<div class="wdet-ex-head">Übungen (${exList.length})</div><div class="wdet-ex-list">${exList.map((ex,idx)=>`
+      <div class="wdet-ex-item">
+        <span class="wdet-ex-num">${idx+1}</span>
+        <span class="wdet-ex-sil" aria-hidden="true">${exIcon(ex.name)}</span>
+        <div class="wdet-ex-body">
+          <div class="wdet-ex-name">${esc(ex.name)}</div>
+          ${ex.detail?`<div class="wdet-ex-sub">${esc(ex.detail)}</div>`:''}
+        </div>
+      </div>`).join('')}</div>`
+    :`<div class="wdet-empty">${md==='rest'?'Pausen-Timer ohne Übungen':'Keine Übungsdetails gespeichert'}</div>`;
+
+  sheet.innerHTML=`
+    <div class="rank-gal-head">
+      <div>
+        <h2 id="wdet-mtitle">${esc(item.title||modeLbl)}</h2>
+        <div class="wdet-top-meta">
+          <span class="cal-entry-tag">${esc(modeLbl)}</span>
+          <span class="rank-gal-sub" style="margin-top:0">${esc(fmtHistoryDate(item.dateISO))}</span>
+        </div>
+      </div>
+      <button type="button" class="rank-gal-x" id="wdet-close" aria-label="Schließen">✕</button>
+    </div>
+    <div class="wdet-dur-card"><small>Gesamtdauer</small><b>${esc(durVal)}</b></div>
+    ${exHtml}
+    <button type="button" class="gam-btn" id="wdet-restart">Nochmal starten</button>`;
+  modal.hidden=false;
+  triggerHaptic('tick');
+}
+function closeWorkoutDetailModal(){
+  const modal=$('#wdet-modal');
+  activeWorkoutDetailEntry=null;
+  if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('light');}
+}
+function restartWorkoutFromDetail(item){
+  if(!item)return;
+  unlockAudio();
+  triggerHaptic('medium');
+  const nextCfg=buildWorkoutRestartConfig(item);
+  const def=DEF();
+  cfg.mode=nextCfg.mode;
+  if(nextCfg.mode!=='rest'&&nextCfg.ex.length)cfg.ex=nextCfg.ex.slice();
+  for(const k of ['emom','tab','amrap','rest']){
+    cfg[k]=Object.assign({},def[k],nextCfg[k]);
+  }
+  const fallbackTitles=['EMOM Training','Intervall-Training','AMRAP Zirkel','Pausen-Timer'];
+  activeWorkoutName=(item.title&&!fallbackTitles.includes(item.title))?item.title:'';
+  save();
+  const wm=$('#wdet-modal'),hm=$('#hist-modal'),cm=$('#cal-modal');
+  activeWorkoutDetailEntry=null;
+  if(wm)wm.hidden=true;
+  if(hm)hm.hidden=true;
+  if(cm)cm.hidden=true;
+  render();
+  showView('train');
+  startWorkout();
 }
 function computeWorkoutExercises(phases,mode,amrapRounds){
   if(mode==='rest')return [];
@@ -8363,7 +8737,7 @@ function renderCalendarModal(){
       const roundLbl=md==='amrap'?`${r} ${r===1?'Runde':'Runden'}`:(md==='rest'?'Satzpause':`${r} ${r===1?'Durchgang':'Durchgänge'}`);
       const dur=item.durationFormatted||fmt(Number(item.durationSec)||0);
       const xp=Math.max(0,Number(item.xpEarned)||0);
-      return `<div class="cal-entry-item">
+      return `<button type="button" class="cal-entry-item cal-entry-btn" data-wdet-id="${esc(item.id||'')}" data-wdet-date="${esc(item.dateISO||'')}" data-wdet-title="${esc(item.title||'')}">
         <div class="cal-entry-main">
           <div class="cal-entry-top">
             <span class="cal-entry-tag">${esc(MODES[md]||'EMOM')}</span>
@@ -8371,7 +8745,8 @@ function renderCalendarModal(){
           </div>
           <div class="cal-entry-meta">${esc(dur)} Min · ${esc(roundLbl)}${xp>0?` · +${xp} XP`:''}</div>
         </div>
-      </div>`;
+        <i class="chev" aria-hidden="true"></i>
+      </button>`;
     }).join('');
     const extEntriesHtml=(sex?sex.items:[]).map(item=>`
       <div class="cal-entry-item ext">
@@ -8553,6 +8928,14 @@ if(achCardEl)achCardEl.addEventListener('toggle',()=>{
   }
 });
 document.addEventListener('click',e=>{
+  if(e.target.id==='wdet-modal'||e.target.id==='wdet-close'){closeWorkoutDetailModal();return;}
+  if(e.target.id==='wdet-restart'){restartWorkoutFromDetail(activeWorkoutDetailEntry);return;}
+  const wdetTrigger=e.target.closest&&e.target.closest('#hist-modal [data-wdet-id], #cal-modal [data-wdet-id]');
+  if(wdetTrigger){
+    const entry=findHistoryEntry(wdetTrigger.dataset.wdetId,wdetTrigger.dataset.wdetDate,wdetTrigger.dataset.wdetTitle);
+    if(entry)openWorkoutDetailModal(entry);
+    return;
+  }
   if(e.target.id==='hist-modal'||e.target.id==='hist-close')closeHistoryModal();
   if(e.target.id==='stat-modal'||e.target.id==='stat-close')closeStatModal();
   if(e.target.id==='cal-modal'||e.target.id==='cal-close')closeCalendarModal();
@@ -8627,7 +9010,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  const em=$('#ext-modal'),am=$('#ach-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal');
+  const wd=$('#wdet-modal'),gm=$('#gam-modal'),em=$('#ext-modal'),am=$('#ach-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal');
+  if(wd&&!wd.hidden){closeWorkoutDetailModal();return;}
+  if(gm&&!gm.hidden){GamificationEngine.closeSummaryModal();return;}
   if(em&&!em.hidden){closeExtModal();return;}
   if(am&&!am.hidden){closeAchievementModal();return;}
   if(cm&&!cm.hidden)closeCalendarModal();
@@ -8889,6 +9274,7 @@ function sanitizeHistoryBackupEntry(h){
   if(xpStatus)entry.xpStatus=xpStatus;
   if(typeof h.xpReason==='string'&&h.xpReason)entry.xpReason=h.xpReason;
   if(h.skippedCount!==undefined)entry.skippedCount=Math.max(0,Math.round(Number(h.skippedCount)||0));
+  if(h.timerConfig&&typeof h.timerConfig==='object')entry.timerConfig=sanitizeWorkoutBackupItem(h.timerConfig);
   return entry;
 }
 function listAppStorageKeys(){
