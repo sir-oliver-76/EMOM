@@ -7704,23 +7704,28 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
         ?`<stop offset="0%" stop-color="${pal.core[0]}"/><stop offset="54%" stop-color="${pal.core[1]}"/><stop offset="100%" stop-color="${pal.core[2]}"/>`
         :`<stop offset="0%" stop-color="#222734"/><stop offset="55%" stop-color="#171b24"/><stop offset="100%" stop-color="#10131b"/>`}
     </linearGradient>
-    <linearGradient id="${gId}-metal" x1="26" y1="16" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+    <linearGradient id="${gId}-metal" x1="24" y1="14" x2="56" y2="54" gradientUnits="userSpaceOnUse">
       ${unlocked
         ?`<stop offset="0%" stop-color="${pal.metal[0]}"/><stop offset="46%" stop-color="${pal.metal[1]}"/><stop offset="100%" stop-color="${pal.metal[2]}"/>`
         :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".78"/><stop offset="55%" stop-color="#64748b" stop-opacity=".70"/><stop offset="100%" stop-color="#3f4a5c" stop-opacity=".80"/>`}
     </linearGradient>
-    <linearGradient id="${gId}-accent" x1="28" y1="18" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+    <linearGradient id="${gId}-shade" x1="24" y1="16" x2="56" y2="52" gradientUnits="userSpaceOnUse">
+      ${unlocked
+        ?`<stop offset="0%" stop-color="${pal.metal[1]}"/><stop offset="100%" stop-color="${pal.rim[3]}"/>`
+        :`<stop offset="0%" stop-color="#64748b" stop-opacity=".68"/><stop offset="100%" stop-color="#1e293b" stop-opacity=".85"/>`}
+    </linearGradient>
+    <linearGradient id="${gId}-accent" x1="26" y1="16" x2="54" y2="52" gradientUnits="userSpaceOnUse">
       ${unlocked
         ?`<stop offset="0%" stop-color="${pal.accent[0]}"/><stop offset="45%" stop-color="${pal.accent[1]}"/><stop offset="100%" stop-color="${pal.accent[2]}"/>`
         :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".74"/><stop offset="100%" stop-color="#475569" stop-opacity=".84"/>`}
     </linearGradient>
   </defs>`;
 
-  // Secret locked crest: muted matte slate diamond with embossed "?"
+  // Secret locked crest: muted matte slate winged diamond with embossed "?"
   if(def&&def.secret&&!unlocked){
     return `<svg viewBox="0 0 80 68" width="${w}" height="${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       ${defs}
-      <path d="M22 31 L11 26 L15.5 34 L22.5 37 Z M22.5 38.5 L13.5 35.5 L17.5 42.5 L24 44 Z M58 31 L69 26 L64.5 34 L57.5 37 Z M57.5 38.5 L66.5 35.5 L62.5 42.5 L56 44 Z" fill="url(#${gId}-core)" stroke="#475569" stroke-opacity=".55" stroke-width="1.2"/>
+      <path d="M22 30 L9.5 24 L14.5 32.5 L22 35.5 Z M22.5 37.5 L12.5 34.5 L16.8 41.5 L24 43 Z M58 30 L70.5 24 L65.5 32.5 L58 35.5 Z M57.5 37.5 L67.5 34.5 L63.2 41.5 L56 43 Z" fill="url(#${gId}-core)" stroke="#475569" stroke-opacity=".55" stroke-width="1.2"/>
       <polygon points="40,9 59.5,34 40,59 20.5,34" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="1.85" stroke-dasharray="3.2 2.4"/>
       <polygon points="40,14.5 55,34 40,53.5 25,34" stroke="#64748b" stroke-opacity=".34" stroke-width="1.05"/>
       <path d="M36.4 28.8 C36.4 26.2 38.1 24.6 40.3 24.6 C42.6 24.6 44.2 26 44.2 28.2 C44.2 30.3 42.2 31.2 40.9 32.3 C40.2 32.9 40.1 33.7 40.1 35.1" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
@@ -7733,7 +7738,7 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
   const m=def?def.metric:'sessions';
 
   if(m==='sessions'){
-    // Kategorie 1: Meilensteine -> Metallisches Schild-Wappen
+    // Kategorie 1: Meilensteine -> Geprägtes Metall-Schild
     frame=`
       ${isPlatinum?`<path d="M40 3.2 L64.2 11.2 V31.2 C64.2 47.6 53.8 58.3 40 64.4 C26.2 58.3 15.8 47.6 15.8 31.2 V11.2 Z" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
       <path d="M40 6 L61 13 V31 C61 46 51.8 55.8 40 61.5 C28.2 55.8 19 46 19 31 V13 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
@@ -7744,92 +7749,135 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
       ${isPlatinum?`<polygon points="40,12.2 41.8,14 40,15.8 38.2,14" fill="url(#${gId}-metal)"/>`:''}`;
 
     if(id==='sess_1'){
+      // Sculpted 3D A-Frame Compass with Top Collar & Crossbar (wie Referenz-Screenshot)
       emblem=`
-        <path d="M40 20.5 L31.2 43 H35.4 L40 30.2 L44.6 43 H48.8 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
-        <path d="M34.5 36.2 H45.5" stroke="url(#${gId}-metal)" stroke-width="2.4"/>
-        <circle cx="40" cy="21" r="2.1" fill="url(#${gId}-metal)"/>`;
+        <path d="M37.4 22.8 L29.2 44.2 H34 L40 28.4 L46 44.2 H50.8 L42.6 22.8 Z" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".42" stroke-width="1"/>
+        <path d="M38.2 23.6 L31.2 42.6 H33.6 L40 26.2 Z" fill="url(#${gId}-accent)" fill-opacity=".8"/>
+        <rect x="31.5" y="34.8" width="17" height="3.2" rx="1.2" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width=".9"/>
+        <circle cx="40" cy="20.6" r="3.4" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".4" stroke-width="1"/>
+        <circle cx="40" cy="20.6" r="1.35" fill="url(#${gId}-core)"/>`;
     }else if(id==='sess_10'){
+      // Sculpted 3D Kettlebell (wie Referenz-Screenshot)
       emblem=`
-        <path d="M35.5 27.6 C34.5 21.8 36.2 19.8 40 19.8 C43.8 19.8 45.5 21.8 44.5 27.6" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
-        <path d="M34.6 27.2 H45.4 C48 29.1 48.8 33.4 47.5 37.3 C46.4 40 44.7 41.6 42.9 42.4 H37.1 C35.3 41.6 33.6 40 32.5 37.3 C31.2 33.4 32 29.1 34.6 27.2 Z" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".45" stroke-width="1.1"/>
-        <path d="M35.5 31.6 A4.8 4.8 0 0 1 40.6 29.5" stroke="#ffffff" stroke-opacity="${unlocked?'.7':'.42'}" stroke-width="1.4"/>`;
+        <path d="M34.2 28.2 C33 21.5 35.6 18.6 40 18.6 C44.4 18.6 47 21.5 45.8 28.2" stroke="url(#${gId}-metal)" stroke-width="3.2"/>
+        <path d="M34.2 28.2 C33 21.5 35.6 18.6 40 18.6" stroke="#ffffff" stroke-opacity="${unlocked?'.42':'.2'}" stroke-width="1.1"/>
+        <path d="M33.2 27.6 H46.8 C49.8 30.2 50.6 35.2 48.8 39.6 C47.5 42.6 45.2 44.2 42.8 44.6 H37.2 C34.8 44.2 32.5 42.6 31.2 39.6 C29.4 35.2 30.2 30.2 33.2 27.6 Z" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".48" stroke-width="1.1"/>
+        <path d="M40 27.8 H46.6 C49.4 30.4 50.2 35.2 48.5 39.4 C47.3 42.2 45.1 43.8 42.8 44.3 H40 Z" fill="url(#${gId}-shade)" fill-opacity=".45"/>
+        <path d="M34 32.6 A5.2 5.2 0 0 1 39.4 29.8" stroke="#ffffff" stroke-opacity="${unlocked?'.62':'.32'}" stroke-width="1.45"/>`;
     }else if(id==='sess_50'){
+      // Sculpted Calisthenics Pull-up Rig & Hanging Rings (wie Referenz-Screenshot)
       emblem=`
-        <rect x="28.5" y="21.5" width="23" height="2.8" rx="1.2" fill="url(#${gId}-metal)"/>
-        <line x1="32" y1="24" x2="32" y2="43.5" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
-        <line x1="48" y1="24" x2="48" y2="43.5" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
-        <line x1="36.2" y1="24" x2="36.2" y2="33" stroke="url(#${gId}-metal)" stroke-width="1.6"/>
-        <line x1="43.8" y1="24" x2="43.8" y2="33" stroke="url(#${gId}-metal)" stroke-width="1.6"/>
-        <circle cx="36.2" cy="35.6" r="2.7" stroke="url(#${gId}-accent)" stroke-width="2"/>
-        <circle cx="43.8" cy="35.6" r="2.7" stroke="url(#${gId}-accent)" stroke-width="2"/>`;
+        <rect x="25.5" y="20.4" width="29" height="3.1" rx="1.4" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".4" stroke-width=".9"/>
+        <line x1="29.5" y1="23.5" x2="29.5" y2="44.8" stroke="url(#${gId}-metal)" stroke-width="2.9"/>
+        <line x1="50.5" y1="23.5" x2="50.5" y2="44.8" stroke="url(#${gId}-metal)" stroke-width="2.9"/>
+        <path d="M29.5 28 L33.5 23.5 M50.5 28 L46.5 23.5" stroke="url(#${gId}-metal)" stroke-width="1.8"/>
+        <line x1="35.8" y1="23.5" x2="35.8" y2="32.4" stroke="url(#${gId}-metal)" stroke-width="1.7"/>
+        <line x1="44.2" y1="23.5" x2="44.2" y2="32.4" stroke="url(#${gId}-metal)" stroke-width="1.7"/>
+        <circle cx="35.8" cy="35.8" r="3.4" fill="url(#${gId}-core)" stroke="url(#${gId}-accent)" stroke-width="2.2"/>
+        <circle cx="44.2" cy="35.8" r="3.4" fill="url(#${gId}-core)" stroke="url(#${gId}-accent)" stroke-width="2.2"/>`;
     }else{
+      // Sculpted 3D Hourglass (sess_100, wie Referenz-Screenshot)
       emblem=`
-        <rect x="31.5" y="20" width="17" height="2.5" rx="1" fill="url(#${gId}-metal)"/>
-        <rect x="31.5" y="42.5" width="17" height="2.5" rx="1" fill="url(#${gId}-metal)"/>
-        <path d="M33.8 22.5 H46.2 L41.5 32.5 L46.2 42.5 H33.8 L38.5 32.5 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="1.85"/>
-        <path d="M36.2 24.5 H43.8 L40 30.8 Z" fill="url(#${gId}-accent)" fill-opacity=".68"/>
-        <path d="M35.6 41 H44.4 L40 35.8 Z" fill="url(#${gId}-accent)" fill-opacity=".88"/>`;
+        <rect x="30.2" y="18.6" width="19.6" height="3" rx="1.2" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".42" stroke-width=".8"/>
+        <rect x="30.2" y="43.4" width="19.6" height="3" rx="1.2" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".42" stroke-width=".8"/>
+        <line x1="32.2" y1="21.6" x2="32.2" y2="43.4" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.2"/>
+        <line x1="47.8" y1="21.6" x2="47.8" y2="43.4" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.2"/>
+        <path d="M33.6 21.6 H46.4 L41.5 32.5 L46.4 43.4 H33.6 L38.5 32.5 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="1.9"/>
+        <path d="M36.2 24 H43.8 L40 30.6 Z" fill="url(#${gId}-accent)" fill-opacity=".62"/>
+        <path d="M35.2 41.8 H44.8 L40 35 Z" fill="url(#${gId}-accent)" fill-opacity=".92"/>
+        <line x1="40" y1="30.6" x2="40" y2="35.2" stroke="url(#${gId}-accent)" stroke-width="1.15"/>`;
     }
   }else if(m==='streak'){
-    // Kategorie 2: Konstanz / Streak -> Metallisches Hexagon-Wappen
-    frame=`
-      ${id==='streak_30'?`<line x1="9" y1="28.5" x2="15" y2="28.5" stroke="url(#${gId}-metal)" stroke-opacity=".42" stroke-width="1.6"/><line x1="7" y1="33.5" x2="15" y2="33.5" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.6"/><line x1="10" y1="38.5" x2="15" y2="38.5" stroke="url(#${gId}-metal)" stroke-opacity=".42" stroke-width="1.6"/>`:''}
-      ${isPlatinum?`<polygon points="40,3.2 66.2,18.2 66.2,48.8 40,63.8 13.8,48.8 13.8,18.2" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
-      <polygon points="40,6 63.4,19.5 63.4,47.5 40,61 16.6,47.5 16.6,19.5" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
-      <polygon points="40,10.8 59.2,21.9 59.2,45.1 40,56.2 20.8,45.1 20.8,21.9" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
-      ${isSilverPlus?`<polygon points="40,14.2 56.2,23.6 56.2,43.4 40,52.8 23.8,43.4 23.8,23.6" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
-      <path d="M21.2 22.1 L40 11.2 L52.5 18.4 L21.2 38 Z" fill="#ffffff" fill-opacity="${unlocked?'.05':'.02'}"/>`;
-
-    if(id==='streak_3'){
+    if(id==='streak_7'){
+      // Sculpted Winged Kettlebell + Lightning Medallion (wie Referenz-Screenshot, ohne Außen-Hexagon)
+      const wingStroke=unlocked?pal.stroke:'#475569';
+      frame=`
+        <path d="M29 29 L9 21.5 L12.5 27.5 L26.5 32.2 Z M27 33.5 L11.5 29.5 L15.5 35 L26.8 37.5 Z M27.5 38.8 L15.5 37 L19.2 41.8 L29 42.5 Z" fill="url(#${gId}-metal)" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.82':'.5'}" stroke-width="1.05"/>
+        <path d="M51 29 L71 21.5 L67.5 27.5 L53.5 32.2 Z M53 33.5 L68.5 29.5 L64.5 35 L53.2 37.5 Z M52.5 38.8 L64.5 37 L60.8 41.8 L51 42.5 Z" fill="url(#${gId}-metal)" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.82':'.5'}" stroke-width="1.05"/>
+        <path d="M13 24.8 L26 29.8 M14.8 31.8 L26 35 M54 29.8 L67 24.8 M54 35 L65.2 31.8" stroke="${wingStroke}" stroke-opacity="${unlocked?'.42':'.28'}" stroke-width="1"/>
+        ${isPlatinum?`<circle cx="40" cy="36.2" r="17.8" stroke="${pal.stroke}" stroke-opacity=".35" stroke-width="1"/>`:''}`;
       emblem=`
-        <line x1="27" y1="41.5" x2="53" y2="41.5" stroke="url(#${gId}-accent)" stroke-width="1.8"/>
-        <circle cx="49" cy="27.2" r="2.7" fill="url(#${gId}-metal)"/>
-        <path d="M46.5 30.2 L30.2 37.5 L28.5 40.8" stroke="url(#${gId}-metal)" stroke-width="3.2"/>
-        <path d="M44.6 31.2 L46.6 40.8" stroke="url(#${gId}-metal)" stroke-width="2.6"/>`;
-    }else if(id==='streak_7'){
-      emblem=`
-        <path d="M35.5 27.2 C34.5 21.8 36.2 19.8 40 19.8 C43.8 19.8 45.5 21.8 44.5 27.2" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
-        <path d="M34.4 26.8 H45.6 C48.2 28.8 49 33.4 47.6 37.5 C46.5 40.2 44.7 41.8 42.9 42.6 H37.1 C35.3 41.8 33.5 40.2 32.4 37.5 C31 33.4 31.8 28.8 34.4 26.8 Z" fill="url(#${gId}-metal)"/>
-        <path d="M41.3 29 L37.4 34.6 H40.3 L38.7 40 L42.8 33.8 H39.9 Z" fill="#141925"/>`;
+        <path d="M33.2 25 C31.6 16.5 34.8 13.4 40 13.4 C45.2 13.4 48.4 16.5 46.8 25" stroke="url(#${gId}-metal)" stroke-width="3.6"/>
+        <path d="M33.4 24.6 C32 16.8 35 13.8 40 13.8" stroke="#ffffff" stroke-opacity="${unlocked?'.45':'.2'}" stroke-width="1.15"/>
+        <path d="M30.8 24.2 H49.2 C53.4 27.5 54.6 34.8 52.2 41.5 C50.5 46.2 47.4 48.6 44.2 49.4 H35.8 C32.6 48.6 29.5 46.2 27.8 41.5 C25.4 34.8 26.6 27.5 30.8 24.2 Z" fill="url(#${gId}-metal)" stroke="url(#${gId}-rim)" stroke-width="1.5"/>
+        <path d="M40 24.6 H48.8 C52.8 27.8 54 34.8 51.8 41.2 C50.2 45.6 47.3 48 44.2 48.8 H40 Z" fill="url(#${gId}-shade)" fill-opacity=".35"/>
+        <circle cx="40" cy="37" r="8.2" fill="url(#${gId}-core)" stroke="url(#${gId}-accent)" stroke-width="1.6"/>
+        <path d="M41.5 31.4 L36.8 37.6 H40.1 L38.5 42.6 L43.4 36.2 H40.1 Z" fill="url(#${gId}-accent)"/>`;
     }else{
-      emblem=`
-        <rect x="37" y="19.2" width="6" height="2.4" rx="1" fill="url(#${gId}-metal)"/>
-        <line x1="40" y1="21.6" x2="40" y2="23.8" stroke="url(#${gId}-metal)" stroke-width="2"/>
-        <circle cx="40" cy="34.2" r="10.4" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="2.2"/>
-        <circle cx="40" cy="34.2" r="7.8" stroke="#ffffff" stroke-opacity=".2" stroke-width="1"/>
-        <path d="M40 34.2 V28.4 M40 34.2 L44.4 36.8" stroke="url(#${gId}-accent)" stroke-width="2"/>
-        <circle cx="40" cy="34.2" r="1.5" fill="url(#${gId}-metal)"/>`;
+      // Kategorie 2: Konstanz / Streak -> Geprägtes Metall-Hexagon
+      frame=`
+        ${id==='streak_30'?`<line x1="6.5" y1="23.8" x2="15" y2="23.8" stroke="url(#${gId}-metal)" stroke-opacity=".34" stroke-width="1.5"/><line x1="4.5" y1="28.8" x2="14.5" y2="28.8" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.7"/><line x1="3" y1="33.8" x2="14.5" y2="33.8" stroke="url(#${gId}-metal)" stroke-opacity=".72" stroke-width="1.9"/><line x1="5" y1="38.8" x2="14.5" y2="38.8" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.7"/><line x1="7.5" y1="43.8" x2="15" y2="43.8" stroke="url(#${gId}-metal)" stroke-opacity=".34" stroke-width="1.5"/>`:''}
+        ${isPlatinum?`<polygon points="40,3.2 66.2,18.2 66.2,48.8 40,63.8 13.8,48.8 13.8,18.2" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
+        <polygon points="40,6 63.4,19.5 63.4,47.5 40,61 16.6,47.5 16.6,19.5" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
+        <polygon points="40,10.8 59.2,21.9 59.2,45.1 40,56.2 20.8,45.1 20.8,21.9" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
+        ${isSilverPlus?`<polygon points="40,14.2 56.2,23.6 56.2,43.4 40,52.8 23.8,43.4 23.8,23.6" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
+        <path d="M21.2 22.1 L40 11.2 L52.5 18.4 L21.2 38 Z" fill="#ffffff" fill-opacity="${unlocked?'.05':'.02'}"/>`;
+
+      if(id==='streak_3'){
+        // Sculpted Dynamic Push-up Athlete breaking cleanly across hex plane (wie Referenz-Screenshot)
+        emblem=`
+          <line x1="21.5" y1="44.2" x2="58.5" y2="44.2" stroke="url(#${gId}-accent)" stroke-width="1.9"/>
+          <circle cx="51.2" cy="25.2" r="3" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".38" stroke-width=".8"/>
+          <path d="M47.8 28.4 C46.4 27.6 44.5 28 42.2 29.2 L32.2 35.4 L23.2 41.2 L24.8 43.2 L33.4 38.6 L42.5 34.4 L47.2 32 Z" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".35" stroke-width=".8"/>
+          <path d="M45.8 31.6 L48.2 43.4" stroke="url(#${gId}-metal)" stroke-width="3.2"/>
+          <path d="M47.4 28.6 L33.2 35.2" stroke="url(#${gId}-accent)" stroke-opacity=".75" stroke-width="1.35"/>`;
+      }else{
+        // Sculpted Stopwatch with Side Pusher & Dial Ticks (streak_30, wie Referenz-Screenshot)
+        emblem=`
+          <rect x="36.6" y="17.8" width="6.8" height="2.6" rx="1.1" fill="url(#${gId}-metal)"/>
+          <line x1="40" y1="20.4" x2="40" y2="23.2" stroke="url(#${gId}-metal)" stroke-width="2.4"/>
+          <line x1="48" y1="25.6" x2="51.2" y2="22.6" stroke="url(#${gId}-metal)" stroke-width="2.3"/>
+          <circle cx="40" cy="34.8" r="11.4" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="2.4"/>
+          <circle cx="40" cy="34.8" r="8.6" stroke="${unlocked?pal.bevel:'#94a3b8'}" stroke-opacity=".28" stroke-width="1"/>
+          <path d="M40 26.8 V28.5 M40 41.1 V42.8 M32 34.8 H33.7 M46.3 34.8 H48 M34.4 29.2 L35.6 30.4 M45.6 29.2 L44.4 30.4 M34.4 40.4 L35.6 39.2 M45.6 40.4 L44.4 39.2" stroke="url(#${gId}-metal)" stroke-width="1.15"/>
+          <path d="M40 34.8 V29.2 M40 34.8 L44.8 37.6" stroke="url(#${gId}-accent)" stroke-width="2.1"/>
+          <circle cx="40" cy="34.8" r="1.6" fill="url(#${gId}-metal)"/>`;
+      }
     }
   }else if(m==='minutes'){
-    // Kategorie 3: Dauer / Volumen -> Metallisches Siegel- / Lorbeer-Emblem
+    // Kategorie 3: Dauer / Volumen -> Üppiges Lorbeer-Siegel (wie Referenz-Screenshot)
     frame=`
-      <path d="M23 50 C14.5 45.2 11.5 34.5 15.8 23.2" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
-      <path d="M57 50 C65.5 45.2 68.5 34.5 64.2 23.2" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
-      <path d="M16.5 43.2 L12.5 40.5 M14.8 36.8 L11 33.6 M15.2 30.2 L12.4 26.8 M63.5 43.2 L67.5 40.5 M65.2 36.8 L69 33.6 M64.8 30.2 L67.6 26.8" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
-      ${isSilverPlus?`<path d="M18.2 48.2 L15 47.6 M61.8 48.2 L65 47.6" stroke="url(#${gId}-metal)" stroke-width="1.9"/>`:''}
-      ${isPlatinum?`<circle cx="40" cy="34" r="21.8" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
-      <circle cx="40" cy="34" r="19" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
-      <circle cx="40" cy="34" r="15" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
-      ${isSilverPlus?`<circle cx="40" cy="34" r="12.2" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
-      ${isGoldPlus?`<line x1="40" y1="15.2" x2="40" y2="18.2" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="40" y1="49.8" x2="40" y2="52.8" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="21.2" y1="34" x2="24.2" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="55.8" y1="34" x2="58.8" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/>`:''}`;
+      <path d="M24 53 C13.5 47.6 10 34.8 14.8 21.5" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
+      <path d="M56 53 C66.5 47.6 70 34.8 65.2 21.5" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
+      <path d="M20.2 50.8 L15.2 51.8 L18.5 47.6 Z M16.4 46.2 L10.8 45 L14.5 41.8 Z M13.8 40 L8.5 37.2 L13 35.2 Z M13 33.2 L8.8 29.2 L13.8 28.5 Z M14.2 26.4 L11.4 21.5 L16 22.5 Z" fill="url(#${gId}-metal)"/>
+      <path d="M59.8 50.8 L64.8 51.8 L61.5 47.6 Z M63.6 46.2 L69.2 45 L65.5 41.8 Z M66.2 40 L71.5 37.2 L67 35.2 Z M67 33.2 L71.2 29.2 L66.2 28.5 Z M65.8 26.4 L68.6 21.5 L64 22.5 Z" fill="url(#${gId}-metal)"/>
+      ${isPlatinum?`<circle cx="40" cy="33.5" r="21.4" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
+      <circle cx="40" cy="33.5" r="18.6" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
+      <circle cx="40" cy="33.5" r="14.8" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
+      ${isSilverPlus?`<circle cx="40" cy="33.5" r="12" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
+      <path d="M25.8 28.5 A15 15 0 0 1 51.5 23.2 L28.5 42 Z" fill="#ffffff" fill-opacity="${unlocked?'.04':'.02'}"/>
+      ${isGoldPlus?`<line x1="40" y1="15.1" x2="40" y2="18.1" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="40" y1="48.9" x2="40" y2="51.9" stroke="url(#${gId}-metal)" stroke-width="1.4"/>`:''}`;
 
     if(id==='min_60'){
-      emblem=`<polygon points="40,24 42.9,30.2 49.6,31.1 44.7,35.8 45.9,42.5 40,39.2 34.1,42.5 35.3,35.8 30.4,31.1 37.1,30.2" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.15"/>`;
+      // Faceted 3D Star inside Laurel Seal (wie Referenz-Screenshot)
+      emblem=`
+        <polygon points="40,22.2 43.3,29.4 51.1,30.4 45.4,35.8 46.8,43.4 40,39.7 33.2,43.4 34.6,35.8 28.9,30.4 36.7,29.4" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.1"/>
+        <polygon points="40,22.2 40,33.8 36.7,29.4" fill="#ffffff" fill-opacity="${unlocked?'.28':'.14'}"/>
+        <polygon points="40,33.8 43.3,29.4 51.1,30.4" fill="url(#${gId}-shade)" fill-opacity=".35"/>
+        <polygon points="40,33.8 45.4,35.8 46.8,43.4 40,39.7" fill="url(#${gId}-shade)" fill-opacity=".42"/>`;
     }else if(id==='min_300'){
+      // Precision Endurance Gauge inside Laurel Seal
       emblem=`
-        <path d="M32 39.5 A9.5 9.5 0 1 1 48 39.5" stroke="url(#${gId}-accent)" stroke-width="2.3"/>
-        <path d="M40 34.8 L45.2 28.8" stroke="url(#${gId}-metal)" stroke-width="2.2"/>
-        <circle cx="40" cy="34.8" r="2.1" fill="url(#${gId}-metal)"/>`;
+        <path d="M31.2 40 A10.2 10.2 0 1 1 48.8 40" stroke="url(#${gId}-accent)" stroke-width="2.6"/>
+        <path d="M33.5 38.2 A7.6 7.6 0 1 1 46.5 38.2" stroke="url(#${gId}-metal)" stroke-opacity=".45" stroke-width="1"/>
+        <path d="M40 24.5 V26.8 M31.6 32.5 H33.8 M46.2 32.5 H48.4" stroke="url(#${gId}-metal)" stroke-width="1.4"/>
+        <path d="M40 34.6 L45.6 28.2" stroke="url(#${gId}-metal)" stroke-width="2.3"/>
+        <circle cx="40" cy="34.6" r="2.3" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1"/>`;
     }else{
+      // Faceted Imperial Crown inside Laurel Seal (min_1500)
       emblem=`
-        <path d="M31 39.5 L29.4 29.8 L35 33.4 L40 26.8 L45 33.4 L50.6 29.8 L49 39.5 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
-        <line x1="31.5" y1="42" x2="48.5" y2="42" stroke="url(#${gId}-metal)" stroke-width="1.8"/>`;
+        <path d="M30.4 39.2 L28.5 28.5 L34.8 32.8 L40 24.8 L45.2 32.8 L51.5 28.5 L49.6 39.2 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
+        <polygon points="40,24.8 40,39.2 49.6,39.2 51.5,28.5 45.2,32.8" fill="url(#${gId}-shade)" fill-opacity=".35"/>
+        <circle cx="40" cy="24.2" r="1.4" fill="url(#${gId}-metal)"/>
+        <circle cx="28.5" cy="28" r="1.2" fill="url(#${gId}-metal)"/>
+        <circle cx="51.5" cy="28" r="1.2" fill="url(#${gId}-metal)"/>
+        <rect x="30.6" y="40.6" width="18.8" height="2.6" rx="1" fill="url(#${gId}-metal)"/>`;
     }
   }else{
-    // Kategorie 4: Besonderes / Modi (plus enthüllte Geheim-Wappen) -> Metallisches Flügel- / Rauten-Emblem
+    // Kategorie 4: Besonderes / Modi (plus enthüllte Geheim-Wappen) -> Skulptiertes Flügel-Rauten-Emblem
     const fullWings=isSilverPlus;
     frame=`
-      <path d="M25 27 L8 19 L12.8 27.5 L23 32 Z M23.5 33.8 L10.5 29 L15 36.5 L24 39 Z ${fullWings?'M25.5 40.5 L14.5 38 L18.8 44 L27.5 45 Z':''} M55 27 L72 19 L67.2 27.5 L57 32 Z M56.5 33.8 L69.5 29 L65 36.5 L56 39 Z ${fullWings?'M54.5 40.5 L65.5 38 L61.2 44 L52.5 45 Z':''}" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.82':'.55'}" stroke-width="1.15"/>
+      <path d="M25 27 L7.5 18.5 L12.5 27.2 L23 32 Z M23.5 33.8 L10 29 L14.8 36.5 L24 39 Z ${fullWings?'M25.5 40.5 L14.2 38 L18.6 44 L27.5 45 Z':''} M55 27 L72.5 18.5 L67.5 27.2 L57 32 Z M56.5 33.8 L70 29 L65.2 36.5 L56 39 Z ${fullWings?'M54.5 40.5 L65.8 38 L61.4 44 L52.5 45 Z':''}" fill="url(#${gId}-metal)" fill-opacity="${unlocked?'.86':'.42'}" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.82':'.55'}" stroke-width="1.1"/>
       ${isPlatinum?`<polygon points="40,5.2 63.3,34 40,62.8 16.7,34" stroke="${pal.stroke}" stroke-opacity=".44" stroke-width="1.05"/>`:''}
       <polygon points="40,8.5 60.5,34 40,59.5 19.5,34" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
       <polygon points="40,13.8 56,34 40,54.2 24,34" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
@@ -7839,23 +7887,25 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
 
     if(id==='modes_2'){
       emblem=`
-        <polygon points="40,23.5 48.2,34 40,44.5 31.8,34" fill="url(#${gId}-accent)" fill-opacity=".85" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
-        <line x1="40" y1="23.8" x2="40" y2="44.2" stroke="#141925" stroke-width="1.5"/>`;
+        <polygon points="40,22.5 49,34 40,45.5 31,34" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
+        <polygon points="40,22.5 49,34 40,45.5" fill="url(#${gId}-shade)" fill-opacity=".38"/>
+        <line x1="40" y1="22.8" x2="40" y2="45.2" stroke="url(#${gId}-metal)" stroke-opacity=".65" stroke-width="1.2"/>`;
     }else if(id==='modes_3'){
       emblem=`
-        <polygon points="40,23.2 49,39.5 31,39.5" fill="url(#${gId}-accent)" fill-opacity=".82" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
-        <circle cx="40" cy="34.2" r="2.1" fill="#141925"/>`;
+        <polygon points="40,22.2 50.2,40.2 29.8,40.2" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
+        <polygon points="40,22.2 50.2,40.2 40,35.2" fill="url(#${gId}-shade)" fill-opacity=".38"/>
+        <circle cx="40" cy="34.5" r="2.3" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="1"/>`;
     }else if(m==='early'){
       emblem=`
-        <line x1="30.5" y1="38.5" x2="49.5" y2="38.5" stroke="url(#${gId}-metal)" stroke-width="2"/>
-        <path d="M33.8 38.5 A6.2 6.2 0 0 1 46.2 38.5" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
-        <line x1="40" y1="25.2" x2="40" y2="28.4" stroke="url(#${gId}-metal)" stroke-width="1.7"/>
-        <line x1="33.4" y1="28.2" x2="35.6" y2="30.4" stroke="url(#${gId}-metal)" stroke-width="1.55"/>
-        <line x1="46.6" y1="28.2" x2="44.4" y2="30.4" stroke="url(#${gId}-metal)" stroke-width="1.55"/>`;
+        <line x1="29.5" y1="39" x2="50.5" y2="39" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
+        <path d="M33.2 39 A6.8 6.8 0 0 1 46.8 39" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
+        <line x1="40" y1="24.2" x2="40" y2="28" stroke="url(#${gId}-metal)" stroke-width="1.8"/>
+        <line x1="32.8" y1="27.6" x2="35.2" y2="30" stroke="url(#${gId}-metal)" stroke-width="1.6"/>
+        <line x1="47.2" y1="27.6" x2="44.8" y2="30" stroke="url(#${gId}-metal)" stroke-width="1.6"/>`;
     }else{
       emblem=`
-        <path d="M32.5 32.5 L40 25.5 L47.5 32.5" stroke="url(#${gId}-accent)" stroke-width="2.5"/>
-        <path d="M32.5 39.8 L40 32.8 L47.5 39.8" stroke="url(#${gId}-metal)" stroke-width="2.5"/>`;
+        <path d="M31.5 32.5 L40 24.5 L48.5 32.5" stroke="url(#${gId}-accent)" stroke-width="2.8"/>
+        <path d="M31.5 40.2 L40 32.2 L48.5 40.2" stroke="url(#${gId}-metal)" stroke-width="2.8"/>`;
     }
   }
 
