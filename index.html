@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0c12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="EMOM Pro">
 <link rel="manifest" href="/manifest.webmanifest">
 <link id="apple-icon" rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -123,6 +123,7 @@ html[data-up] :is(body,button,input,select,label,option,summary){text-transform:
 main#setup{
   width:100%;
   margin:calc(var(--nav-h) + env(safe-area-inset-top,0px)) 0 0;
+  height:calc(100svh - var(--nav-h) - env(safe-area-inset-top,0px));
   height:calc(100dvh - var(--nav-h) - env(safe-area-inset-top,0px));
   overflow-y:auto;
   overflow-x:hidden;
@@ -130,7 +131,7 @@ main#setup{
   scroll-behavior:smooth;
   overscroll-behavior-y:contain;
   touch-action:pan-y;
-  padding:0 max(16px,calc(50% - 304px)) calc(28px + env(safe-area-inset-bottom,0px));
+  padding:0 max(calc(16px + env(safe-area-inset-right,0px)),calc(50% - 304px)) calc(28px + env(safe-area-inset-bottom,0px)) max(calc(16px + env(safe-area-inset-left,0px)),calc(50% - 304px));
   background:radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 20%,var(--bg)),var(--bg) 56%);
 }
 :root[data-theme="light"] main#setup{
@@ -167,7 +168,7 @@ main#setup{
   right:0;
   z-index:9999;
   height:calc(var(--nav-h) + env(safe-area-inset-top,0px));
-  padding:env(safe-area-inset-top,0px) 0 0;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);
   background:#0b0c12;
   background-color:#0b0c12;
   opacity:1;
@@ -1620,12 +1621,12 @@ button.wdel svg{width:16px;height:16px}
 .sheet{
   background:var(--card);
   color:var(--fg);
-  width:100%;max-width:640px;max-height:84vh;
+  width:100%;max-width:640px;max-height:84vh;max-height:84dvh;
   overflow-y:auto;
   overscroll-behavior:contain;
   border-radius:24px 24px 0 0;
   border:0;
-  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  padding:18px calc(16px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
 }
 .pt{display:flex;justify-content:space-between;align-items:center;font-size:1.15rem}
 .pt button{
@@ -1662,14 +1663,20 @@ button.wdel svg{width:16px;height:16px}
   background:color-mix(in srgb,var(--acc) 16%,var(--card2));color:var(--fg);
 }
 
-/* Running Screen (#run) */
+/* Running Screen (#run)
+   Hinweis iOS Safari: Browser-Leisten im normalen Safari-Tab lassen sich per JS weder sperren noch ausblenden.
+   Deshalb nutzt #run konsequent svh/dvh, clamp()/vmin-Skalierung und env(safe-area-inset-*); Vollbild gibt es ueber „Zum Home-Bildschirm“. */
 #run{
   position:fixed;inset:0;z-index:10020;
+  height:100svh;
   height:100dvh;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  gap:clamp(4px,1dvh,8px);
+  padding:calc(clamp(8px,1.5dvh,16px) + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(clamp(10px,1.8dvh,18px) + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
   color:#fff;background:#111;text-align:center;
   overscroll-behavior:none;
+  overflow:hidden;
 }
 #run[hidden]{display:none}
 #run.prep{--pc:var(--c-prep,#F59E0B);--pglow:rgba(245,158,11,.15);background:linear-gradient(180deg,color-mix(in srgb,var(--c-prep,#F59E0B) 85%,#000),var(--c-prep,#F59E0B));color:var(--t-prep,#111)}
@@ -1679,21 +1686,21 @@ button.wdel svg{width:16px;height:16px}
 
 .run-head{
   width:100%;max-width:720px;
-  min-height:clamp(94px,15.5vh,128px);
-  max-height:clamp(108px,18vh,144px);
+  min-height:clamp(74px,13.5dvh,124px);
+  max-height:clamp(88px,16.5dvh,140px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   flex-shrink:0;
   overflow:hidden;
 }
 #lab{
   display:inline-flex;align-items:center;justify-content:center;
-  height:clamp(28px,4.5vh,38px);
-  min-height:clamp(28px,4.5vh,38px);
-  max-height:clamp(28px,4.5vh,38px);
+  height:clamp(24px,4dvh,36px);
+  min-height:clamp(24px,4dvh,36px);
+  max-height:clamp(24px,4dvh,36px);
   padding:0 16px;
   border-radius:999px;
   background:rgba(0,0,0,.25);
-  font-size:clamp(.88rem,min(4.8vw,2.9vh),1.25rem);
+  font-size:clamp(.82rem,min(4.4vw,2.6dvh),1.2rem);
   font-weight:800;
   letter-spacing:.14em;
   line-height:1;
@@ -1705,12 +1712,12 @@ button.wdel svg{width:16px;height:16px}
 }
 #ex{
   width:100%;
-  height:clamp(42px,7.2vh,58px);
-  min-height:clamp(42px,7.2vh,58px);
-  max-height:clamp(42px,7.2vh,58px);
-  line-height:clamp(42px,7.2vh,58px);
-  margin-top:6px;
-  font-size:clamp(1.25rem,min(8.6vw,6vh),3rem);
+  height:clamp(34px,6.4dvh,56px);
+  min-height:clamp(34px,6.4dvh,56px);
+  max-height:clamp(34px,6.4dvh,56px);
+  line-height:clamp(34px,6.4dvh,56px);
+  margin-top:clamp(3px,.6dvh,6px);
+  font-size:clamp(1.18rem,min(8vw,5.4dvh),2.9rem);
   font-weight:900;
   white-space:nowrap;
   overflow:hidden;
@@ -1721,7 +1728,7 @@ button.wdel svg{width:16px;height:16px}
   width:100%;
   max-width:min(92vw,560px);
   margin-top:3px;
-  font-size:clamp(.76rem,min(3.5vw,2vh),.95rem);
+  font-size:clamp(.72rem,min(3.4vw,1.9dvh),.94rem);
   font-weight:600;
   line-height:1.25;
   opacity:.84;
@@ -1733,54 +1740,54 @@ button.wdel svg{width:16px;height:16px}
 #excue:empty{display:none}
 :root[data-cues="0"] #excue{display:none !important}
 :root[data-cues="0"] .run-head{
-  min-height:clamp(76px,13vh,104px);
-  max-height:clamp(82px,14.5vh,112px);
+  min-height:clamp(60px,11.5dvh,102px);
+  max-height:clamp(68px,13dvh,110px);
 }
 #tw{
   display:grid;place-items:center;
   width:100%;
-  height:min(76vw,38vh);
-  min-height:min(76vw,38vh);
-  max-height:min(76vw,38vh);
+  height:clamp(124px,min(72vw,34dvh,66vmin),320px);
+  min-height:clamp(124px,min(72vw,34dvh,66vmin),320px);
+  max-height:clamp(124px,min(72vw,34dvh,66vmin),320px);
   flex-shrink:0;
 }
 #ring{display:none;overflow:visible}
 #ring circle{fill:none;stroke-width:3.5}
 #ring .rb{stroke:rgba(255,255,255,.22)}
 #rf{stroke:var(--ringc,#fff);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0}
-#time{font-family:var(--font);font-size:min(30vw,30vh);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#time{font-family:var(--font);font-size:clamp(3.2rem,min(28vw,25dvh),11rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 [data-num=thin] #time{font-family:var(--font);font-weight:300;letter-spacing:.04em}
 [data-num=mono] #time{font-family:var(--font);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 
 .run-meta{
   width:100%;max-width:720px;
-  height:clamp(102px,16.5vh,134px);
-  min-height:clamp(102px,16.5vh,134px);
-  max-height:clamp(102px,16.5vh,134px);
+  height:clamp(84px,14.5dvh,130px);
+  min-height:clamp(84px,14.5dvh,130px);
+  max-height:clamp(84px,14.5dvh,130px);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
   flex-shrink:0;
   overflow:hidden;
 }
 #info{
   width:100%;
-  height:clamp(24px,4vh,34px);
-  min-height:clamp(24px,4vh,34px);
-  max-height:clamp(24px,4vh,34px);
-  line-height:clamp(24px,4vh,34px);
-  font-size:clamp(.95rem,min(4.8vw,3.1vh),1.4rem);
+  height:clamp(22px,3.6dvh,32px);
+  min-height:clamp(22px,3.6dvh,32px);
+  max-height:clamp(22px,3.6dvh,32px);
+  line-height:clamp(22px,3.6dvh,32px);
+  font-size:clamp(.88rem,min(4.4vw,2.8dvh),1.35rem);
   font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   flex-shrink:0;
 }
 #run.done .run-meta{
   height:auto;
-  min-height:clamp(102px,16.5vh,134px);
+  min-height:clamp(84px,14.5dvh,130px);
   max-height:none;
   overflow:visible;
 }
 #run.done #info{
   height:auto;
-  min-height:clamp(24px,4vh,34px);
+  min-height:clamp(22px,3.6dvh,32px);
   max-height:none;
   max-width:100%;
   padding:2px 8px;
@@ -1808,43 +1815,43 @@ button.wdel svg{width:16px;height:16px}
 #run.done #nx:empty,#run.done #tot:empty{display:none}
 #nx{
   width:100%;
-  height:clamp(32px,5.6vh,46px);
-  min-height:clamp(32px,5.6vh,46px);
-  max-height:clamp(32px,5.6vh,46px);
-  line-height:clamp(32px,5.6vh,46px);
-  font-size:clamp(.95rem,min(4.8vw,3.1vh),1.4rem);
+  height:clamp(28px,5dvh,44px);
+  min-height:clamp(28px,5dvh,44px);
+  max-height:clamp(28px,5dvh,44px);
+  line-height:clamp(28px,5dvh,44px);
+  font-size:clamp(.88rem,min(4.4vw,2.8dvh),1.35rem);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   opacity:.92;
   flex-shrink:0;
 }
-#nx.em{font-size:clamp(1.05rem,min(6.4vw,4.2vh),1.95rem);font-weight:900}
+#nx.em{font-size:clamp(1rem,min(5.8vw,3.8dvh),1.85rem);font-weight:900}
 #tot{
   width:100%;
-  height:clamp(20px,3.2vh,28px);
-  min-height:clamp(20px,3.2vh,28px);
-  max-height:clamp(20px,3.2vh,28px);
-  line-height:clamp(20px,3.2vh,28px);
-  font-size:clamp(.82rem,min(3.6vw,2.3vh),1.1rem);
+  height:clamp(18px,3dvh,26px);
+  min-height:clamp(18px,3dvh,26px);
+  max-height:clamp(18px,3dvh,26px);
+  line-height:clamp(18px,3dvh,26px);
+  font-size:clamp(.78rem,min(3.4vw,2.1dvh),1.05rem);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   opacity:.82;margin-top:2px;
   flex-shrink:0;
 }
-#bar{display:flex;gap:3px;width:100%;max-width:720px;height:12px;min-height:12px;max-height:12px;margin:8px auto 0;flex-shrink:0}
+#bar{display:flex;gap:3px;width:100%;max-width:720px;height:12px;min-height:12px;max-height:12px;margin:clamp(4px,.9dvh,8px) auto 0;flex-shrink:0}
 #bar u{display:block;min-width:3px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;text-decoration:none}
 #bar u.rest{opacity:.6}
 #bar i{display:block;height:100%;width:0;background:currentColor}
 
 #plus{
-  width:100%;max-width:720px;padding:15px;
-  font-size:min(6.2vw,3.4vh);font-weight:900;
+  width:100%;max-width:720px;padding:clamp(10px,1.8dvh,15px);
+  font-size:clamp(1.05rem,min(5.6vw,3dvh),1.6rem);font-weight:900;
   border:0;border-radius:16px;
   background:#ffffff;color:#111111;
   flex-shrink:0;
 }
 .ctl{display:flex;gap:8px;width:100%;max-width:720px;flex-shrink:0}
 .ctl button{
-  flex:1;padding:15px 4px;
-  font-size:min(4.4vw,2.5vh);font-weight:800;
+  flex:1;padding:clamp(11px,1.9dvh,15px) 4px;
+  font-size:clamp(.88rem,min(4vw,2.2dvh),1.15rem);font-weight:800;
   border:0;
   border-radius:14px;
   background:rgba(15,18,26,.48);
@@ -1866,7 +1873,7 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=minimal] #run:is(.prep,.work,.rest,.done){
   background:var(--bg);color:var(--fg);
   box-shadow:inset 0 14px 0 0 var(--pc);
-  padding-top:calc(28px + env(safe-area-inset-top,0px));
+  padding-top:calc(clamp(20px,3dvh,28px) + env(safe-area-inset-top,0px));
 }
 [data-layout=minimal] #lab{background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pc)}
 [data-layout=minimal] #bar u{background:color-mix(in srgb,var(--fg) 20%,transparent)}
@@ -1880,28 +1887,83 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=ring] #run{--ringc:var(--pc,#22C55E)}
 [data-layout=ring] #rf{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--pc,#22C55E) 42%,transparent))}
 [data-layout=ring] #lab{background:var(--pglow,color-mix(in srgb,var(--pc) 15%,transparent));border:1px solid color-mix(in srgb,var(--pc) 32%,transparent);color:var(--ringc)}
-[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:min(76vw,38vh);height:min(76vw,38vh);min-height:min(76vw,38vh);max-height:min(76vw,38vh);aspect-ratio:1}
+[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:clamp(160px,min(72vw,35dvh,66vmin),340px);height:clamp(160px,min(72vw,35dvh,66vmin),340px);min-height:clamp(160px,min(72vw,35dvh,66vmin),340px);max-height:clamp(160px,min(72vw,35dvh,66vmin),340px);aspect-ratio:1}
 [data-layout=ring] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-[data-layout=ring] #time{font-size:min(20vw,11vh);position:relative}
+[data-layout=ring] #time{font-size:clamp(2.5rem,min(18.5vw,12dvh,17vmin),6.2rem);position:relative}
 [data-layout=ring] .ctl button{border-radius:999px}
 
-[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:min(76vw,38vh);height:min(76vw,38vh);min-height:min(76vw,38vh);max-height:min(76vw,38vh);aspect-ratio:1}
+[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:clamp(160px,min(72vw,35dvh,66vmin),340px);height:clamp(160px,min(72vw,35dvh,66vmin),340px);min-height:clamp(160px,min(72vw,35dvh,66vmin),340px);max-height:clamp(160px,min(72vw,35dvh,66vmin),340px);aspect-ratio:1}
 [data-layout=combo] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 [data-layout=combo] #ring .rb{stroke:currentColor;stroke-opacity:.25}
 [data-layout=combo] #run{--ringc:currentColor}
-[data-layout=combo] #time{font-size:min(20vw,11vh);position:relative}
+[data-layout=combo] #time{font-size:clamp(2.5rem,min(18.5vw,12dvh,17vmin),6.2rem);position:relative}
 [data-layout=combo] .ctl button{border-radius:999px}
 
-@media (orientation:landscape) and (max-height:500px){
-  .run-head{height:58px;min-height:58px;max-height:58px}
-  #lab{height:24px;min-height:24px;max-height:24px;font-size:.82rem}
-  #ex{height:28px;min-height:28px;max-height:28px;line-height:28px;font-size:6.2vh;margin-top:4px}
-  #excue{display:none}
-  #tw,[data-layout=ring] #tw,[data-layout=combo] #tw{height:38vh;min-height:38vh;max-height:38vh;width:38vh}
-  #time{font-size:min(22vw,34vh)}
-  .run-meta{height:76px;min-height:76px;max-height:76px}
-  #tot{display:none}
-  .ctl button{padding:10px}
+@media (orientation:landscape) and (max-height:520px){
+  #run:not([hidden]){
+    display:grid;
+    grid-template-columns:minmax(168px,.92fr) minmax(0,1.18fr);
+    grid-template-rows:auto minmax(0,1fr) auto auto;
+    grid-template-areas:
+      "timer head"
+      "timer meta"
+      "timer plus"
+      "timer ctl";
+    align-items:center;
+    justify-items:center;
+    column-gap:clamp(14px,3.2vw,28px);
+    row-gap:clamp(4px,1.2dvh,10px);
+    padding:calc(clamp(8px,2dvh,14px) + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(clamp(10px,2.2dvh,14px) + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px));
+  }
+  [data-layout=minimal] #run:not([hidden]):is(.prep,.work,.rest,.done){
+    padding-top:calc(clamp(16px,3.2dvh,24px) + env(safe-area-inset-top,0px));
+  }
+  #run .run-head{
+    grid-area:head;
+    width:100%;height:auto;min-height:0;max-height:none;
+    align-self:end;
+  }
+  :root[data-cues="0"] #run .run-head{min-height:0;max-height:none}
+  #run #lab{height:24px;min-height:24px;max-height:24px;font-size:.8rem}
+  #run #ex{
+    height:auto;min-height:clamp(26px,8dvh,38px);max-height:none;
+    line-height:1.15;font-size:clamp(1.1rem,min(4.4vw,8dvh),2rem);margin-top:4px;
+  }
+  #run #excue{margin-top:2px;font-size:clamp(.7rem,min(2.2vw,3.4dvh),.84rem)}
+  #run #tw,
+  [data-layout=ring] #run #tw,
+  [data-layout=combo] #run #tw{
+    grid-area:timer;
+    width:clamp(148px,min(42vw,66dvh),280px);
+    height:clamp(148px,min(42vw,66dvh),280px);
+    min-height:0;max-height:none;
+  }
+  #run #time{font-size:clamp(2.8rem,min(18vw,28dvh),6.2rem)}
+  [data-layout=ring] #run #time,
+  [data-layout=combo] #run #time{
+    font-size:clamp(2.2rem,min(11vw,18dvh),4.4rem);
+  }
+  #run .run-meta{
+    grid-area:meta;
+    width:100%;height:auto;min-height:0;max-height:none;
+    justify-content:center;
+    align-self:center;
+  }
+  #run #info{height:auto;min-height:20px;max-height:none;line-height:1.25;font-size:clamp(.84rem,min(2.8vw,4.5dvh),1.15rem)}
+  #run #nx{height:auto;min-height:22px;max-height:none;line-height:1.25;font-size:clamp(.82rem,min(2.7vw,4.4dvh),1.12rem)}
+  #run #nx.em{font-size:clamp(.92rem,min(3.1vw,5.2dvh),1.32rem)}
+  #run #tot{height:auto;min-height:18px;max-height:none;line-height:1.2;font-size:clamp(.74rem,min(2.3vw,3.6dvh),.96rem)}
+  #run #bar{margin:6px auto 0;height:10px;min-height:10px;max-height:10px}
+  #run #plus{
+    grid-area:plus;
+    padding:clamp(8px,2.4dvh,12px);
+    font-size:clamp(.95rem,min(3.2vw,4.6dvh),1.25rem);
+  }
+  #run .ctl{
+    grid-area:ctl;
+    align-self:end;
+  }
+  #run .ctl button{padding:clamp(9px,2.5dvh,12px) 4px;font-size:clamp(.82rem,min(2.6vw,4dvh),1.05rem)}
 }
 
 /* Settings View – integriert unter der fixierten Navigation */
@@ -2897,7 +2959,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:16px calc(16px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
+  padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
 }
 #hist-modal{z-index:10035}
 #stat-modal{z-index:10036}
@@ -3320,6 +3382,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .hist-list{
   max-height:65vh;
+  max-height:65dvh;
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
@@ -11023,7 +11086,8 @@ function applyTheme(){
   const mt=$('meta[name="theme-color"]');
   if(mt)mt.content=r.dataset.theme==='light'?'#e6e9ef':'#0b0c12';
   const sb=$('meta[name="apple-mobile-web-app-status-bar-style"]');
-  if(sb)sb.content=r.dataset.theme==='light'?'default':'black';
+  if(sb)sb.content=r.dataset.theme==='light'?'default':'black-translucent';
+  r.dataset.standalone=isAppStandalone()?'1':'0';
 
   if(cfg.acc){st.setProperty('--acc',cfg.acc);st.setProperty('--on',onc(cfg.acc));}
   else{st.removeProperty('--acc');st.removeProperty('--on');}
@@ -11308,17 +11372,18 @@ function infoHtml(){
       return `<button type="button" class="srow" data-pwainstall="1"><span>App installieren<small>Offline-Start vom Home-Bildschirm</small></span><span class="sv">Installieren</span></button>`;
     }
     if(isIosDevice()){
-      return `<button type="button" class="srow" data-pwainstall="1"><span>Zum Home-Bildschirm<small>Safari: Teilen → „Zum Home-Bildschirm“</small></span><span class="sv">Anleitung</span></button>`;
+      return `<button type="button" class="srow" data-pwainstall="1"><span>Zum Home-Bildschirm<small>Vollbild ohne Safari-Leisten: Teilen → „Zum Home-Bildschirm“ (im normalen Safari-Tab lassen sich die Leisten technisch nicht per JS sperren)</small></span><span class="sv">Anleitung</span></button>`;
     }
     return '';
   })();
+  const safariBarNote=isAppStandalone()?'':' Im normalen iOS-Safari-Tab lassen sich die Browser-Leisten systembedingt nicht per JavaScript sperren – für Vollbild bitte über „Teilen → Zum Home-Bildschirm“ öffnen.';
   return `<div class="inf"><div class="inf-emblem" aria-hidden="true">${emblemHtml}</div><div class="inf-wordmark"><div class="inf-brand"><span class="inf-title">EMOM</span>${proBadgeHtml}</div><div class="inf-sub">EVERY MINUTE ON THE MINUTE</div></div></div>`+
     `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; Regeln</span><small>Modi, XP, Streak, Kalender &amp; Backup</small></span><i class="chev"></i></button>`+
     goRow('icons','Übungs-Icon-Matrix',`${getExIconAuditList().length} Icons`,false,'Alle Übungs-Silhouetten mit Name im Überblick')+
     pwaInstallRow+
     `<div class="srow"><span>Lizenz &amp; Edition<small>${licSub}</small></span><span class="sv"><span class="pro-badge">${licVal}</span></span></div>`+
     [['Von',APP_AUTHOR],['Version',APP_VERSION],['Stand',APP_DATE]].map(([l,v])=>`<div class="srow"><span>${l}</span><span class="sv">${esc(v)}</span></div>`).join('')+
-    '<div class="snote">Alles läuft lokal auf deinem Gerät. Einstellungen, eigene Übungen und Workouts bleiben im Browser gespeichert.</div>';
+    `<div class="snote">Alles läuft lokal auf deinem Gerät. Einstellungen, eigene Übungen und Workouts bleiben im Browser gespeichert.${safariBarNote}</div>`;
 }
 
 function guideHtml(){
@@ -11625,7 +11690,7 @@ async function triggerPwaInstall(){
       return;
     }catch(e){}
   }
-  toast('Safari: Teilen-Symbol tippen → „Zum Home-Bildschirm“',3200);
+  toast('Safari: Teilen-Symbol tippen → „Zum Home-Bildschirm“ (Vollbild ohne Safari-Leisten)',3400);
 }
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
@@ -11634,8 +11699,17 @@ window.addEventListener('beforeinstallprompt',e=>{
 });
 window.addEventListener('appinstalled',()=>{
   pwaInstallPrompt=null;
+  document.documentElement.dataset.standalone='1';
   if(sp.page==='main'&&sp.tab==='info')renderSet();
 });
+const refitActiveRun=()=>{
+  const runEl=$('#run');
+  if(!runEl||runEl.hidden)return;
+  fitSingleLine($('#ex'));
+  fitSingleLine($('#nx'));
+};
+window.addEventListener('resize',refitActiveRun,{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(refitActiveRun,120),{passive:true});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
