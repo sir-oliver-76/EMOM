@@ -1104,7 +1104,7 @@ button.wdel svg{width:16px;height:16px}
   background:var(--acc);
   transition:width .25s ease;
 }
-.ach-ch-item:not(.done) .ach-pfill,.ach-item.locked .ach-pfill{
+.ach-ch-item:not(.done) .ach-pfill{
   background:color-mix(in srgb,var(--acc) 58%,var(--mut));
 }
 .ach-grid{
@@ -1137,9 +1137,55 @@ button.wdel svg{width:16px;height:16px}
 }
 .ach-item:active{transform:scale(.985)}
 .ach-item.locked{opacity:.86}
+.ach-item.locked .ach-pfill,
+.ach-modal-box:not(.unlocked) .ach-pfill{
+  background:#5c687c;
+}
+.ach-item.unlocked,
+.ach-modal-stage.unlocked,
+.ach-modal-tier.unlocked,
+.ach-modal-box.unlocked{
+  --ach-c:#b8c4d4;
+  --ach-text:#cbd5e1;
+  --ach-bg:rgba(148,163,184,.12);
+  --ach-bd:rgba(148,163,184,.42);
+  --ach-bar:#9fb0c7;
+}
+[data-tier="bronze"]{
+  --ach-c:#c47a45;
+  --ach-text:#dfa173;
+  --ach-bg:rgba(196,122,69,.13);
+  --ach-bd:rgba(196,122,69,.52);
+  --ach-bar:#c47a45;
+}
+[data-tier="silver"]{
+  --ach-c:#b8c4d4;
+  --ach-text:#d5dfe9;
+  --ach-bg:rgba(165,180,200,.13);
+  --ach-bd:rgba(165,180,200,.52);
+  --ach-bar:#b4c3d6;
+}
+[data-tier="gold"]{
+  --ach-c:#d9a434;
+  --ach-text:#ecc468;
+  --ach-bg:rgba(217,164,52,.15);
+  --ach-bd:rgba(217,164,52,.62);
+  --ach-bar:#d9a434;
+}
+[data-tier="platinum"]{
+  --ach-c:#d8ecff;
+  --ach-text:#e5f3ff;
+  --ach-bg:rgba(196,224,250,.15);
+  --ach-bd:rgba(212,233,252,.68);
+  --ach-bar:#cde3f8;
+}
 .ach-item.unlocked{
-  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--card2)),var(--card2) 56%);
-  border-color:color-mix(in srgb,var(--acc) 54%,transparent);
+  background:linear-gradient(180deg,var(--ach-bg),var(--card2) 56%);
+  border-color:var(--ach-bd);
+}
+.ach-item.unlocked[data-tier="platinum"],
+.ach-modal-stage.unlocked[data-tier="platinum"]{
+  box-shadow:inset 0 0 0 1px rgba(226,241,255,.22);
 }
 .ach-itop{
   display:flex;
@@ -1158,14 +1204,15 @@ button.wdel svg{width:16px;height:16px}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.ach-item.unlocked .ach-tier{color:var(--acc)}
+.ach-item.unlocked .ach-tier{color:var(--ach-text)}
 .ach-new{
   padding:1px 6px;
   border-radius:999px;
   font-size:.61rem;
   font-weight:800;
-  background:color-mix(in srgb,var(--acc) 16%,transparent);
-  color:var(--acc);
+  background:var(--ach-bg);
+  border:1px solid var(--ach-bd);
+  color:var(--ach-text);
   white-space:nowrap;
   flex-shrink:0;
 }
@@ -1175,7 +1222,7 @@ button.wdel svg{width:16px;height:16px}
   margin:2px 0 4px;
   display:grid;
   place-items:center;
-  color:var(--acc);
+  color:var(--ach-c);
   flex-shrink:0;
 }
 .ach-crest svg{
@@ -1218,6 +1265,10 @@ button.wdel svg{width:16px;height:16px}
 .ach-iprog .ach-pbar{flex:1;margin-top:0;height:4px;min-width:0}
 .ach-iprog span{white-space:nowrap;flex-shrink:0}
 .ach-item.unlocked .ach-iprog span{color:var(--fg)}
+.ach-item.unlocked .ach-pfill,
+.ach-modal-box.unlocked .ach-pfill{
+  background:var(--ach-bar);
+}
 .ach-modal-hero{
   display:flex;
   flex-direction:column;
@@ -1232,8 +1283,8 @@ button.wdel svg{width:16px;height:16px}
   display:grid;
   place-items:center;
   margin:2px auto 12px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--card2)),var(--card2) 68%);
-  border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);
+  background:linear-gradient(180deg,var(--ach-bg),var(--card2) 68%);
+  border:1px solid var(--ach-bd);
 }
 .ach-modal-stage.locked{
   background:var(--card2);
@@ -1244,7 +1295,7 @@ button.wdel svg{width:16px;height:16px}
   height:119px;
   display:grid;
   place-items:center;
-  color:var(--acc);
+  color:var(--ach-c);
 }
 .ach-modal-crest svg{
   width:140px;
@@ -1265,9 +1316,9 @@ button.wdel svg{width:16px;height:16px}
   font-weight:800;
   letter-spacing:.05em;
   text-transform:uppercase;
-  color:var(--acc);
-  background:color-mix(in srgb,var(--acc) 12%,var(--card2));
-  border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);
+  color:var(--ach-text);
+  background:var(--ach-bg);
+  border:1px solid var(--ach-bd);
 }
 .ach-modal-tier.locked{
   color:var(--mut);
@@ -1290,14 +1341,14 @@ button.wdel svg{width:16px;height:16px}
   line-height:1.4;
 }
 .ach-modal-box{
-  margin:14px 0 12px;
+  margin:14px 0 2px;
   padding:12px 14px;
   border-radius:14px;
   background:var(--card2);
   border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
 }
 .ach-modal-box.unlocked{
-  border-color:color-mix(in srgb,var(--acc) 38%,transparent);
+  border-color:var(--ach-bd);
 }
 .ach-modal-stat{
   display:flex;
@@ -1314,11 +1365,20 @@ button.wdel svg{width:16px;height:16px}
   font-weight:800;
 }
 .ach-modal-box.unlocked .ach-modal-stat b{
-  color:var(--acc);
+  color:var(--ach-text);
 }
 .ach-modal-box .ach-pbar{
   height:7px;
   margin-top:9px;
+}
+#ach-msheet{
+  background:var(--card);
+  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+  box-shadow:0 20px 60px rgba(0,0,0,.55);
+}
+#ach-msheet[data-tier]{
+  background:radial-gradient(115% 52% at 50% 0%,var(--ach-bg),var(--card) 60%);
+  border-color:var(--ach-bd);
 }
 /* Picker Sheet – rahmenlos */
 #pick{
@@ -3906,15 +3966,45 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   border:1px solid var(--border);
   box-shadow:0 1px 2px rgba(15,23,42,.04);
 }
-:root[data-theme="light"] .ach-item.unlocked,
-:root[data-theme="light"] .ach-ch-item.done,
-:root[data-theme="light"] .ach-modal-box.unlocked,
-:root[data-theme="light"] .ach-modal-stage:not(.locked){
+:root[data-theme="light"] .ach-ch-item.done{
   border-color:color-mix(in srgb,var(--acc-ink) 48%,var(--border));
+}
+:root[data-theme="light"] [data-tier="bronze"]{
+  --ach-c:#a35b2a;
+  --ach-text:#8a491f;
+  --ach-bg:rgba(163,91,42,.10);
+  --ach-bd:rgba(163,91,42,.42);
+  --ach-bar:#a35b2a;
+}
+:root[data-theme="light"] [data-tier="silver"]{
+  --ach-c:#5c6c82;
+  --ach-text:#475569;
+  --ach-bg:rgba(100,116,139,.10);
+  --ach-bd:rgba(100,116,139,.44);
+  --ach-bar:#64748b;
+}
+:root[data-theme="light"] [data-tier="gold"]{
+  --ach-c:#b58014;
+  --ach-text:#8e6108;
+  --ach-bg:rgba(181,128,20,.12);
+  --ach-bd:rgba(181,128,20,.50);
+  --ach-bar:#bd8512;
+}
+:root[data-theme="light"] [data-tier="platinum"]{
+  --ach-c:#4a6f91;
+  --ach-text:#2d4f6e;
+  --ach-bg:rgba(74,111,145,.12);
+  --ach-bd:rgba(74,111,145,.52);
+  --ach-bar:#4e7599;
 }
 :root[data-theme="light"] .ach-item.unlocked,
 :root[data-theme="light"] .ach-modal-stage:not(.locked){
-  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 6%,var(--surface-elevated)),var(--card2) 64%);
+  background:linear-gradient(180deg,var(--ach-bg),var(--surface-elevated) 64%);
+  border-color:var(--ach-bd);
+}
+:root[data-theme="light"] .ach-item.unlocked[data-tier="platinum"],
+:root[data-theme="light"] .ach-modal-stage.unlocked[data-tier="platinum"]{
+  box-shadow:inset 0 0 0 1px rgba(74,111,145,.24),0 1px 2px rgba(15,23,42,.04);
 }
 :root[data-theme="light"] .gam-bar{
   background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,var(--card)),var(--card) 72%);
@@ -3957,12 +4047,6 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 :root[data-theme="light"] .io-badge,
 :root[data-theme="light"] .ach-sum-new,
 :root[data-theme="light"] .ach-ch-xp,
-:root[data-theme="light"] .ach-item.unlocked .ach-tier,
-:root[data-theme="light"] .ach-item.unlocked .ach-crest,
-:root[data-theme="light"] .ach-modal-stage:not(.locked) .ach-modal-crest,
-:root[data-theme="light"] .ach-modal-tier:not(.locked),
-:root[data-theme="light"] .ach-modal-box.unlocked .ach-modal-stat b,
-:root[data-theme="light"] .ach-new,
 :root[data-theme="light"] .wdet-ex-num{
   color:var(--acc-ink);
 }
@@ -3970,6 +4054,15 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   background:radial-gradient(115% 52% at 50% 0%,color-mix(in srgb,var(--acc) 10%,var(--surface-elevated)),var(--surface) 62%);
   border:1px solid var(--border-strong);
   box-shadow:0 18px 46px rgba(15,23,42,.24);
+}
+:root[data-theme="light"] #ach-msheet{
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  box-shadow:0 18px 46px rgba(15,23,42,.24);
+}
+:root[data-theme="light"] #ach-msheet[data-tier]{
+  background:radial-gradient(115% 52% at 50% 0%,var(--ach-bg),var(--surface) 62%);
+  border-color:var(--ach-bd);
 }
 :root[data-theme="light"] .sheet{
   background:var(--surface-elevated);
@@ -7417,21 +7510,68 @@ function syncExternalActivityImpact(){
 }
 const ACH_UNLOCKED_KEY='emom_achievements_unlocked';
 const ACH_DEFS=[
-  {id:'sess_1',tier:'Basis',title:'Erster Start',desc:'1 App-Workout abschließen',metric:'sessions',target:1},
-  {id:'sess_10',tier:'Fortgeschritten',title:'Im Rhythmus',desc:'10 App-Workouts abschließen',metric:'sessions',target:10},
-  {id:'sess_50',tier:'Meister',title:'Dauerbrenner',desc:'50 App-Workouts abschließen',metric:'sessions',target:50},
-  {id:'sess_100',tier:'Meister',title:'Zenturio',desc:'100 App-Workouts abschließen',metric:'sessions',target:100},
-  {id:'streak_3',tier:'Basis',title:'Dreier-Serie',desc:'3 Tage Streak erreichen',metric:'streak',target:3},
-  {id:'streak_7',tier:'Fortgeschritten',title:'Wochen-Serie',desc:'7 Tage Streak erreichen',metric:'streak',target:7},
-  {id:'streak_30',tier:'Meister',title:'Monats-Serie',desc:'30 Tage Streak erreichen',metric:'streak',target:30},
-  {id:'min_60',tier:'Basis',title:'Erste Stunde',desc:'60 Min. App-Training gesamt',metric:'minutes',target:60},
-  {id:'min_300',tier:'Fortgeschritten',title:'Ausdauer-Motor',desc:'300 Min. App-Training gesamt',metric:'minutes',target:300},
-  {id:'min_1500',tier:'Meister',title:'Volumen-Meister',desc:'1.500 Min. App-Training gesamt',metric:'minutes',target:1500},
-  {id:'modes_2',tier:'Basis',title:'Abwechslung',desc:'2 Timer-Modi abschließen',metric:'modes',target:2},
-  {id:'modes_3',tier:'Fortgeschritten',title:'Allrounder',desc:'EMOM, Intervall & AMRAP testen',metric:'modes',target:3},
-  {id:'sec_early',tier:'Geheim',secret:true,title:'Frühaufsteher',desc:'Vor 07:30 Uhr ein App-Workout beendet',metric:'early',target:1},
-  {id:'sec_double',tier:'Geheim',secret:true,title:'Doppelschicht',desc:'2 App-Workouts am selben Kalendertag',metric:'doubleDay',target:2}
+  {id:'sess_1',tier:'Bronze',title:'Erster Start',desc:'1 App-Workout abschließen',metric:'sessions',target:1},
+  {id:'sess_10',tier:'Silber',title:'Im Rhythmus',desc:'10 App-Workouts abschließen',metric:'sessions',target:10},
+  {id:'sess_50',tier:'Gold',title:'Dauerbrenner',desc:'50 App-Workouts abschließen',metric:'sessions',target:50},
+  {id:'sess_100',tier:'Platin',title:'Zenturio',desc:'100 App-Workouts abschließen',metric:'sessions',target:100},
+  {id:'streak_3',tier:'Bronze',title:'Dreier-Serie',desc:'3 Tage Streak erreichen',metric:'streak',target:3},
+  {id:'streak_7',tier:'Silber',title:'Wochen-Serie',desc:'7 Tage Streak erreichen',metric:'streak',target:7},
+  {id:'streak_30',tier:'Gold',title:'Monats-Serie',desc:'30 Tage Streak erreichen',metric:'streak',target:30},
+  {id:'min_60',tier:'Bronze',title:'Erste Stunde',desc:'60 Min. App-Training gesamt',metric:'minutes',target:60},
+  {id:'min_300',tier:'Silber',title:'Ausdauer-Motor',desc:'300 Min. App-Training gesamt',metric:'minutes',target:300},
+  {id:'min_1500',tier:'Gold',title:'Volumen-Meister',desc:'1.500 Min. App-Training gesamt',metric:'minutes',target:1500},
+  {id:'modes_2',tier:'Bronze',title:'Abwechslung',desc:'2 Timer-Modi abschließen',metric:'modes',target:2},
+  {id:'modes_3',tier:'Silber',title:'Allrounder',desc:'EMOM, Intervall & AMRAP testen',metric:'modes',target:3},
+  {id:'sec_early',tier:'Geheim',unlockTier:'Gold',secret:true,title:'Frühaufsteher',desc:'Vor 07:30 Uhr ein App-Workout beendet',metric:'early',target:1},
+  {id:'sec_double',tier:'Geheim',unlockTier:'Platin',secret:true,title:'Doppelschicht',desc:'2 App-Workouts am selben Kalendertag',metric:'doubleDay',target:2}
 ];
+const ACH_METAL_TIERS={
+  bronze:{
+    key:'bronze',label:'Bronze',rimSw:'1.85',
+    rim:['#e5b084','#c47a45','#9b5729','#6e3a18'],
+    core:['#261c16','#171210','#100c0b'],
+    metal:['#f0cfb0','#c88552','#7e4722'],
+    accent:['#eab589','#c47a45','#884b22'],
+    stroke:'#c47a45',bevel:'#f0cfb0',bevelOp:'.18',innerOp:'.045',contourOp:'0'
+  },
+  silver:{
+    key:'silver',label:'Silber',rimSw:'2.05',
+    rim:['#f8fafc','#cbd5e1','#94a3b8','#526275'],
+    core:['#222834','#141923','#0d1118'],
+    metal:['#ffffff','#cbd5e1','#64748b'],
+    accent:['#f1f5f9','#b8c7d9','#64748b'],
+    stroke:'#cbd5e1',bevel:'#ffffff',bevelOp:'.28',innerOp:'.055',contourOp:'.32'
+  },
+  gold:{
+    key:'gold',label:'Gold',rimSw:'2.45',
+    rim:['#fef0b2','#e6b33c','#c78a1b','#7d5109'],
+    core:['#272014','#18140d','#100d08'],
+    metal:['#fff4c4','#e7b94c','#996512'],
+    accent:['#fde68a','#e0a629','#9e690d'],
+    stroke:'#e6b33c',bevel:'#fde68a',bevelOp:'.34',innerOp:'.075',contourOp:'.46'
+  },
+  platinum:{
+    key:'platinum',label:'Platin',rimSw:'2.25',
+    rim:['#ffffff','#d9ecff','#a7c6e3','#6888a6'],
+    core:['#1e2836','#131b26','#0c121a'],
+    metal:['#ffffff','#e2effc','#8da9c4'],
+    accent:['#ffffff','#cfe6fc','#7fa3c4'],
+    stroke:'#d9ecff',bevel:'#ffffff',bevelOp:'.42',innerOp:'.085',contourOp:'.56'
+  }
+};
+function resolveAchievementTierInfo(def,unlocked){
+  const raw=(def&&def.secret&&unlocked&&def.unlockTier)?def.unlockTier:(def&&def.tier?def.tier:'Bronze');
+  const norm=String(raw).trim().toLowerCase();
+  let key='bronze';
+  if(norm==='platin'||norm==='platinum')key='platinum';
+  else if(norm==='gold'||norm==='meister')key='gold';
+  else if(norm==='silber'||norm==='silver'||norm==='fortgeschritten')key='silver';
+  else if(norm==='bronze'||norm==='basis')key='bronze';
+  else if(norm==='geheim')key=unlocked?'gold':'bronze';
+  const pal=ACH_METAL_TIERS[key];
+  const label=(def&&def.secret&&!unlocked)?'Geheim':pal.label;
+  return {key:pal.key,label,pal};
+}
 function sanitizeAchievementsState(raw){
   const out={unlocked:{},seen:{},challenges:{}};
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
@@ -7543,37 +7683,40 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
   const w=Math.max(28,Math.round(Number(sizePx)||66));
   const h=Math.round(w*68/80);
   const id=def&&def.id?def.id:'ach';
-  const tier=def&&def.tier?def.tier:'Basis';
-  const effectiveTier=(def&&def.secret&&unlocked)?'Fortgeschritten':tier;
-  const gId=`ach-${scope}-${id}-${unlocked?'u':'l'}`;
-  const isMeister=effectiveTier==='Meister';
-  const isAdv=effectiveTier==='Fortgeschritten'||isMeister;
-  const rimSw=isMeister?'2.35':(isAdv?'2.15':'1.95');
+  const tierInfo=resolveAchievementTierInfo(def,unlocked);
+  const tierKey=tierInfo.key;
+  const pal=tierInfo.pal;
+  const gId=`ach-${scope}-${id}-${unlocked?tierKey:'l'}`;
+  const isPlatinum=unlocked&&tierKey==='platinum';
+  const isGoldPlus=unlocked&&(tierKey==='gold'||tierKey==='platinum');
+  const isSilverPlus=unlocked&&tierKey!=='bronze';
+  const rimSw=unlocked?pal.rimSw:'1.85';
+  const coreTint=unlocked?pal.stroke:'#64748b';
 
   const defs=`<defs>
     <linearGradient id="${gId}-rim" x1="16" y1="6" x2="64" y2="62" gradientUnits="userSpaceOnUse">
       ${unlocked
-        ?`<stop offset="0%" stop-color="#f8fafc"/><stop offset="34%" stop-color="currentColor"/><stop offset="72%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="currentColor" stop-opacity=".82"/>`
-        :`<stop offset="0%" stop-color="#cbd5e1" stop-opacity=".75"/><stop offset="50%" stop-color="#64748b" stop-opacity=".9"/><stop offset="100%" stop-color="#334155"/>`}
+        ?`<stop offset="0%" stop-color="${pal.rim[0]}"/><stop offset="34%" stop-color="${pal.rim[1]}"/><stop offset="72%" stop-color="${pal.rim[2]}"/><stop offset="100%" stop-color="${pal.rim[3]}"/>`
+        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".68"/><stop offset="50%" stop-color="#64748b" stop-opacity=".85"/><stop offset="100%" stop-color="#334155"/>`}
     </linearGradient>
     <linearGradient id="${gId}-core" x1="20" y1="8" x2="60" y2="60" gradientUnits="userSpaceOnUse">
       ${unlocked
-        ?`<stop offset="0%" stop-color="#232a3b"/><stop offset="52%" stop-color="#141925"/><stop offset="100%" stop-color="#0d111a"/>`
-        :`<stop offset="0%" stop-color="#242936"/><stop offset="55%" stop-color="#171b24"/><stop offset="100%" stop-color="#10131b"/>`}
+        ?`<stop offset="0%" stop-color="${pal.core[0]}"/><stop offset="54%" stop-color="${pal.core[1]}"/><stop offset="100%" stop-color="${pal.core[2]}"/>`
+        :`<stop offset="0%" stop-color="#222734"/><stop offset="55%" stop-color="#171b24"/><stop offset="100%" stop-color="#10131b"/>`}
     </linearGradient>
     <linearGradient id="${gId}-metal" x1="26" y1="16" x2="54" y2="52" gradientUnits="userSpaceOnUse">
       ${unlocked
-        ?`<stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>`
-        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".82"/><stop offset="55%" stop-color="#64748b" stop-opacity=".72"/><stop offset="100%" stop-color="#3f4a5c" stop-opacity=".8"/>`}
+        ?`<stop offset="0%" stop-color="${pal.metal[0]}"/><stop offset="46%" stop-color="${pal.metal[1]}"/><stop offset="100%" stop-color="${pal.metal[2]}"/>`
+        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".78"/><stop offset="55%" stop-color="#64748b" stop-opacity=".70"/><stop offset="100%" stop-color="#3f4a5c" stop-opacity=".80"/>`}
     </linearGradient>
     <linearGradient id="${gId}-accent" x1="28" y1="18" x2="52" y2="50" gradientUnits="userSpaceOnUse">
       ${unlocked
-        ?`<stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/><stop offset="42%" stop-color="currentColor"/><stop offset="100%" stop-color="currentColor" stop-opacity=".72"/>`
-        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".78"/><stop offset="100%" stop-color="#475569" stop-opacity=".85"/>`}
+        ?`<stop offset="0%" stop-color="${pal.accent[0]}"/><stop offset="45%" stop-color="${pal.accent[1]}"/><stop offset="100%" stop-color="${pal.accent[2]}"/>`
+        :`<stop offset="0%" stop-color="#94a3b8" stop-opacity=".74"/><stop offset="100%" stop-color="#475569" stop-opacity=".84"/>`}
     </linearGradient>
   </defs>`;
 
-  // Secret locked crest: muted metallic diamond/crest with embossed "?"
+  // Secret locked crest: muted matte slate diamond with embossed "?"
   if(def&&def.secret&&!unlocked){
     return `<svg viewBox="0 0 80 68" width="${w}" height="${h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       ${defs}
@@ -7592,26 +7735,25 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
   if(m==='sessions'){
     // Kategorie 1: Meilensteine -> Metallisches Schild-Wappen
     frame=`
+      ${isPlatinum?`<path d="M40 3.2 L64.2 11.2 V31.2 C64.2 47.6 53.8 58.3 40 64.4 C26.2 58.3 15.8 47.6 15.8 31.2 V11.2 Z" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
       <path d="M40 6 L61 13 V31 C61 46 51.8 55.8 40 61.5 C28.2 55.8 19 46 19 31 V13 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
-      <path d="M40 10.6 L56.6 16.3 V30.8 C56.6 43.1 49.2 51.3 40 56.2 C30.8 51.3 23.4 43.1 23.4 30.8 V16.3 Z" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
-      ${isAdv?`<path d="M40 13.8 L53.4 18.4 V30.5 C53.4 40.8 47.4 47.7 40 52 C32.6 47.7 26.6 40.8 26.6 30.5 V18.4 Z" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
-      <path d="M23.8 16.5 L40 11 L52 15 L23.8 35.5 Z" fill="#ffffff" fill-opacity="${unlocked?'.06':'.03'}"/>
-      ${isMeister?`<circle cx="28" cy="19.5" r="1.15" fill="url(#${gId}-metal)"/><circle cx="52" cy="19.5" r="1.15" fill="url(#${gId}-metal)"/><line x1="40" y1="6.4" x2="40" y2="10.4" stroke="url(#${gId}-metal)" stroke-width="1.35"/>`:''}`;
+      <path d="M40 10.6 L56.6 16.3 V30.8 C56.6 43.1 49.2 51.3 40 56.2 C30.8 51.3 23.4 43.1 23.4 30.8 V16.3 Z" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
+      ${isSilverPlus?`<path d="M40 13.8 L53.4 18.4 V30.5 C53.4 40.8 47.4 47.7 40 52 C32.6 47.7 26.6 40.8 26.6 30.5 V18.4 Z" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
+      <path d="M23.8 16.5 L40 11 L52 15 L23.8 35.5 Z" fill="#ffffff" fill-opacity="${unlocked?'.05':'.02'}"/>
+      ${isGoldPlus?`<circle cx="28" cy="19.5" r="1.2" fill="url(#${gId}-metal)"/><circle cx="52" cy="19.5" r="1.2" fill="url(#${gId}-metal)"/><line x1="40" y1="6.4" x2="40" y2="10.4" stroke="url(#${gId}-metal)" stroke-width="1.4"/>`:''}
+      ${isPlatinum?`<polygon points="40,12.2 41.8,14 40,15.8 38.2,14" fill="url(#${gId}-metal)"/>`:''}`;
 
     if(id==='sess_1'){
-      // Sculpted A-Frame / Start Apex (wie im Screenshot)
       emblem=`
         <path d="M40 20.5 L31.2 43 H35.4 L40 30.2 L44.6 43 H48.8 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
         <path d="M34.5 36.2 H45.5" stroke="url(#${gId}-metal)" stroke-width="2.4"/>
         <circle cx="40" cy="21" r="2.1" fill="url(#${gId}-metal)"/>`;
     }else if(id==='sess_10'){
-      // Sculpted Kettlebell (wie im Screenshot)
       emblem=`
         <path d="M35.5 27.6 C34.5 21.8 36.2 19.8 40 19.8 C43.8 19.8 45.5 21.8 44.5 27.6" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
         <path d="M34.6 27.2 H45.4 C48 29.1 48.8 33.4 47.5 37.3 C46.4 40 44.7 41.6 42.9 42.4 H37.1 C35.3 41.6 33.6 40 32.5 37.3 C31.2 33.4 32 29.1 34.6 27.2 Z" fill="url(#${gId}-metal)" stroke="#0f172a" stroke-opacity=".45" stroke-width="1.1"/>
         <path d="M35.5 31.6 A4.8 4.8 0 0 1 40.6 29.5" stroke="#ffffff" stroke-opacity="${unlocked?'.7':'.42'}" stroke-width="1.4"/>`;
     }else if(id==='sess_50'){
-      // Sculpted Pull-up / Dip Frame (wie im Screenshot)
       emblem=`
         <rect x="28.5" y="21.5" width="23" height="2.8" rx="1.2" fill="url(#${gId}-metal)"/>
         <line x1="32" y1="24" x2="32" y2="43.5" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
@@ -7621,38 +7763,35 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
         <circle cx="36.2" cy="35.6" r="2.7" stroke="url(#${gId}-accent)" stroke-width="2"/>
         <circle cx="43.8" cy="35.6" r="2.7" stroke="url(#${gId}-accent)" stroke-width="2"/>`;
     }else{
-      // Sculpted Hourglass (sess_100, wie im Screenshot)
       emblem=`
         <rect x="31.5" y="20" width="17" height="2.5" rx="1" fill="url(#${gId}-metal)"/>
         <rect x="31.5" y="42.5" width="17" height="2.5" rx="1" fill="url(#${gId}-metal)"/>
         <path d="M33.8 22.5 H46.2 L41.5 32.5 L46.2 42.5 H33.8 L38.5 32.5 Z" fill="url(#${gId}-core)" stroke="url(#${gId}-metal)" stroke-width="1.85"/>
-        <path d="M36.2 24.5 H43.8 L40 30.8 Z" fill="url(#${gId}-accent)" fill-opacity=".65"/>
-        <path d="M35.6 41 H44.4 L40 35.8 Z" fill="url(#${gId}-accent)" fill-opacity=".85"/>`;
+        <path d="M36.2 24.5 H43.8 L40 30.8 Z" fill="url(#${gId}-accent)" fill-opacity=".68"/>
+        <path d="M35.6 41 H44.4 L40 35.8 Z" fill="url(#${gId}-accent)" fill-opacity=".88"/>`;
     }
   }else if(m==='streak'){
     // Kategorie 2: Konstanz / Streak -> Metallisches Hexagon-Wappen
     frame=`
       ${id==='streak_30'?`<line x1="9" y1="28.5" x2="15" y2="28.5" stroke="url(#${gId}-metal)" stroke-opacity=".42" stroke-width="1.6"/><line x1="7" y1="33.5" x2="15" y2="33.5" stroke="url(#${gId}-metal)" stroke-opacity=".55" stroke-width="1.6"/><line x1="10" y1="38.5" x2="15" y2="38.5" stroke="url(#${gId}-metal)" stroke-opacity=".42" stroke-width="1.6"/>`:''}
+      ${isPlatinum?`<polygon points="40,3.2 66.2,18.2 66.2,48.8 40,63.8 13.8,48.8 13.8,18.2" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
       <polygon points="40,6 63.4,19.5 63.4,47.5 40,61 16.6,47.5 16.6,19.5" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
-      <polygon points="40,10.8 59.2,21.9 59.2,45.1 40,56.2 20.8,45.1 20.8,21.9" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
-      ${isAdv?`<polygon points="40,14.2 56.2,23.6 56.2,43.4 40,52.8 23.8,43.4 23.8,23.6" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
-      <path d="M21.2 22.1 L40 11.2 L52.5 18.4 L21.2 38 Z" fill="#ffffff" fill-opacity="${unlocked?'.06':'.03'}"/>`;
+      <polygon points="40,10.8 59.2,21.9 59.2,45.1 40,56.2 20.8,45.1 20.8,21.9" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
+      ${isSilverPlus?`<polygon points="40,14.2 56.2,23.6 56.2,43.4 40,52.8 23.8,43.4 23.8,23.6" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
+      <path d="M21.2 22.1 L40 11.2 L52.5 18.4 L21.2 38 Z" fill="#ffffff" fill-opacity="${unlocked?'.05':'.02'}"/>`;
 
     if(id==='streak_3'){
-      // Sculpted Push-up Silhouette (wie im Screenshot)
       emblem=`
         <line x1="27" y1="41.5" x2="53" y2="41.5" stroke="url(#${gId}-accent)" stroke-width="1.8"/>
         <circle cx="49" cy="27.2" r="2.7" fill="url(#${gId}-metal)"/>
         <path d="M46.5 30.2 L30.2 37.5 L28.5 40.8" stroke="url(#${gId}-metal)" stroke-width="3.2"/>
         <path d="M44.6 31.2 L46.6 40.8" stroke="url(#${gId}-metal)" stroke-width="2.6"/>`;
     }else if(id==='streak_7'){
-      // Sculpted Kettlebell with Lightning inside Hexagon (wie im Screenshot, sauber im Hex)
       emblem=`
         <path d="M35.5 27.2 C34.5 21.8 36.2 19.8 40 19.8 C43.8 19.8 45.5 21.8 44.5 27.2" stroke="url(#${gId}-metal)" stroke-width="2.5"/>
         <path d="M34.4 26.8 H45.6 C48.2 28.8 49 33.4 47.6 37.5 C46.5 40.2 44.7 41.8 42.9 42.6 H37.1 C35.3 41.8 33.5 40.2 32.4 37.5 C31 33.4 31.8 28.8 34.4 26.8 Z" fill="url(#${gId}-metal)"/>
         <path d="M41.3 29 L37.4 34.6 H40.3 L38.7 40 L42.8 33.8 H39.9 Z" fill="#141925"/>`;
     }else{
-      // Sculpted Stopwatch (streak_30, wie im Screenshot)
       emblem=`
         <rect x="37" y="19.2" width="6" height="2.4" rx="1" fill="url(#${gId}-metal)"/>
         <line x1="40" y1="21.6" x2="40" y2="23.8" stroke="url(#${gId}-metal)" stroke-width="2"/>
@@ -7667,49 +7806,46 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
       <path d="M23 50 C14.5 45.2 11.5 34.5 15.8 23.2" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
       <path d="M57 50 C65.5 45.2 68.5 34.5 64.2 23.2" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
       <path d="M16.5 43.2 L12.5 40.5 M14.8 36.8 L11 33.6 M15.2 30.2 L12.4 26.8 M63.5 43.2 L67.5 40.5 M65.2 36.8 L69 33.6 M64.8 30.2 L67.6 26.8" stroke="url(#${gId}-metal)" stroke-width="2.1"/>
-      ${isAdv?`<path d="M18.2 48.2 L15 47.6 M61.8 48.2 L65 47.6" stroke="url(#${gId}-metal)" stroke-width="1.9"/>`:''}
+      ${isSilverPlus?`<path d="M18.2 48.2 L15 47.6 M61.8 48.2 L65 47.6" stroke="url(#${gId}-metal)" stroke-width="1.9"/>`:''}
+      ${isPlatinum?`<circle cx="40" cy="34" r="21.8" stroke="${pal.stroke}" stroke-opacity=".42" stroke-width="1.05"/>`:''}
       <circle cx="40" cy="34" r="19" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
-      <circle cx="40" cy="34" r="15" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
-      ${isAdv?`<circle cx="40" cy="34" r="12.2" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
-      ${isMeister?`<line x1="40" y1="15.2" x2="40" y2="18.2" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="40" y1="49.8" x2="40" y2="52.8" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="21.2" y1="34" x2="24.2" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="55.8" y1="34" x2="58.8" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/>`:''}`;
+      <circle cx="40" cy="34" r="15" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
+      ${isSilverPlus?`<circle cx="40" cy="34" r="12.2" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
+      ${isGoldPlus?`<line x1="40" y1="15.2" x2="40" y2="18.2" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="40" y1="49.8" x2="40" y2="52.8" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="21.2" y1="34" x2="24.2" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/><line x1="55.8" y1="34" x2="58.8" y2="34" stroke="url(#${gId}-metal)" stroke-width="1.4"/>`:''}`;
 
     if(id==='min_60'){
-      // Sculpted Star inside Laurel Seal (wie im Screenshot)
       emblem=`<polygon points="40,24 42.9,30.2 49.6,31.1 44.7,35.8 45.9,42.5 40,39.2 34.1,42.5 35.3,35.8 30.4,31.1 37.1,30.2" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.15"/>`;
     }else if(id==='min_300'){
-      // Sculpted Endurance Dial / Gauge
       emblem=`
         <path d="M32 39.5 A9.5 9.5 0 1 1 48 39.5" stroke="url(#${gId}-accent)" stroke-width="2.3"/>
         <path d="M40 34.8 L45.2 28.8" stroke="url(#${gId}-metal)" stroke-width="2.2"/>
         <circle cx="40" cy="34.8" r="2.1" fill="url(#${gId}-metal)"/>`;
     }else{
-      // Sculpted Crown & Diamond Seal (min_1500)
       emblem=`
         <path d="M31 39.5 L29.4 29.8 L35 33.4 L40 26.8 L45 33.4 L50.6 29.8 L49 39.5 Z" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
         <line x1="31.5" y1="42" x2="48.5" y2="42" stroke="url(#${gId}-metal)" stroke-width="1.8"/>`;
     }
   }else{
     // Kategorie 4: Besonderes / Modi (plus enthüllte Geheim-Wappen) -> Metallisches Flügel- / Rauten-Emblem
-    const fullWings=isAdv;
+    const fullWings=isSilverPlus;
     frame=`
-      <path d="M25 27 L8 19 L12.8 27.5 L23 32 Z M23.5 33.8 L10.5 29 L15 36.5 L24 39 Z ${fullWings?'M25.5 40.5 L14.5 38 L18.8 44 L27.5 45 Z':''} M55 27 L72 19 L67.2 27.5 L57 32 Z M56.5 33.8 L69.5 29 L65 36.5 L56 39 Z ${fullWings?'M54.5 40.5 L65.5 38 L61.2 44 L52.5 45 Z':''}" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.78':'.55'}" stroke-width="1.15"/>
+      <path d="M25 27 L8 19 L12.8 27.5 L23 32 Z M23.5 33.8 L10.5 29 L15 36.5 L24 39 Z ${fullWings?'M25.5 40.5 L14.5 38 L18.8 44 L27.5 45 Z':''} M55 27 L72 19 L67.2 27.5 L57 32 Z M56.5 33.8 L69.5 29 L65 36.5 L56 39 Z ${fullWings?'M54.5 40.5 L65.5 38 L61.2 44 L52.5 45 Z':''}" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-opacity="${unlocked?'.82':'.55'}" stroke-width="1.15"/>
+      ${isPlatinum?`<polygon points="40,5.2 63.3,34 40,62.8 16.7,34" stroke="${pal.stroke}" stroke-opacity=".44" stroke-width="1.05"/>`:''}
       <polygon points="40,8.5 60.5,34 40,59.5 19.5,34" fill="url(#${gId}-core)" stroke="url(#${gId}-rim)" stroke-width="${rimSw}"/>
-      <polygon points="40,13.8 56,34 40,54.2 24,34" fill="currentColor" fill-opacity="${unlocked?(isMeister?'.09':'.05'):'.02'}" stroke="#ffffff" stroke-opacity="${unlocked?(isAdv?'.26':'.16'):'.10'}" stroke-width="1.15"/>
-      ${isAdv?`<polygon points="40,17.5 52.6,34 40,50.5 27.4,34" stroke="${unlocked?'currentColor':'#64748b'}" stroke-opacity="${unlocked?(isMeister?'.48':'.34'):'.24'}" stroke-width="1.05"/>`:''}
-      <path d="M24.2 34 L40 14 L49.5 25.8 L28 38.8 Z" fill="#ffffff" fill-opacity="${unlocked?'.06':'.03'}"/>`;
+      <polygon points="40,13.8 56,34 40,54.2 24,34" fill="${coreTint}" fill-opacity="${unlocked?pal.innerOp:'.02'}" stroke="${unlocked?pal.bevel:'#ffffff'}" stroke-opacity="${unlocked?pal.bevelOp:'.10'}" stroke-width="1.15"/>
+      ${isSilverPlus?`<polygon points="40,17.5 52.6,34 40,50.5 27.4,34" stroke="${pal.stroke}" stroke-opacity="${pal.contourOp}" stroke-width="${isPlatinum?'1.25':'1.05'}"/>`:''}
+      <path d="M24.2 34 L40 14 L49.5 25.8 L28 38.8 Z" fill="#ffffff" fill-opacity="${unlocked?'.05':'.02'}"/>
+      ${isPlatinum?`<circle cx="40" cy="11.2" r="1.2" fill="url(#${gId}-metal)"/><circle cx="40" cy="56.8" r="1.2" fill="url(#${gId}-metal)"/>`:''}`;
 
     if(id==='modes_2'){
-      // Twin-facet diamond core
       emblem=`
         <polygon points="40,23.5 48.2,34 40,44.5 31.8,34" fill="url(#${gId}-accent)" fill-opacity=".85" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
         <line x1="40" y1="23.8" x2="40" y2="44.2" stroke="#141925" stroke-width="1.5"/>`;
     }else if(id==='modes_3'){
-      // Triad prism triangle (EMOM / Tabata / AMRAP)
       emblem=`
         <polygon points="40,23.2 49,39.5 31,39.5" fill="url(#${gId}-accent)" fill-opacity=".82" stroke="url(#${gId}-metal)" stroke-width="1.25"/>
         <circle cx="40" cy="34.2" r="2.1" fill="#141925"/>`;
     }else if(m==='early'){
-      // Sunrise horizon inside winged diamond
       emblem=`
         <line x1="30.5" y1="38.5" x2="49.5" y2="38.5" stroke="url(#${gId}-metal)" stroke-width="2"/>
         <path d="M33.8 38.5 A6.2 6.2 0 0 1 46.2 38.5" fill="url(#${gId}-accent)" stroke="url(#${gId}-metal)" stroke-width="1.2"/>
@@ -7717,7 +7853,6 @@ function getAchievementCrestSvg(def,unlocked,sizePx=66,scope='grid'){
         <line x1="33.4" y1="28.2" x2="35.6" y2="30.4" stroke="url(#${gId}-metal)" stroke-width="1.55"/>
         <line x1="46.6" y1="28.2" x2="44.4" y2="30.4" stroke="url(#${gId}-metal)" stroke-width="1.55"/>`;
     }else{
-      // Double day twin stacked chevrons inside winged diamond
       emblem=`
         <path d="M32.5 32.5 L40 25.5 L47.5 32.5" stroke="url(#${gId}-accent)" stroke-width="2.5"/>
         <path d="M32.5 39.8 L40 32.8 L47.5 39.8" stroke="url(#${gId}-metal)" stroke-width="2.5"/>`;
@@ -7756,15 +7891,20 @@ function openAchievementModal(achId){
     ?'Durch reguläres App-Training entdecken. Die genaue Bedingung bleibt bis zur Freischaltung verborgen.'
     :def.desc;
   const catLbl=getAchievementCategoryLabel(def);
+  const tierInfo=resolveAchievementTierInfo(def,unlocked);
+  const tierAttr=unlocked?` data-tier="${tierInfo.key}"`:'';
+  if(unlocked)sheet.setAttribute('data-tier',tierInfo.key);
+  else sheet.removeAttribute('data-tier');
   const crestSvg=getAchievementCrestSvg(def,unlocked,140,'mod');
   const unlockDate=unlocked?fmtAchUnlockDate(unlockIso):'';
 
   const statusBoxHtml=unlocked
-    ?`<div class="ach-modal-box unlocked">
+    ?`<div class="ach-modal-box unlocked"${tierAttr}>
         <div class="ach-modal-stat">
           <span>Status</span>
           <b>${esc(unlockDate?`Freigeschaltet am ${unlockDate}`:'Freigeschaltet')}</b>
         </div>
+        <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:100%"></div></div>
       </div>`
     :`<div class="ach-modal-box">
         <div class="ach-modal-stat">
@@ -7782,15 +7922,14 @@ function openAchievementModal(achId){
       <button type="button" class="rank-gal-x" id="ach-close" aria-label="Schließen">✕</button>
     </div>
     <div class="ach-modal-hero">
-      <div class="ach-modal-stage ${unlocked?'unlocked':'locked'}">
+      <div class="ach-modal-stage ${unlocked?'unlocked':'locked'}"${tierAttr}>
         <div class="ach-modal-crest">${crestSvg}</div>
       </div>
-      <span class="ach-modal-tier ${unlocked?'unlocked':'locked'}">${esc(def.tier)}</span>
+      <span class="ach-modal-tier ${unlocked?'unlocked':'locked'}"${tierAttr}>${esc(tierInfo.label)}</span>
       <h2 id="ach-mtitle" class="ach-modal-title">${esc(title)}</h2>
       <p class="ach-modal-desc">${esc(desc)}</p>
     </div>
-    ${statusBoxHtml}
-    <button type="button" class="gam-btn" id="ach-ok">Schließen</button>`;
+    ${statusBoxHtml}`;
   modal.hidden=false;
   triggerHaptic('tick');
 }
@@ -7875,10 +8014,12 @@ function renderAchievementsCard(now=Date.now()){
     const title=(def.secret&&!unlocked)?'Geheime Auszeichnung':def.title;
     const desc=(def.secret&&!unlocked)?'Durch reguläres App-Training entdecken':def.desc;
     const progTxt=unlocked?'Erreicht':(def.secret?'?':`${cur}/${def.target}`);
+    const tierInfo=resolveAchievementTierInfo(def,unlocked);
+    const tierAttr=unlocked?` data-tier="${tierInfo.key}"`:'';
     const crestSvg=getAchievementCrestSvg(def,unlocked,66,'grid');
-    return `<button type="button" class="ach-item ${unlocked?'unlocked':'locked'}" data-ach-id="${esc(def.id)}">
+    return `<button type="button" class="ach-item ${unlocked?'unlocked':'locked'}"${tierAttr} data-ach-id="${esc(def.id)}">
       <div class="ach-itop">
-        <span class="ach-tier">${esc(def.tier)}</span>
+        <span class="ach-tier">${esc(tierInfo.label)}</span>
         ${isNew?'<span class="ach-new">Neu</span>':''}
       </div>
       <div class="ach-crest" aria-hidden="true">${crestSvg}</div>
@@ -8939,7 +9080,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='hist-modal'||e.target.id==='hist-close')closeHistoryModal();
   if(e.target.id==='stat-modal'||e.target.id==='stat-close')closeStatModal();
   if(e.target.id==='cal-modal'||e.target.id==='cal-close')closeCalendarModal();
-  if(e.target.id==='ach-modal'||e.target.id==='ach-close'||e.target.id==='ach-ok'){closeAchievementModal();return;}
+  if(e.target.id==='ach-modal'||e.target.id==='ach-close'){closeAchievementModal();return;}
   if(e.target.id==='ext-modal'||e.target.id==='ext-close'||e.target.id==='ext-cancel')closeExtModal();
   const achBtn=e.target.closest&&e.target.closest('#ach-body [data-ach-id]');
   if(achBtn){
