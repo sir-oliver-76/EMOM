@@ -1137,9 +1137,14 @@ button.wdel svg{width:16px;height:16px}
 }
 .ach-item:active{transform:scale(.985)}
 .ach-item.locked{opacity:.86}
+.ach-item .ach-pbar,
+.ach-modal-box .ach-pbar{
+  background:rgba(9,12,20,.66);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.42);
+}
 .ach-item.locked .ach-pfill,
 .ach-modal-box:not(.unlocked) .ach-pfill{
-  background:#5c687c;
+  background:var(--ach-bar-muted,#5a6679);
 }
 .ach-item.unlocked,
 .ach-modal-stage.unlocked,
@@ -1149,35 +1154,40 @@ button.wdel svg{width:16px;height:16px}
   --ach-text:#cbd5e1;
   --ach-bg:rgba(148,163,184,.12);
   --ach-bd:rgba(148,163,184,.42);
-  --ach-bar:#9fb0c7;
+  --ach-bar:linear-gradient(90deg,#64748b,#9aa8bc 55%,#b8c5d6);
+  --ach-bar-muted:linear-gradient(90deg,#536073,#76869c);
 }
 [data-tier="bronze"]{
   --ach-c:#c47a45;
   --ach-text:#dfa173;
   --ach-bg:rgba(196,122,69,.13);
   --ach-bd:rgba(196,122,69,.52);
-  --ach-bar:#c47a45;
+  --ach-bar:linear-gradient(90deg,#8d5128,#c47a45 55%,#d6925e);
+  --ach-bar-muted:linear-gradient(90deg,#764625,#a36336);
 }
 [data-tier="silver"]{
   --ach-c:#b8c4d4;
   --ach-text:#d5dfe9;
   --ach-bg:rgba(165,180,200,.13);
   --ach-bd:rgba(165,180,200,.52);
-  --ach-bar:#b4c3d6;
+  --ach-bar:linear-gradient(90deg,#627287,#96a5ba 55%,#b5c3d4);
+  --ach-bar-muted:linear-gradient(90deg,#526073,#78889e);
 }
 [data-tier="gold"]{
   --ach-c:#d9a434;
   --ach-text:#ecc468;
   --ach-bg:rgba(217,164,52,.15);
   --ach-bd:rgba(217,164,52,.62);
-  --ach-bar:#d9a434;
+  --ach-bar:linear-gradient(90deg,#996912,#d49b2a 55%,#e3b44a);
+  --ach-bar-muted:linear-gradient(90deg,#7d5a16,#ae8024);
 }
 [data-tier="platinum"]{
   --ach-c:#d8ecff;
   --ach-text:#e5f3ff;
   --ach-bg:rgba(196,224,250,.15);
   --ach-bd:rgba(212,233,252,.68);
-  --ach-bar:#cde3f8;
+  --ach-bar:linear-gradient(90deg,#5d7fa1,#91b4d8 52%,#b8d2ec);
+  --ach-bar-muted:linear-gradient(90deg,#4a6785,#6f90b0);
 }
 .ach-item.unlocked{
   background:linear-gradient(180deg,var(--ach-bg),var(--card2) 56%);
@@ -3969,33 +3979,42 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 :root[data-theme="light"] .ach-ch-item.done{
   border-color:color-mix(in srgb,var(--acc-ink) 48%,var(--border));
 }
+:root[data-theme="light"] .ach-item .ach-pbar,
+:root[data-theme="light"] .ach-modal-box .ach-pbar{
+  background:rgba(15,23,42,.11);
+  box-shadow:inset 0 1px 1px rgba(15,23,42,.08);
+}
 :root[data-theme="light"] [data-tier="bronze"]{
   --ach-c:#a35b2a;
   --ach-text:#8a491f;
   --ach-bg:rgba(163,91,42,.10);
   --ach-bd:rgba(163,91,42,.42);
-  --ach-bar:#a35b2a;
+  --ach-bar:linear-gradient(90deg,#87481d,#b56831);
+  --ach-bar-muted:linear-gradient(90deg,#8a5634,#a86f49);
 }
 :root[data-theme="light"] [data-tier="silver"]{
   --ach-c:#5c6c82;
   --ach-text:#475569;
   --ach-bg:rgba(100,116,139,.10);
   --ach-bd:rgba(100,116,139,.44);
-  --ach-bar:#64748b;
+  --ach-bar:linear-gradient(90deg,#526175,#7d8ea6);
+  --ach-bar-muted:linear-gradient(90deg,#627084,#7e8da1);
 }
 :root[data-theme="light"] [data-tier="gold"]{
   --ach-c:#b58014;
   --ach-text:#8e6108;
   --ach-bg:rgba(181,128,20,.12);
   --ach-bd:rgba(181,128,20,.50);
-  --ach-bar:#bd8512;
+  --ach-bar:linear-gradient(90deg,#966509,#c48c18);
+  --ach-bar-muted:linear-gradient(90deg,#8b6926,#ad8636);
 }
 :root[data-theme="light"] [data-tier="platinum"]{
   --ach-c:#4a6f91;
   --ach-text:#2d4f6e;
   --ach-bg:rgba(74,111,145,.12);
   --ach-bd:rgba(74,111,145,.52);
-  --ach-bar:#4e7599;
+  --ach-bar:linear-gradient(90deg,#3b6082,#658eb5);
+  --ach-bar-muted:linear-gradient(90deg,#4f6c88,#6d8daa);
 }
 :root[data-theme="light"] .ach-item.unlocked,
 :root[data-theme="light"] .ach-modal-stage:not(.locked){
@@ -7943,6 +7962,7 @@ function openAchievementModal(achId){
   const catLbl=getAchievementCategoryLabel(def);
   const tierInfo=resolveAchievementTierInfo(def,unlocked);
   const tierAttr=unlocked?` data-tier="${tierInfo.key}"`:'';
+  const barTierAttr=(unlocked||!def.secret)?` data-tier="${tierInfo.key}"`:'';
   if(unlocked)sheet.setAttribute('data-tier',tierInfo.key);
   else sheet.removeAttribute('data-tier');
   const crestSvg=getAchievementCrestSvg(def,unlocked,140,'mod');
@@ -7954,14 +7974,14 @@ function openAchievementModal(achId){
           <span>Status</span>
           <b>${esc(unlockDate?`Freigeschaltet am ${unlockDate}`:'Freigeschaltet')}</b>
         </div>
-        <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:100%"></div></div>
+        <div class="ach-pbar"${barTierAttr} aria-hidden="true"><div class="ach-pfill" style="width:100%"></div></div>
       </div>`
     :`<div class="ach-modal-box">
         <div class="ach-modal-stat">
           <span>Fortschritt</span>
           <b>${esc(def.secret?'Noch verborgen':`${cur} / ${def.target}`)}</b>
         </div>
-        <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
+        <div class="ach-pbar"${barTierAttr} aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
       </div>`;
 
   sheet.innerHTML=`
@@ -8066,6 +8086,7 @@ function renderAchievementsCard(now=Date.now()){
     const progTxt=unlocked?'Erreicht':(def.secret?'?':`${cur}/${def.target}`);
     const tierInfo=resolveAchievementTierInfo(def,unlocked);
     const tierAttr=unlocked?` data-tier="${tierInfo.key}"`:'';
+    const barTierAttr=(unlocked||!def.secret)?` data-tier="${tierInfo.key}"`:'';
     const crestSvg=getAchievementCrestSvg(def,unlocked,66,'grid');
     return `<button type="button" class="ach-item ${unlocked?'unlocked':'locked'}"${tierAttr} data-ach-id="${esc(def.id)}">
       <div class="ach-itop">
@@ -8076,7 +8097,7 @@ function renderAchievementsCard(now=Date.now()){
       <div class="ach-ititle">${esc(title)}</div>
       <div class="ach-idesc">${esc(desc)}</div>
       <div class="ach-iprog">
-        <div class="ach-pbar" aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
+        <div class="ach-pbar"${barTierAttr} aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
         <span>${esc(progTxt)}</span>
       </div>
     </button>`;
