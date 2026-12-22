@@ -169,25 +169,41 @@ input,textarea,select,[contenteditable="true"],[data-allow-copy="true"],[content
   height:0;
 }
 html{
-  height:100%;
-  height:100dvh;
-  overflow:hidden;
+  min-height:100%;
+  min-height:100dvh;
+  overflow-x:clip;
+  overscroll-behavior-y:auto;
+  background:var(--bg);
 }
 html,body{
   margin:0;
   padding:0;
-  height:100%;
-  height:100dvh;
-  overflow:hidden;
+  min-height:100%;
+  min-height:100dvh;
   background:var(--bg);
   color:var(--fg);
   -webkit-tap-highlight-color:transparent;
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
   touch-action:manipulation;
+  overscroll-behavior-y:auto;
   font-family:var(--font,'Space Grotesk',system-ui,-apple-system,sans-serif);
   font-synthesis:none;
   font-size:calc(100% * var(--fs,1));
+}
+body{
+  display:flex;
+  flex-direction:column;
+  overflow-x:clip;
+  -webkit-overflow-scrolling:touch;
+}
+html.run-open,
+html.run-open body,
+html:has(#run:not([hidden])),
+html:has(#run:not([hidden])) body{
+  height:100dvh;
+  overflow:hidden;
+  overscroll-behavior:none;
 }
 body::before{
   content:"";
@@ -221,17 +237,13 @@ button,input,select,textarea{
 html[data-up] :is(body,button,input,select,label,option,summary){text-transform:uppercase}
 
 main#setup{
+  flex:1 0 auto;
   width:100%;
-  margin:calc(var(--nav-h) + env(safe-area-inset-top,0px)) 0 0;
-  height:calc(100svh - var(--nav-h) - env(safe-area-inset-top,0px));
-  height:calc(100dvh - var(--nav-h) - env(safe-area-inset-top,0px));
-  overflow-y:auto;
-  overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;
-  scroll-behavior:smooth;
-  overscroll-behavior-y:contain;
+  margin:0;
+  min-height:100dvh;
+  overscroll-behavior-y:auto;
   touch-action:pan-y;
-  padding:0 max(calc(16px + env(safe-area-inset-right,0px)),calc(50% - 304px)) calc(28px + env(safe-area-inset-bottom,0px)) max(calc(16px + env(safe-area-inset-left,0px)),calc(50% - 304px));
+  padding:calc(var(--nav-h) + env(safe-area-inset-top,0px)) max(calc(16px + env(safe-area-inset-right,0px)),calc(50% - 304px)) calc(20px + env(safe-area-inset-bottom,0px)) max(calc(16px + env(safe-area-inset-left,0px)),calc(50% - 304px));
   background:radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 20%,var(--bg)),var(--bg) 56%);
 }
 :root[data-theme="carbon"] main#setup{
@@ -265,6 +277,7 @@ main#setup{
   z-index:1;
 }
 #v-train,#v-work{padding-top:10px}
+#v-work > .card:last-of-type{margin-bottom:0}
 #v-train[hidden]{display:block;height:0;min-height:0;max-height:0;padding:0;margin:0;border:0;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none}
 
 /* Top Navigation – dauerhaft fixiert über alle 3 Ansichten */
@@ -2517,7 +2530,7 @@ button.wdel svg{width:16px;height:16px}
 #v-set[hidden]{display:none !important}
 .sh{
   position:sticky;
-  top:0;
+  top:calc(var(--nav-h) + env(safe-area-inset-top,0px));
   z-index:12;
   display:flex;
   align-items:center;
@@ -2541,7 +2554,9 @@ button.wdel svg{width:16px;height:16px}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.sbody{padding:10px 0 calc(20px + env(safe-area-inset-bottom,0px))}
+.sbody{padding:10px 0 0}
+.sbody > :last-child{margin-bottom:0}
+.sbody > .snote:last-child{padding:8px 4px 0}
 .stabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 10px}
 .stabs button{
   display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -6770,8 +6785,8 @@ function adj(k,d){
 
 function resetMainScroll(){
   const m=$('#setup');
-  if(m)m.scrollTo({top:0,behavior:'auto'});
-  window.scrollTo(0,0);
+  if(m&&m.scrollTop)m.scrollTo({top:0,behavior:'auto'});
+  window.scrollTo({top:0,behavior:'auto'});
 }
 
 document.addEventListener('click',e=>{
@@ -8879,6 +8894,7 @@ async function finish(){
   say(notFulfilled?'Workout beendet.':'Geschafft! Gut gemacht.');
   triggerHaptic('success');
   $('#run').hidden=true;$('#run').className='';
+  document.documentElement.classList.remove('run-open');
   const qShDone=$('#run-qsheet');if(qShDone)qShDone.hidden=true;
   const exCardDone=$('#run-ex-card');if(exCardDone){exCardDone.hidden=true;exCardDone.classList.remove('is-empty');}
   const cueElDone=$('#excue');if(cueElDone)cueElDone.textContent='';
@@ -8891,6 +8907,7 @@ function stopAll(){
   unlock();
   if(!VOICE_DISABLED)try{speechSynthesis.cancel();}catch(e){}
   $('#run').hidden=true;$('#run').className='';$('#pause').style.display='';$('#pause').textContent='PAUSE';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';$('#plus').hidden=true;
+  document.documentElement.classList.remove('run-open');
   const qShStop=$('#run-qsheet');if(qShStop)qShStop.hidden=true;
   const exCardStop=$('#run-ex-card');if(exCardStop){exCardStop.hidden=true;exCardStop.classList.remove('is-empty');}
   const cueElStop=$('#excue');if(cueElStop)cueElStop.textContent='';
@@ -8957,6 +8974,7 @@ async function startWorkout(){
   $('#plus').hidden=cfg.mode!=='amrap';
   $('#run').className='';
   $('#run').hidden=false;
+  document.documentElement.classList.add('run-open');
   timerRunning=true;
   startPhase(0);
   iv=setInterval(tick,100);tick();
