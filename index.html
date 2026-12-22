@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>EMOM – Every Minute On the Minute</title>
-<meta name="theme-color" content="#0b0c12">
+<meta name="theme-color" content="#09080E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,14 +16,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <style>
 :root{
-  --bg:#0b0c12;
-  --surface:#141622;
-  --surface-elevated:#1c1f30;
-  --text:#f4f5f8;
-  --text-muted:#8e95ad;
-  --border:rgba(255,255,255,.10);
-  --border-strong:rgba(255,255,255,.16);
-  --acc:#8b5cf6;
+  --bg:#09080E;
+  --surface:#13111C;
+  --surface-elevated:#1B1828;
+  --text:#F4F2FA;
+  --text-muted:#A6A0BA;
+  --muted:#A6A0BA;
+  --border:rgba(180,170,220,.14);
+  --border-strong:rgba(180,170,220,.24);
+  --accent:#9B7BFF;
+  --accent-soft:rgba(155,123,255,.14);
+  --ring-glow:rgba(155,123,255,.35);
+  --acc:var(--accent);
   --acc2:#6d28d9;
   --acc-ink:var(--acc);
   --on:#ffffff;
@@ -31,6 +35,8 @@
   --card:var(--surface);
   --card2:var(--surface-elevated);
   --mut:var(--text-muted);
+  --danger:#ef4444;
+  --danger-soft:rgba(239,68,68,.16);
   --cal-ext:#2dd4bf;
   --c-work:#0f7a35;
   --t-work:#ffffff;
@@ -40,6 +46,86 @@
   --t-prep:#ffffff;
   --nav-h:54px;
 }
+:root:is([data-theme="obsidian-violet"],[data-theme="original-purple"]){
+  --bg:#09080E;
+  --surface:#13111C;
+  --surface-elevated:#1B1828;
+  --text:#F4F2FA;
+  --text-muted:#A6A0BA;
+  --muted:#A6A0BA;
+  --border:rgba(180,170,220,.14);
+  --border-strong:rgba(180,170,220,.24);
+  --accent:#9B7BFF;
+  --accent-soft:rgba(155,123,255,.14);
+  --ring-glow:rgba(155,123,255,.35);
+  --acc:var(--accent);
+  --acc2:#6d28d9;
+  --on:#ffffff;
+}
+:root[data-theme="carbon"]{
+  --bg:#0b0c0e;
+  --surface:#131519;
+  --surface-elevated:#1b1e24;
+  --text:#f5f6f8;
+  --text-muted:#949aa8;
+  --muted:#949aa8;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.17);
+  --accent:#ef4444;
+  --accent-soft:rgba(239,68,68,.15);
+  --ring-glow:rgba(239,68,68,.48);
+  --acc:var(--accent);
+  --acc2:#b91c1c;
+  --on:#ffffff;
+}
+:root[data-theme="ice"]{
+  --bg:#0a1019;
+  --surface:#111927;
+  --surface-elevated:#182336;
+  --text:#f0f6fc;
+  --text-muted:#8ea3be;
+  --muted:#8ea3be;
+  --border:rgba(148,197,255,.11);
+  --border-strong:rgba(148,197,255,.20);
+  --accent:#38bdf8;
+  --accent-soft:rgba(56,189,248,.15);
+  --ring-glow:rgba(56,189,248,.44);
+  --acc:var(--accent);
+  --acc2:#0284c7;
+  --on:#ffffff;
+}
+:root[data-theme="amber"]{
+  --bg:#110e0b;
+  --surface:#1b1611;
+  --surface-elevated:#261e16;
+  --text:#faf6f0;
+  --text-muted:#b0a292;
+  --muted:#b0a292;
+  --border:rgba(251,191,36,.10);
+  --border-strong:rgba(251,191,36,.18);
+  --accent:#f59e0b;
+  --accent-soft:rgba(245,158,11,.15);
+  --ring-glow:rgba(245,158,11,.44);
+  --acc:var(--accent);
+  --acc2:#d97706;
+  --on:#ffffff;
+}
+:root[data-theme="acid"]{
+  --bg:#0b0d09;
+  --surface:#141811;
+  --surface-elevated:#1d2318;
+  --text:#f6faef;
+  --text-muted:#9aa78c;
+  --muted:#9aa78c;
+  --border:rgba(163,230,53,.11);
+  --border-strong:rgba(163,230,53,.20);
+  --accent:#a3e635;
+  --accent-soft:rgba(163,230,53,.15);
+  --ring-glow:rgba(163,230,53,.46);
+  --acc:var(--accent);
+  --acc2:#65a30d;
+  --on:#111111;
+}
 :root[data-theme="light"]{
   --bg:#e6e9ef;
   --surface:#f3f5f8;
@@ -48,11 +134,17 @@
   --text-muted:#475569;
   --border:rgba(15,23,42,.12);
   --border-strong:rgba(15,23,42,.20);
-  --acc-ink:color-mix(in srgb,var(--acc) 76%,#0f172a);
+  --accent:#9B7BFF;
+  --accent-soft:color-mix(in srgb,var(--accent) 14%,transparent);
+  --acc:var(--accent);
+  --acc-ink:color-mix(in srgb,var(--accent) 76%,#0f172a);
+  --ring-glow:color-mix(in srgb,var(--accent) 32%,transparent);
   --fg:var(--text);
   --card:var(--surface);
   --card2:#dce1ea;
   --mut:var(--text-muted);
+  --danger:#dc2626;
+  --danger-soft:rgba(220,38,38,.12);
   --cal-ext:#0f766e;
 }
 *{
@@ -102,8 +194,8 @@ body::before{
   position:fixed;
   top:0;left:0;right:0;
   height:env(safe-area-inset-top,0px);
-  background:#0b0c12;
-  background-color:#0b0c12;
+  background:var(--bg);
+  background-color:var(--bg);
   z-index:9998;
   pointer-events:none;
   backdrop-filter:none;
@@ -122,6 +214,10 @@ button,input,select,textarea{
   outline:none;
   touch-action:manipulation;
 }
+:is(button,input,select,textarea,summary,a,[tabindex]):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
 html[data-up] :is(body,button,input,select,label,option,summary){text-transform:uppercase}
 
 main#setup{
@@ -137,6 +233,13 @@ main#setup{
   touch-action:pan-y;
   padding:0 max(calc(16px + env(safe-area-inset-right,0px)),calc(50% - 304px)) calc(28px + env(safe-area-inset-bottom,0px)) max(calc(16px + env(safe-area-inset-left,0px)),calc(50% - 304px));
   background:radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 20%,var(--bg)),var(--bg) 56%);
+}
+:root[data-theme="carbon"] main#setup{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 58%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(45deg,rgba(0,0,0,.18) 0 2px,transparent 2px 6px);
 }
 :root[data-theme="light"] main#setup{
   position:relative;
@@ -173,15 +276,16 @@ main#setup{
   z-index:9999;
   height:calc(var(--nav-h) + env(safe-area-inset-top,0px));
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);
-  background:#0b0c12;
-  background-color:#0b0c12;
+  background:var(--bg);
+  background-color:var(--bg);
   opacity:1;
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   mask-image:none;
   -webkit-mask-image:none;
   border:0;
-  border-bottom:1px solid #1d2030;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
   transform:translateZ(0);
   -webkit-transform:translateZ(0);
 }
@@ -193,11 +297,11 @@ main#setup{
   box-shadow:0 4px 16px color-mix(in srgb,var(--acc) 7%,rgba(15,23,42,.06));
 }
 @media all and (display-mode:standalone){
-  html,body{background:#0b0c12;background-color:#0b0c12;}
+  html,body{background:var(--bg);background-color:var(--bg);}
   :root[data-theme="light"],:root[data-theme="light"] body{background:#e6e9ef;background-color:#e6e9ef;}
   #nav,body::before{
-    background:#0b0c12;
-    background-color:#0b0c12;
+    background:var(--bg);
+    background-color:var(--bg);
     opacity:1;
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
@@ -213,42 +317,48 @@ main#setup{
   max-width:640px;
   height:100%;
   margin:0 auto;
-  padding:0 16px;
+  padding:0 12px;
   display:grid;
   grid-template-columns:repeat(3,1fr);
+  gap:6px;
   align-items:center;
 }
 #nav button{
   position:relative;
-  height:100%;
+  height:calc(100% - 6px);
+  margin:3px 0;
+  border-radius:12px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:2px;
-  padding:4px 4px 6px;
-  background:none;
+  padding:4px 6px 6px;
+  background:transparent;
   border:0;
   color:var(--mut);
   font-size:.78rem;
   font-weight:700;
-  transition:color .2s;
+  transition:color .2s,background .2s;
 }
 #nav button svg{width:19px;height:19px;transition:color .2s,transform .2s}
-#nav button[data-view="work"] svg{width:25px;height:25px}
-#nav button.on{color:var(--fg)}
-#nav button.on svg{color:var(--acc);transform:translateY(-1px)}
+#nav button[data-view="work"] svg{width:24px;height:24px}
+#nav button.on{
+  color:var(--fg);
+  background:var(--accent-soft);
+}
+#nav button.on svg{color:var(--accent);transform:translateY(-1px)}
 #nav button::after{
   content:"";
   position:absolute;
-  bottom:2px;
+  bottom:1px;
   left:50%;
   transform:translateX(-50%) scaleX(0);
-  width:34px;
+  width:36px;
   height:3.5px;
   border-radius:999px;
-  background:var(--acc);
-  box-shadow:0 0 12px color-mix(in srgb,var(--acc) 75%,transparent);
+  background:var(--accent);
+  box-shadow:0 0 12px var(--ring-glow);
   transition:transform .22s cubic-bezier(.2,.8,.2,1);
 }
 #nav button.on::after{transform:translateX(-50%) scaleX(1)}
@@ -290,8 +400,8 @@ main#setup{
   text-transform:uppercase !important;
   line-height:1 !important;
   color:#eef2f7;
-  background:linear-gradient(135deg,rgba(248,250,252,.24),rgba(148,163,184,.14) 55%,rgba(226,232,240,.08));
-  border:1px solid rgba(226,232,240,.38);
+  background:linear-gradient(135deg,rgba(248,250,252,.22),color-mix(in srgb,var(--accent) 16%,rgba(148,163,184,.14)) 55%,rgba(226,232,240,.08));
+  border:1px solid color-mix(in srgb,var(--accent) 34%,rgba(226,232,240,.34));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 8px rgba(0,0,0,.22);
 }
 :root[data-theme="light"] .pro-badge{
@@ -418,9 +528,9 @@ main#setup{
   transition:all .2s;
 }
 .tabs button.on{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 75%,#000));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 75%,#000));
   color:var(--on);
-  box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 40%,transparent);
 }
 
 /* Cards & Parameter Grid – rahmenlos über Flächenkontrast */
@@ -700,17 +810,17 @@ main#setup{
 
 /* Kompakter Calisthenics Workout-Generator (Dark Platinum Abgrenzung) */
 .gen-card{
-  background:linear-gradient(180deg,rgba(205,214,224,.085),rgba(148,160,175,.045)),var(--card);
-  border:1px solid rgba(210,220,232,.18);
+  background:linear-gradient(180deg,rgba(205,214,224,.095),rgba(148,160,175,.045)),var(--card);
+  border:1px solid rgba(210,220,232,.20);
   border-radius:16px;
   margin-bottom:14px;
   overflow:hidden;
-  box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.05);
+  box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06);
   transition:border-color .18s,box-shadow .18s;
 }
 .gen-card[open]{
-  border-color:rgba(210,220,232,.28);
-  box-shadow:0 12px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.07);
+  border-color:color-mix(in srgb,var(--accent) 28%,rgba(210,220,232,.30));
+  box-shadow:0 14px 30px rgba(0,0,0,.40),0 0 0 1px color-mix(in srgb,var(--accent) 16%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
 }
 .gen-sum{
   list-style:none;
@@ -719,14 +829,14 @@ main#setup{
   justify-content:space-between;
   gap:10px;
   padding:13px 16px;
-  background:linear-gradient(180deg,rgba(226,232,240,.065),rgba(203,213,225,.02));
+  background:linear-gradient(180deg,rgba(226,232,240,.07),rgba(203,213,225,.02));
   cursor:pointer;
   user-select:none;
   -webkit-user-select:none;
 }
 .gen-card[open] .gen-sum{
-  background:linear-gradient(180deg,rgba(226,232,240,.11),rgba(203,213,225,.035));
-  border-bottom:1px solid rgba(210,220,232,.16);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,rgba(226,232,240,.11)),rgba(203,213,225,.035));
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 18%,rgba(210,220,232,.18));
 }
 .gen-sum::-webkit-details-marker{display:none}
 .gen-sum-left{
@@ -795,6 +905,7 @@ main#setup{
 }
 .gen-seg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .gen-seg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gen-seg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gen-seg button{
   border:1px solid rgba(210,220,232,.11);
   border-radius:10px;
@@ -807,6 +918,35 @@ main#setup{
   overflow:hidden;
   text-overflow:ellipsis;
   transition:background .15s,color .15s,border-color .15s,transform .12s;
+}
+.gen-seg.gen-eq button{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  text-align:left;
+  gap:8px;
+  padding:9px 12px;
+}
+.gen-seg.gen-eq button span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.gen-seg.gen-eq button::before{
+  content:'';
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:0 0 auto;
+  border:1.5px solid currentColor;
+  opacity:.45;
+  transition:background .15s,border-color .15s,opacity .15s;
+}
+.gen-seg.gen-eq button.on::before{
+  background:var(--acc);
+  border-color:var(--acc);
+  opacity:1;
 }
 .gen-seg button:active{transform:scale(.96)}
 .gen-seg button.on{
@@ -1675,10 +1815,10 @@ button.wdel svg{width:16px;height:16px}
   height:100svh;
   height:100dvh;
   min-height:100svh;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   gap:clamp(4px,1dvh,8px);
   padding:calc(clamp(8px,1.5dvh,16px) + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(clamp(10px,1.8dvh,18px) + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
-  color:#fff;background:#111;text-align:center;
+  color:#fff;background:var(--bg);text-align:center;
   overscroll-behavior:none;
   overflow:hidden;
   touch-action:none;
@@ -1690,59 +1830,38 @@ button.wdel svg{width:16px;height:16px}
 #run.rest{--pc:var(--c-rest,#F43F5E);--pglow:rgba(244,63,94,.15);background:linear-gradient(180deg,color-mix(in srgb,var(--c-rest,#F43F5E) 85%,#000),var(--c-rest,#F43F5E));color:var(--t-rest,#fff)}
 #run.done{--pc:var(--acc);--pglow:color-mix(in srgb,var(--acc) 15%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 76%,#000),var(--acc));color:var(--on)}
 
-.run-head{
+.run-topbar{
   width:100%;max-width:720px;
-  min-height:clamp(74px,13.5dvh,124px);
-  max-height:clamp(94px,17dvh,144px);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  gap:clamp(3px,.55dvh,6px);
-  flex-shrink:0;
-  overflow:hidden;
-}
-#ex{
-  width:100%;
-  height:clamp(32px,5.8dvh,52px);
-  min-height:clamp(32px,5.8dvh,52px);
-  max-height:clamp(32px,5.8dvh,52px);
-  line-height:clamp(32px,5.8dvh,52px);
-  font-size:clamp(1.18rem,min(8vw,5.2dvh),2.8rem);
-  font-weight:900;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  min-height:clamp(34px,5dvh,42px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:8px;
   flex-shrink:0;
 }
-#ex:empty{display:none}
-#excue{
-  width:100%;
-  max-width:min(92vw,560px);
-  font-size:clamp(.72rem,min(3.4vw,1.9dvh),.94rem);
-  font-weight:600;
-  line-height:1.22;
-  opacity:.84;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  flex-shrink:0;
-}
-#excue:empty{display:none}
-:root[data-cues="0"] #excue{display:none !important}
-:root[data-cues="0"] .run-head{
-  min-height:clamp(60px,11.5dvh,102px);
-  max-height:clamp(70px,13.5dvh,114px);
+.run-mode{
+  grid-column:1;
+  justify-self:start;
+  min-width:0;max-width:100%;
+  font-size:clamp(.72rem,min(3.2vw,1.75dvh),.86rem);
+  font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-align:left;
 }
 #lab{
+  grid-column:2;
+  justify-self:center;
   display:inline-flex;align-items:center;justify-content:center;
-  height:clamp(22px,3.4dvh,28px);
-  min-height:clamp(22px,3.4dvh,28px);
-  max-height:clamp(22px,3.4dvh,28px);
+  height:clamp(24px,3.6dvh,30px);
+  min-height:clamp(24px,3.6dvh,30px);
+  max-height:clamp(24px,3.6dvh,30px);
   padding:0 13px;
   border-radius:999px;
   background:rgba(0,0,0,.24);
   border:1px solid rgba(255,255,255,.22);
-  font-size:clamp(.68rem,min(3.2vw,1.8dvh),.84rem);
+  font-size:clamp(.68rem,min(3.1vw,1.75dvh),.82rem);
   font-weight:800;
-  letter-spacing:.14em;
+  letter-spacing:.13em;
   line-height:1;
   white-space:nowrap;
   max-width:100%;
@@ -1750,9 +1869,106 @@ button.wdel svg{width:16px;height:16px}
   text-overflow:ellipsis;
   flex-shrink:0;
 }
+.run-qacts{
+  grid-column:3;
+  justify-self:end;
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+}
+.run-qbtn{
+  width:34px;height:34px;
+  border-radius:11px;border:1px solid color-mix(in srgb,currentColor 24%,transparent);
+  background:color-mix(in srgb,currentColor 14%,transparent);
+  color:currentColor;
+  display:grid;place-items:center;
+  padding:0;flex-shrink:0;
+  transition:transform .12s,background .15s,border-color .15s;
+}
+.run-qbtn:active{transform:scale(.92)}
+.run-qbtn svg{width:17px;height:17px}
+.run-qbtn.is-off{opacity:.58}
+[data-layout=ring] .run-qbtn,
+[data-layout=bar] .run-qbtn{
+  background:rgba(15,18,26,.46);
+  border-color:rgba(255,255,255,.16);
+  color:#f4f5f8;
+}
+[data-layout=minimal] .run-qbtn,
+[data-layout=compact] .run-qbtn{
+  background:var(--surface-elevated);
+  border-color:var(--border);
+  color:var(--fg);
+}
+
+.run-ex-card{
+  width:100%;max-width:720px;
+  min-height:clamp(70px,11.5dvh,96px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:5px;
+  padding:4px 8px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  text-align:center;
+  color:#ffffff;
+  flex-shrink:0;
+}
+.run-ex-card[hidden]{display:none !important}
+.run-ex-card.is-empty{visibility:hidden;pointer-events:none}
+.run-ex-line{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;
+  max-width:100%;min-width:0;
+}
+.run-ex-ico{
+  width:clamp(22px,4.2dvh,30px);
+  height:clamp(22px,4.2dvh,30px);
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  color:#ffffff;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.run-ex-ico svg{width:100%;height:100%;display:block}
+#ex{
+  min-width:0;width:auto;max-width:100%;flex:0 1 auto;
+  height:clamp(24px,4.2dvh,36px);
+  min-height:clamp(24px,4.2dvh,36px);
+  max-height:clamp(24px,4.2dvh,36px);
+  line-height:clamp(24px,4.2dvh,36px);
+  font-size:clamp(1.06rem,min(5.2vw,3.3dvh),1.7rem);
+  font-weight:900;
+  color:#ffffff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#ex:empty{display:none}
+#excue{
+  width:100%;max-width:min(92vw,480px);
+  min-height:calc(2 * 1.32em);
+  font-size:clamp(.76rem,min(3.4vw,1.9dvh),.92rem);
+  font-weight:500;
+  line-height:1.32;
+  color:rgba(255,255,255,.72);
+  text-wrap:balance;
+  overflow-wrap:break-word;
+  flex-shrink:0;
+}
+:root[data-cues="0"] #excue{display:none !important}
+:root[data-theme="light"] :is([data-layout=minimal],[data-layout=compact]) .run-ex-card,
+:root[data-theme="light"] :is([data-layout=minimal],[data-layout=compact]) .run-ex-ico,
+:root[data-theme="light"] :is([data-layout=minimal],[data-layout=compact]) #ex{
+  color:var(--fg);
+}
+:root[data-theme="light"] :is([data-layout=minimal],[data-layout=compact]) #excue{
+  color:var(--mut);
+}
 #tw{
   display:grid;place-items:center;
   width:100%;
+  margin-top:clamp(6px,2.2dvh,22px);
   height:clamp(124px,min(72vw,34dvh,66vmin),320px);
   min-height:clamp(124px,min(72vw,34dvh,66vmin),320px);
   max-height:clamp(124px,min(72vw,34dvh,66vmin),320px);
@@ -1772,9 +1988,10 @@ button.wdel svg{width:16px;height:16px}
 
 .run-meta{
   width:100%;max-width:720px;
-  height:clamp(84px,14.5dvh,130px);
-  min-height:clamp(84px,14.5dvh,130px);
-  max-height:clamp(84px,14.5dvh,130px);
+  margin-top:clamp(2px,1dvh,10px);
+  height:clamp(74px,12.5dvh,114px);
+  min-height:clamp(74px,12.5dvh,114px);
+  max-height:clamp(74px,12.5dvh,114px);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   gap:2px;
   flex-shrink:0;
@@ -1782,18 +1999,18 @@ button.wdel svg{width:16px;height:16px}
 }
 #info{
   width:100%;
-  height:clamp(22px,3.6dvh,32px);
-  min-height:clamp(22px,3.6dvh,32px);
-  max-height:clamp(22px,3.6dvh,32px);
-  line-height:clamp(22px,3.6dvh,32px);
-  font-size:clamp(.88rem,min(4.4vw,2.8dvh),1.35rem);
+  height:clamp(20px,3.2dvh,28px);
+  min-height:clamp(20px,3.2dvh,28px);
+  max-height:clamp(20px,3.2dvh,28px);
+  line-height:clamp(20px,3.2dvh,28px);
+  font-size:clamp(.84rem,min(4.1vw,2.5dvh),1.22rem);
   font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   flex-shrink:0;
 }
 #run.done .run-meta{
   height:auto;
-  min-height:clamp(84px,14.5dvh,130px);
+  min-height:clamp(74px,12.5dvh,114px);
   max-height:none;
   overflow:visible;
 }
@@ -1828,33 +2045,33 @@ button.wdel svg{width:16px;height:16px}
 #run.done #nx:empty,#run.done #tot:empty{display:none}
 #nx{
   width:100%;
-  height:clamp(28px,5dvh,44px);
-  min-height:clamp(28px,5dvh,44px);
-  max-height:clamp(28px,5dvh,44px);
-  line-height:clamp(28px,5dvh,44px);
-  font-size:clamp(.88rem,min(4.4vw,2.8dvh),1.35rem);
+  height:clamp(24px,4.2dvh,36px);
+  min-height:clamp(24px,4.2dvh,36px);
+  max-height:clamp(24px,4.2dvh,36px);
+  line-height:clamp(24px,4.2dvh,36px);
+  font-size:clamp(.84rem,min(4.1vw,2.5dvh),1.24rem);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   opacity:.92;
   flex-shrink:0;
 }
-#nx.em{font-size:clamp(1rem,min(5.8vw,3.8dvh),1.85rem);font-weight:900}
+#nx.em{font-size:clamp(.95rem,min(5vw,3.2dvh),1.55rem);font-weight:900}
 #tot{
   width:100%;
-  height:clamp(18px,3dvh,26px);
-  min-height:clamp(18px,3dvh,26px);
-  max-height:clamp(18px,3dvh,26px);
-  line-height:clamp(18px,3dvh,26px);
-  font-size:clamp(.78rem,min(3.4vw,2.1dvh),1.05rem);
+  height:clamp(18px,2.8dvh,24px);
+  min-height:clamp(18px,2.8dvh,24px);
+  max-height:clamp(18px,2.8dvh,24px);
+  line-height:clamp(18px,2.8dvh,24px);
+  font-size:clamp(.76rem,min(3.3vw,2dvh),1rem);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   opacity:.82;
   flex-shrink:0;
 }
 .session-track{
   position:relative;
-  width:min(86%,380px);
+  width:min(88%,400px);
   height:10px;
   display:flex;align-items:center;
-  margin:0 auto clamp(3px,.6dvh,6px);
+  margin:0 auto clamp(3px,.5dvh,6px);
   flex-shrink:0;
 }
 #bar{
@@ -1885,6 +2102,8 @@ button.wdel svg{width:16px;height:16px}
   background:#ffffff;color:#111111;
   flex-shrink:0;
 }
+#plus:not([hidden]),
+#plus[hidden] + .ctl{margin-top:auto}
 .ctl{display:flex;gap:8px;width:100%;max-width:720px;flex-shrink:0}
 .ctl button{
   flex:1;padding:clamp(11px,1.9dvh,15px) 4px;
@@ -1919,11 +2138,29 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=minimal] #plus{background:var(--fg);color:var(--bg)}
 
 [data-layout=ring] #run:is(.prep,.work,.rest,.done){
-  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--pc) 15%,#0b0d14),#07080d 72%);
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--pc) 15%,var(--bg)),#07080d 74%);
   color:#f4f5f8;
 }
+:root[data-theme="obsidian-violet"] [data-layout=ring] #run.work,
+:root[data-theme="original-purple"] [data-layout=ring] #run.work,
+:root[data-theme="carbon"] [data-layout=ring] #run.work,
+:root[data-theme="ice"] [data-layout=ring] #run.work,
+:root[data-theme="amber"] [data-layout=ring] #run.work,
+:root[data-theme="acid"] [data-layout=ring] #run.work{
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 18%,var(--bg)),var(--bg) 74%);
+  --pc:var(--accent);
+  --pglow:var(--accent-soft);
+}
+:root[data-theme="carbon"] [data-layout=ring] #run.work{
+  background-image:
+    radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 74%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px);
+}
 [data-layout=ring] #run{--ringc:var(--pc,#22C55E)}
-[data-layout=ring] #rf{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--pc,#22C55E) 42%,transparent))}
+[data-layout=ring] #rf{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ringc,#22C55E) 46%,transparent))}
+:root:is([data-theme="obsidian-violet"],[data-theme="original-purple"],[data-theme="carbon"],[data-theme="ice"],[data-theme="amber"],[data-theme="acid"]) [data-layout=ring] #run.work #rf{
+  filter:drop-shadow(0 0 14px var(--ring-glow));
+}
 [data-layout=ring] #lab{background:var(--pglow,color-mix(in srgb,var(--pc) 15%,transparent));border:1px solid color-mix(in srgb,var(--pc) 34%,transparent);color:var(--ringc)}
 [data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:clamp(160px,min(72vw,35dvh,66vmin),340px);height:clamp(160px,min(72vw,35dvh,66vmin),340px);min-height:clamp(160px,min(72vw,35dvh,66vmin),340px);max-height:clamp(160px,min(72vw,35dvh,66vmin),340px);aspect-ratio:1}
 [data-layout=ring] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -1940,14 +2177,19 @@ button.wdel svg{width:16px;height:16px}
 
 /* Balken + Zahl */
 [data-layout=bar] #run:is(.prep,.work,.rest,.done){
-  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--pc) 13%,#0b0d14),#07080d 72%);
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--pc) 13%,var(--bg)),#07080d 72%);
   color:#f4f5f8;
+}
+:root:is([data-theme="obsidian-violet"],[data-theme="original-purple"],[data-theme="carbon"],[data-theme="ice"],[data-theme="amber"],[data-theme="acid"]) [data-layout=bar] #run.work{
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--accent) 16%,var(--bg)),var(--bg) 74%);
+  --pc:var(--accent);
+  --pglow:var(--accent-soft);
 }
 [data-layout=bar] #lab{background:var(--pglow,color-mix(in srgb,var(--pc) 15%,transparent));border:1px solid color-mix(in srgb,var(--pc) 34%,transparent);color:var(--pc)}
 [data-layout=bar] #tw{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(12px,2.4dvh,20px);
-  height:auto;min-height:clamp(120px,26dvh,220px);max-height:clamp(168px,33dvh,260px);
+  height:clamp(136px,27dvh,230px);min-height:clamp(136px,27dvh,230px);max-height:clamp(136px,27dvh,230px);
 }
 [data-layout=bar] #time{font-size:clamp(3.3rem,min(26vw,21dvh),9.4rem);line-height:.95}
 [data-layout=bar] #pbar-wrap{
@@ -1976,11 +2218,6 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=compact] #run:is(.prep,.work,.rest,.done){
   background:radial-gradient(100% 45% at 50% 0%,color-mix(in srgb,var(--pc) 15%,var(--bg)),var(--bg) 62%);
   color:var(--fg);
-}
-[data-layout=compact] .run-head{
-  min-height:clamp(42px,8dvh,74px);
-  max-height:clamp(74px,13dvh,104px);
-  justify-content:center;
 }
 [data-layout=compact] #lab{display:none}
 [data-layout=compact] #run.done #lab{display:inline-flex;background:color-mix(in srgb,var(--pc) 16%,transparent);border-color:color-mix(in srgb,var(--pc) 36%,transparent);color:var(--pc)}
@@ -2030,7 +2267,7 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=compact] #run.done #tw{grid-template-columns:1fr}
 [data-layout=compact] #run.done #cg-tile{display:none}
 [data-layout=compact] .run-meta{
-  height:auto;min-height:clamp(58px,10.5dvh,94px);max-height:none;gap:4px;
+  height:auto;min-height:clamp(54px,9.5dvh,88px);max-height:none;gap:4px;
 }
 [data-layout=compact] .session-track{width:100%;margin:2px auto 4px}
 [data-layout=compact] #info{display:none}
@@ -2040,53 +2277,200 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=compact] .ctl button{background:var(--card);color:var(--fg);border:0}
 [data-layout=compact] #plus{background:var(--fg);color:var(--bg)}
 
+/* Schnell-Einstellungen Sheet direkt im Timer (#run-qsheet) */
+#run-qsheet{
+  position:absolute;inset:0;z-index:20;
+  background:rgba(6,8,12,.74);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:12px calc(12px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));
+}
+#run-qsheet[hidden]{display:none !important}
+#run-qsheet,#run-qsheet *{touch-action:manipulation}
+.run-qbox{
+  width:100%;max-width:460px;max-height:82dvh;overflow-y:auto;
+  background:var(--surface);color:var(--fg);
+  border:1px solid var(--border-strong);border-radius:20px;
+  padding:14px 16px 16px;text-align:left;
+  box-shadow:0 20px 50px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;gap:12px;
+}
+.run-qhd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.run-qhd b{font-size:1rem;font-weight:800}
+.run-qtogs{display:flex;flex-direction:column;gap:8px}
+.run-qrow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:13px;background:var(--surface-elevated);
+}
+.run-qrow span{font-size:.88rem;font-weight:700}
+.run-qsec-lbl{
+  display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mut);margin-bottom:6px;
+}
+.run-qpills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.run-qpills.c5{display:flex;flex-wrap:wrap;gap:6px}
+.run-qpills.c5 .run-qpill{flex:1 1 calc(33.333% - 6px);min-width:84px}
+.run-qpill{
+  padding:8px 6px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface-elevated);
+  color:var(--fg);font-size:.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.run-qpill.on{
+  border-color:var(--cta-acc,var(--accent));
+  background:var(--cta-soft,var(--accent-soft));
+  color:var(--fg);
+}
+.run-qdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* Theme-Preset Karten & entschlackte Akzentfarbe */
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.theme-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;
+  padding:12px;border-radius:15px;
+  border:1.5px solid var(--border);
+  background:var(--card);color:var(--fg);text-align:left;
+  transition:border-color .16s,transform .12s,box-shadow .16s;
+}
+.theme-card:active{transform:scale(.98)}
+.theme-card.on{
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent),0 8px 20px var(--ring-glow);
+}
+.theme-sw{
+  width:100%;height:34px;border-radius:10px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 10px;
+  border:1px solid var(--border);
+}
+.theme-sw i{width:14px;height:14px;border-radius:50%;display:block}
+.theme-card.is-custom .theme-sw-mix{
+  width:16px;height:16px;border-radius:50%;display:block;
+  background:conic-gradient(#9B7BFF,#38bdf8,#a3e635,#f59e0b,#ef4444,#9B7BFF);
+  border:1.5px solid rgba(255,255,255,.35);
+}
+.theme-hd{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.theme-pill{
+  margin-left:auto;padding:2px 7px;border-radius:999px;flex-shrink:0;
+  background:var(--accent-soft);color:var(--accent);
+  font-size:.64rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+}
+.theme-card b{display:block;font-size:.86rem;font-weight:800;line-height:1.18}
+.theme-card small{display:block;font-size:.71rem;color:var(--mut);line-height:1.25;margin-top:2px}
+.theme-sec-lbl{
+  display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mut);margin:4px 2px 8px;
+}
+
+.acc-modes{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.acc-mode{
+  display:flex;align-items:center;gap:12px;width:100%;
+  padding:13px 14px;border-radius:15px;
+  border:1.5px solid var(--border);background:var(--card);color:var(--fg);text-align:left;
+  transition:border-color .15s,background .15s;
+}
+.acc-mode.on{
+  border-color:var(--cta-acc,var(--accent));
+  background:color-mix(in srgb,var(--cta-acc,var(--accent)) 11%,var(--card));
+}
+.acc-mode-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.22)}
+.acc-mode-txt{min-width:0;flex:1}
+.acc-mode-txt b{display:block;font-size:.94rem;font-weight:800}
+.acc-mode-txt small{display:block;font-size:.76rem;color:var(--mut);line-height:1.3;margin-top:2px}
+.acc-custom-card{
+  padding:12px 14px;border-radius:15px;background:var(--card);margin-bottom:10px;
+  border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));
+  display:flex;flex-direction:column;gap:12px;
+}
+.acc-custom-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.acc-custom-head b{font-size:.84rem;font-weight:800;color:var(--fg)}
+.acc-custom-head small{font-size:.72rem;color:var(--mut)}
+.acc-swatches{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.acc-swatches button{
+  width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.16);
+  transition:transform .12s,box-shadow .15s;
+}
+.acc-swatches button.on{transform:scale(1.08);box-shadow:0 0 0 2px var(--bg),0 0 0 4px #fff}
+
+/* Eigener Akzent: konsequente Vererbung über CSS-Tokens + Ring, CTA & Badges (Status-/Warnfarben bleiben unberührt) */
+:root[data-custom-acc="1"] #rp{fill:var(--cta-acc)}
+:root[data-custom-acc="1"] [data-layout=ring] #run.work{--ringc:var(--cta-acc);--pglow:var(--cta-soft)}
+:root[data-custom-acc="1"] [data-layout=ring] #run.work #rf{stroke:var(--cta-acc);filter:drop-shadow(0 0 14px var(--cta-glow))}
+:root[data-custom-acc="1"] [data-layout=bar] #run.work #pbar-fill{background:var(--cta-acc);box-shadow:0 0 12px var(--cta-glow)}
+:root[data-custom-acc="1"] :is(button.big,#go.big){
+  background:var(--cta-acc) !important;
+  background-image:linear-gradient(135deg,color-mix(in srgb,var(--cta-acc) 82%,#ffffff),var(--cta-acc) 50%,color-mix(in srgb,var(--cta-acc) 72%,#000000)) !important;
+  color:var(--cta-on) !important;
+  box-shadow:0 8px 28px var(--cta-glow);
+}
+:root[data-custom-acc="1"] :is(.gen-go,.sbtn,.tabs button.on,.stabs button.on){
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cta-acc) 85%,#fff),var(--cta-acc) 55%,color-mix(in srgb,var(--cta-acc) 75%,#000));
+  color:var(--cta-on);
+  box-shadow:0 4px 14px var(--cta-glow);
+}
+:root[data-custom-acc="1"] :is(.tg.on,.add-pill i,.ex-num){
+  background:var(--cta-acc);color:var(--cta-on);
+}
+:root[data-custom-acc="1"] #nav button.on{background:var(--accent-soft)}
+:root[data-custom-acc="1"] #nav button.on svg{color:var(--cta-acc)}
+:root[data-custom-acc="1"] #nav button::after{background:var(--cta-acc);box-shadow:0 0 12px var(--cta-glow)}
+:root[data-custom-acc="1"] :is(.sum-xp-pill,.wk-xp,.hist-xp,.lic-pill.pro,.gam-rank-badge){
+  background:var(--cta-soft);
+  border-color:color-mix(in srgb,var(--cta-acc) 40%,transparent);
+  color:var(--cta-acc);
+}
+:root[data-custom-acc="1"] .sum-xp-pill{box-shadow:0 0 14px var(--cta-glow)}
+:root[data-custom-acc="1"] .pro-badge{border-color:color-mix(in srgb,var(--cta-acc) 55%,rgba(226,232,240,.38))}
+
 @media (orientation:landscape) and (max-height:520px){
   #run:not([hidden]){
     display:grid;
     grid-template-columns:minmax(168px,.92fr) minmax(0,1.18fr);
-    grid-template-rows:auto minmax(0,1fr) auto auto;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;
     grid-template-areas:
-      "timer head"
+      "timer topbar"
+      "timer excard"
       "timer meta"
       "timer plus"
       "timer ctl";
     align-items:center;
     justify-items:center;
     column-gap:clamp(14px,3.2vw,28px);
-    row-gap:clamp(4px,1.2dvh,10px);
+    row-gap:clamp(4px,1dvh,8px);
     padding:calc(clamp(8px,2dvh,14px) + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(clamp(10px,2.2dvh,14px) + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px));
   }
   [data-layout=minimal] #run:not([hidden]):is(.prep,.work,.rest,.done){
     padding-top:calc(clamp(16px,3.2dvh,24px) + env(safe-area-inset-top,0px));
   }
-  #run .run-head{
-    grid-area:head;
-    width:100%;height:auto;min-height:0;max-height:none;
-    align-self:end;
-    justify-content:flex-end;
-  }
-  :root[data-cues="0"] #run .run-head{min-height:0;max-height:none}
+  #run .run-topbar{grid-area:topbar;align-self:start}
+  #run .run-ex-card{grid-area:excard;min-height:clamp(46px,12dvh,64px);padding:0 4px}
+  #run .run-ex-ico{width:24px;height:24px}
   #run #lab{height:22px;min-height:22px;max-height:22px;font-size:.7rem}
   #run #ex{
-    height:auto;min-height:clamp(26px,8dvh,38px);max-height:none;
-    line-height:1.15;font-size:clamp(1.1rem,min(4.4vw,8dvh),2rem);
+    height:auto;min-height:clamp(22px,6dvh,30px);max-height:none;
+    line-height:1.15;font-size:clamp(.96rem,min(3.8vw,6.4dvh),1.45rem);
   }
-  #run #excue{font-size:clamp(.7rem,min(2.2vw,3.4dvh),.84rem)}
+  #run #excue{min-height:calc(2 * 1.25em);line-height:1.25;font-size:clamp(.7rem,min(2.1vw,3.3dvh),.84rem)}
   #run #tw,
   [data-layout=ring] #run #tw,
   [data-layout=combo] #run #tw{
     grid-area:timer;
+    margin-top:0;
     width:clamp(148px,min(42vw,66dvh),280px);
     height:clamp(148px,min(42vw,66dvh),280px);
     min-height:0;max-height:none;
   }
   [data-layout=bar] #run #tw{
     grid-area:timer;
+    margin-top:0;
     width:min(100%,340px);height:auto;min-height:0;max-height:none;gap:10px;
   }
   [data-layout=bar] #run #pbar-wrap{width:min(100%,300px)}
   [data-layout=compact] #run #tw{
     grid-area:timer;
+    margin-top:0;
     width:100%;height:auto;min-height:0;max-height:none;
     grid-template-columns:1fr;gap:8px;
   }
@@ -2100,23 +2484,27 @@ button.wdel svg{width:16px;height:16px}
   [data-layout=compact] #run #cg-tile{padding:8px 12px;gap:2px}
   #run .run-meta{
     grid-area:meta;
+    margin-top:0;
     width:100%;height:auto;min-height:0;max-height:none;
     justify-content:center;
     align-self:center;
   }
   #run .session-track{width:min(94%,360px);margin-bottom:4px}
-  #run #info{height:auto;min-height:20px;max-height:none;line-height:1.25;font-size:clamp(.84rem,min(2.8vw,4.5dvh),1.15rem)}
-  #run #nx{height:auto;min-height:22px;max-height:none;line-height:1.25;font-size:clamp(.82rem,min(2.7vw,4.4dvh),1.12rem)}
-  #run #nx.em{font-size:clamp(.92rem,min(3.1vw,5.2dvh),1.32rem)}
-  #run #tot{height:auto;min-height:18px;max-height:none;line-height:1.2;font-size:clamp(.74rem,min(2.3vw,3.6dvh),.96rem)}
+  #run #info{height:auto;min-height:18px;max-height:none;line-height:1.22;font-size:clamp(.8rem,min(2.6vw,4.2dvh),1.08rem)}
+  #run #nx{height:auto;min-height:20px;max-height:none;line-height:1.22;font-size:clamp(.8rem,min(2.6vw,4.2dvh),1.08rem)}
+  #run #nx.em{font-size:clamp(.9rem,min(3vw,4.8dvh),1.26rem)}
+  #run #tot{height:auto;min-height:18px;max-height:none;line-height:1.2;font-size:clamp(.72rem,min(2.2vw,3.4dvh),.92rem)}
   #run #bar{height:4px;min-height:4px;max-height:4px}
   #run #plus{
     grid-area:plus;
+    margin-top:0;
     padding:clamp(8px,2.4dvh,12px);
     font-size:clamp(.95rem,min(3.2vw,4.6dvh),1.25rem);
   }
-  #run .ctl{
+  #run .ctl,
+  #run #plus[hidden] + .ctl{
     grid-area:ctl;
+    margin-top:0;
     align-self:end;
   }
   #run .ctl button{padding:clamp(9px,2.5dvh,12px) 4px;font-size:clamp(.82rem,min(2.6vw,4dvh),1.05rem)}
@@ -2162,9 +2550,9 @@ button.wdel svg{width:16px;height:16px}
 }
 .stabs button svg{width:20px;height:20px}
 .stabs button.on{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 75%,#000));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 75%,#000));
   color:var(--on);
-  box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 40%,transparent);
 }
 .srow{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -4985,7 +5373,16 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 <div id="toast"></div>
 
 <div id="run" hidden>
-  <div class="run-head"><div id="ex"></div><div id="excue"></div><div id="lab"></div></div>
+  <div class="run-topbar">
+    <div id="run-mode" class="run-mode"></div>
+    <div id="lab"></div>
+    <div class="run-qacts">
+      <button type="button" id="run-qaudio" class="run-qbtn" aria-label="Signaltöne umschalten"></button>
+      <button type="button" id="run-qset" class="run-qbtn" aria-label="Schnell-Einstellungen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="14" y2="7"/><line x1="18" y1="7" x2="20" y2="7"/><circle cx="16" cy="7" r="2"/><line x1="4" y1="17" x2="6" y2="17"/><line x1="10" y1="17" x2="20" y2="17"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </div>
   <div id="tw">
     <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
       <path id="rp" d=""/>
@@ -5003,6 +5400,13 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <div id="cg-sub"></div>
     </div>
   </div>
+  <div id="run-ex-card" class="run-ex-card" hidden>
+    <div class="run-ex-line">
+      <div id="ex-ico" class="run-ex-ico" aria-hidden="true"></div>
+      <div id="ex"></div>
+    </div>
+    <div id="excue"></div>
+  </div>
   <div class="run-meta">
     <div class="session-track" id="session-track">
       <div id="bar"><i></i></div>
@@ -5018,6 +5422,9 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
     <button id="skip">SKIP</button>
     <button id="mute" aria-label="Stimme"></button>
     <button id="stop">STOPP</button>
+  </div>
+  <div id="run-qsheet" hidden role="dialog" aria-modal="true" aria-label="Timer-Schnelleinstellungen">
+    <div class="run-qbox" id="run-qbox"></div>
   </div>
 </div>
 
@@ -5083,7 +5490,7 @@ const FINAL_SND_KEY='emom_final_sound';
 const DEF=()=>({
   font:'grotesk',vol:1,signalVol:1,tick:false,snd:'orig',startSnd:'classic',finalSnd:'tada_modern',layout:'ring',voiceName:'',rate:1.05,
   phaseSplit:false,roundRestCue:true,roundCountCue:false,cdLevel:0.6,
-  theme:'dark',acc:'#8b5cf6',num:'bold',intro:true,showCues:true,showPacingSector:true,wakelock:true,
+  theme:'obsidian-violet',acc:'',num:'bold',intro:true,showCues:true,showPacingSector:true,wakelock:true,
   pc:{work:'#22C55E',rest:'#F43F5E',prep:'#F59E0B'},
   mode:'emom',prep:10,voice:false,beep:true,
   ex:['Squats','Liegestütze','Klimmzüge','Dips'],
@@ -5136,10 +5543,28 @@ try{
       }
       try{localStorage.setItem('cal-v095-pacingsector','1');}catch(e){}
     }
+    if(!localStorage.getItem('cal-v096-theme-default')){
+      if(!s.theme||s.theme==='dark'){
+        cfg.theme='obsidian-violet';
+        upg=true;
+      }
+      if(!s.acc||String(s.acc).trim().toLowerCase()==='#8b5cf6'){
+        cfg.acc='';
+        upg=true;
+      }
+      try{localStorage.setItem('cal-v096-theme-default','1');}catch(e){}
+    }
+    if(!localStorage.getItem('cal-v097-obsidian-theme')){
+      if(!s.theme||s.theme==='dark'||s.theme==='original-purple'){
+        cfg.theme='obsidian-violet';
+        upg=true;
+      }
+      try{localStorage.setItem('cal-v097-obsidian-theme','1');}catch(e){}
+    }
     cfg.phaseSplit=typeof cfg.phaseSplit==='boolean'?cfg.phaseSplit:false;
     if(upg)try{localStorage.setItem('cal-timer2',JSON.stringify(cfg));}catch(e){}
   }else{
-    try{localStorage.setItem('cal-v0113-ui','1');localStorage.setItem('cal-v092-emom','1');localStorage.setItem('cal-v094-phasesplit','1');localStorage.setItem('cal-v095-pacingsector','1');}catch(e){}
+    try{localStorage.setItem('cal-v0113-ui','1');localStorage.setItem('cal-v092-emom','1');localStorage.setItem('cal-v094-phasesplit','1');localStorage.setItem('cal-v095-pacingsector','1');localStorage.setItem('cal-v096-theme-default','1');localStorage.setItem('cal-v097-obsidian-theme','1');}catch(e){}
   }
 }catch(e){}
 if(VOICE_DISABLED)cfg.voice=false;
@@ -5204,9 +5629,9 @@ const names=()=>cfg.ex.map(s=>s.trim()).filter(Boolean);
 
 /* Homescreen Icon Generator (512x512 Canvas) */
 let _infoIconUrl='';
-function makeAppIconDataUrl(accent='#8b5cf6'){
+function makeAppIconDataUrl(accent='#9B7BFF'){
   try{
-    const acc=/^#[0-9a-f]{6}$/i.test(accent)?accent:'#8b5cf6';
+    const acc=/^#[0-9a-f]{6}$/i.test(accent)?accent:'#9B7BFF';
     const r0=parseInt(acc.slice(1,3),16),g0=parseInt(acc.slice(3,5),16),b0=parseInt(acc.slice(5,7),16);
     const rgba=a=>`rgba(${r0},${g0},${b0},${a})`;
     const S=512,SC=3.60,CX=70,CY=70;
@@ -5382,12 +5807,13 @@ function makeAppIconDataUrl(accent='#8b5cf6'){
   }catch(e){return '';}
 }
 function getInfoIconUrl(){
-  if(!_infoIconUrl)_infoIconUrl=makeAppIconDataUrl('#8b5cf6');
+  if(!_infoIconUrl)_infoIconUrl=makeAppIconDataUrl('#9B7BFF');
   return _infoIconUrl;
 }
 function makeAppIcon(){
   try{
-    const url=makeAppIconDataUrl(cfg.acc||'#8b5cf6');
+    const accHex=(typeof getEffectiveAccentHex==='function'?getEffectiveAccentHex():(cfg.acc||'#9B7BFF'));
+    const url=makeAppIconDataUrl(accHex);
     if(!url)return;
     const a=$('#apple-icon'),f=$('#fav-icon');
     if(a)a.href=url;
@@ -5692,6 +6118,9 @@ function exIcon(name){
   if(/kettlebell.*(ruder|row)|kb.*row/.test(n)){
     return s+'<line x1="2" y1="21" x2="22" y2="21" stroke-opacity=".35"/><circle cx="17" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><path d="M15 9.2L9.5 12.2L8.2 21M9.5 12.2L12.5 21M14.2 9.8L14.2 13.8"/><path d="M12.8 14.5a1.4 1.4 0 0 1 2.8 0"/><circle cx="14.2" cy="16.8" r="2.1"/></svg>';
   }
+  if(/kettlebell.*(clean|press)|kb.*(clean|press)/.test(n)){
+    return s+'<line x1="4" y1="21" x2="20" y2="21" stroke-opacity=".35"/><circle cx="11" cy="7.8" r="1.7" fill="currentColor" stroke="none"/><path d="M11 10.4V15.4L9.2 20.5M11 15.4L12.8 20.5M11 11.4L7.5 13.4M11 11.4L15.4 8.2V5.4"/><path d="M14.1 5.4a1.4 1.4 0 0 1 2.8 0"/><circle cx="15.5" cy="3.6" r="1.7"/></svg>';
+  }
   if(/kettlebell|swing|snatch|turkish/.test(n)){
     return s+'<line x1="2.5" y1="20.5" x2="21.5" y2="20.5" stroke-opacity=".35"/><circle cx="13" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><path d="M11.5 8.2L7 13.5L9.5 16.8L8.5 20M11.5 8.5L16.5 10.8"/><path d="M16.5 10.8a1.6 1.6 0 0 1 3.2 0"/><circle cx="18.1" cy="13.5" r="2.3"/></svg>';
   }
@@ -5727,50 +6156,83 @@ const ICONS=Object.freeze({
   bolt:APP_SYMBOL_SVGS.bolt
 });
 
-/* Kuratierte Calisthenics-Übungsbibliothek (erweiterbar) & Generator */
+/* Kuratierte Übungsbibliothek (Bodyweight, Stange, Kettlebell, Kurzhantel) & Generator */
 const EX_DB=[
-  {id:'wall_pushups',name:'Wand-Liegestütze',pattern:'push',eq:'wall',lvl:1,cue:'Hände schulterbreit an der Wand, Rumpf fest anspannen',easier:null,harder:'knee_pushups'},
-  {id:'knee_pushups',name:'Knie-Liegestütze',pattern:'push',eq:'none',lvl:1,cue:'Gerade Linie von Knie bis Schulter, Brust kontrolliert senken',easier:'wall_pushups',harder:'pushups'},
-  {id:'pushups',name:'Liegestütze',pattern:'push',eq:'none',lvl:2,cue:'Körper wie ein Brett, Ellbogen 45° nach hinten führen',easier:'knee_pushups',harder:'diamond_pushups'},
-  {id:'diamond_pushups',name:'Diamant-Liegestütze',pattern:'push',eq:'none',lvl:3,cue:'Daumen und Zeigefinger bilden ein Dreieck unter der Brust',easier:'pushups',harder:'archer_pushups'},
-  {id:'archer_pushups',name:'Archer Push-ups',pattern:'push',eq:'none',lvl:4,cue:'Einen Arm gestreckt zur Seite führen, tief zur Arbeitshand',easier:'diamond_pushups',harder:null},
-  {id:'bench_dips',name:'Bank-Dips',pattern:'push',eq:'none',lvl:1,cue:'Schultern weg von den Ohren, sauber bis 90° beugen',easier:null,harder:'dips'},
-  {id:'dips',name:'Dips',pattern:'push',eq:'bar',lvl:3,cue:'Schultern tief drücken, Ellbogen eng nach hinten führen',easier:'bench_dips',harder:'pike_pushups'},
-  {id:'pike_pushups',name:'Pike Push-ups',pattern:'push',eq:'none',lvl:3,cue:'Hüfte hoch im umgekehrten V, Kopf kontrolliert vor die Hände',easier:'dips',harder:'wall_handstand_hold'},
-  {id:'wall_handstand_hold',name:'Wall Handstand Hold',pattern:'push',eq:'wall',lvl:4,cue:'Schultern aktiv herausdrücken, Bauch und Gesäß fest anspannen',easier:'pike_pushups',harder:'handstand_pushups'},
-  {id:'handstand_pushups',name:'Handstand-Liegestütze (HSPU)',pattern:'push',eq:'wall',lvl:4,cue:'Kontrolliert bis kurz über den Boden absenken, über Kopf hochdrücken',easier:'wall_handstand_hold',harder:null},
+  {id:'wall_pushups',name:'Wand-Liegestütze',pattern:'push',eq:'wall',equip:['bodyweight'],lvl:1,cue:'Hände schulterbreit an der Wand, Rumpf fest anspannen',easier:null,harder:'knee_pushups'},
+  {id:'knee_pushups',name:'Knie-Liegestütze',pattern:'push',eq:'none',equip:['bodyweight'],lvl:1,cue:'Gerade Linie von Knie bis Schulter, Brust kontrolliert senken',easier:'wall_pushups',harder:'pushups'},
+  {id:'pushups',name:'Liegestütze',pattern:'push',eq:'none',equip:['bodyweight'],lvl:2,cue:'Körper wie ein Brett, Ellbogen 45° nach hinten führen',easier:'knee_pushups',harder:'diamond_pushups'},
+  {id:'diamond_pushups',name:'Diamant-Liegestütze',pattern:'push',eq:'none',equip:['bodyweight'],lvl:3,cue:'Daumen und Zeigefinger bilden ein Dreieck unter der Brust',easier:'pushups',harder:'archer_pushups'},
+  {id:'archer_pushups',name:'Archer Push-ups',pattern:'push',eq:'none',equip:['bodyweight'],lvl:4,cue:'Einen Arm gestreckt zur Seite führen, tief zur Arbeitshand',easier:'diamond_pushups',harder:null},
+  {id:'bench_dips',name:'Bank-Dips',pattern:'push',eq:'none',equip:['bodyweight'],lvl:1,cue:'Schultern weg von den Ohren, sauber bis 90° beugen',easier:null,harder:'dips'},
+  {id:'dips',name:'Dips',pattern:'push',eq:'bar',equip:['bar'],lvl:3,cue:'Schultern tief drücken, Ellbogen eng nach hinten führen',easier:'bench_dips',harder:'pike_pushups'},
+  {id:'pike_pushups',name:'Pike Push-ups',pattern:'push',eq:'none',equip:['bodyweight'],lvl:3,cue:'Hüfte hoch im umgekehrten V, Kopf kontrolliert vor die Hände',easier:'dips',harder:'wall_handstand_hold'},
+  {id:'wall_handstand_hold',name:'Wall Handstand Hold',pattern:'push',eq:'wall',equip:['bodyweight'],lvl:4,cue:'Schultern aktiv herausdrücken, Bauch und Gesäß fest anspannen',easier:'pike_pushups',harder:'handstand_pushups'},
+  {id:'handstand_pushups',name:'Handstand-Liegestütze (HSPU)',pattern:'push',eq:'wall',equip:['bodyweight'],lvl:4,cue:'Kontrolliert bis kurz über den Boden absenken, über Kopf hochdrücken',easier:'wall_handstand_hold',harder:null},
 
-  {id:'superman_hold',name:'Superman Hold',pattern:'pull',eq:'none',lvl:1,cue:'Brust und Beine leicht anheben, Schulterblätter zusammenziehen',easier:null,harder:'australian_pullups'},
-  {id:'scapula_pulls',name:'Scapula Pull-ups',pattern:'pull',eq:'bar',lvl:1,cue:'Arme gestreckt lassen, Schulterblätter kraftvoll nach unten ziehen',easier:'superman_hold',harder:'australian_pullups'},
-  {id:'australian_pullups',name:'Australian Pull-ups',pattern:'pull',eq:'bar',lvl:2,cue:'Körper gestreckt halten, Brust aktiv zur Stange ziehen',easier:'scapula_pulls',harder:'negative_pullups'},
-  {id:'negative_pullups',name:'Negativ-Klimmzüge',pattern:'pull',eq:'bar',lvl:2,cue:'Oben kurz halten und 3–4 Sekunden kontrolliert ablassen',easier:'australian_pullups',harder:'chinups'},
-  {id:'chinups',name:'Chin-ups',pattern:'pull',eq:'bar',lvl:3,cue:'Untergriff schulterbreit, Kinn sauber über die Stange ziehen',easier:'negative_pullups',harder:'pullups'},
-  {id:'pullups',name:'Klimmzüge',pattern:'pull',eq:'bar',lvl:3,cue:'Kein Schwung, Brust Richtung Stange ziehen, Schultern tief',easier:'chinups',harder:'archer_pullups'},
-  {id:'archer_pullups',name:'Archer Pull-ups',pattern:'pull',eq:'bar',lvl:4,cue:'Zu einer Hand hochziehen, den anderen Arm weit strecken',easier:'pullups',harder:'tucked_front_lever'},
-  {id:'tucked_front_lever',name:'Tucked Front Lever',pattern:'pull',eq:'bar',lvl:4,cue:'Arme lang lassen, Rücken waagerecht unter der Stange halten',easier:'archer_pullups',harder:'muscle_ups'},
-  {id:'muscle_ups',name:'Muscle-ups',pattern:'pull',eq:'bar',lvl:4,cue:'Explosiv bis zur Hüfte ziehen und schnell über die Stange drücken',easier:'tucked_front_lever',harder:null},
+  {id:'superman_hold',name:'Superman Hold',pattern:'pull',eq:'none',equip:['bodyweight'],lvl:1,cue:'Brust und Beine leicht anheben, Schulterblätter zusammenziehen',easier:null,harder:'australian_pullups'},
+  {id:'scapula_pulls',name:'Scapula Pull-ups',pattern:'pull',eq:'bar',equip:['bar'],lvl:1,cue:'Arme gestreckt lassen, Schulterblätter kraftvoll nach unten ziehen',easier:'superman_hold',harder:'australian_pullups'},
+  {id:'australian_pullups',name:'Australian Pull-ups',pattern:'pull',eq:'bar',equip:['bar'],lvl:2,cue:'Körper gestreckt halten, Brust aktiv zur Stange ziehen',easier:'scapula_pulls',harder:'negative_pullups'},
+  {id:'negative_pullups',name:'Negativ-Klimmzüge',pattern:'pull',eq:'bar',equip:['bar'],lvl:2,cue:'Oben kurz halten und 3–4 Sekunden kontrolliert ablassen',easier:'australian_pullups',harder:'chinups'},
+  {id:'chinups',name:'Chin-ups',pattern:'pull',eq:'bar',equip:['bar'],lvl:3,cue:'Untergriff schulterbreit, Kinn sauber über die Stange ziehen',easier:'negative_pullups',harder:'pullups'},
+  {id:'pullups',name:'Klimmzüge',pattern:'pull',eq:'bar',equip:['bar'],lvl:3,cue:'Kein Schwung, Brust Richtung Stange ziehen, Schultern tief',easier:'chinups',harder:'archer_pullups'},
+  {id:'archer_pullups',name:'Archer Pull-ups',pattern:'pull',eq:'bar',equip:['bar'],lvl:4,cue:'Zu einer Hand hochziehen, den anderen Arm weit strecken',easier:'pullups',harder:'tucked_front_lever'},
+  {id:'tucked_front_lever',name:'Tucked Front Lever',pattern:'pull',eq:'bar',equip:['bar'],lvl:4,cue:'Arme lang lassen, Rücken waagerecht unter der Stange halten',easier:'archer_pullups',harder:'muscle_ups'},
+  {id:'muscle_ups',name:'Muscle-ups',pattern:'pull',eq:'bar',equip:['bar'],lvl:4,cue:'Explosiv bis zur Hüfte ziehen und schnell über die Stange drücken',easier:'tucked_front_lever',harder:null},
 
-  {id:'wall_sit',name:'Wall Sit',pattern:'legs',eq:'wall',lvl:1,cue:'Rücken flach an die Wand, Knie stabil im 90°-Winkel',easier:null,harder:'squats'},
-  {id:'squats',name:'Squats',pattern:'legs',eq:'none',lvl:1,cue:'Knie in Zehenrichtung führen, Brust stolz und Fersen am Boden',easier:'wall_sit',harder:'lunges'},
-  {id:'lunges',name:'Ausfallschritte',pattern:'legs',eq:'none',lvl:2,cue:'Aufrechter Oberkörper, hinteres Knie kontrolliert tief absenken',easier:'squats',harder:'bulgarian_split_squats'},
-  {id:'bulgarian_split_squats',name:'Bulgarian Split Squats',pattern:'legs',eq:'none',lvl:3,cue:'Gewicht aufs vordere Bein, sauber tief und stabil hochdrücken',easier:'lunges',harder:'jump_squats'},
-  {id:'jump_squats',name:'Jump Squats',pattern:'legs',eq:'none',lvl:3,cue:'Explosiv abspringen und weich über den Mittelfuß abfedern',easier:'bulgarian_split_squats',harder:'pistol_squats'},
-  {id:'box_jumps',name:'Box Jumps',pattern:'legs',eq:'none',lvl:3,cue:'Mit Armschwung abspringen, weich und voll auf der Box landen',easier:'jump_squats',harder:'pistol_squats'},
-  {id:'pistol_squats',name:'Pistol Squats',pattern:'legs',eq:'none',lvl:4,cue:'Standbein stabil halten, kontrolliert tief und kraftvoll hoch',easier:'jump_squats',harder:null},
+  {id:'wall_sit',name:'Wall Sit',pattern:'legs',eq:'wall',equip:['bodyweight'],lvl:1,cue:'Rücken flach an die Wand, Knie stabil im 90°-Winkel',easier:null,harder:'squats'},
+  {id:'squats',name:'Squats',pattern:'legs',eq:'none',equip:['bodyweight'],lvl:1,cue:'Knie in Zehenrichtung führen, Brust stolz und Fersen am Boden',easier:'wall_sit',harder:'lunges'},
+  {id:'lunges',name:'Ausfallschritte',pattern:'legs',eq:'none',equip:['bodyweight'],lvl:2,cue:'Aufrechter Oberkörper, hinteres Knie kontrolliert tief absenken',easier:'squats',harder:'bulgarian_split_squats'},
+  {id:'bulgarian_split_squats',name:'Bulgarian Split Squats',pattern:'legs',eq:'none',equip:['bodyweight'],lvl:3,cue:'Gewicht aufs vordere Bein, sauber tief und stabil hochdrücken',easier:'lunges',harder:'jump_squats'},
+  {id:'jump_squats',name:'Jump Squats',pattern:'legs',eq:'none',equip:['bodyweight'],lvl:3,cue:'Explosiv abspringen und weich über den Mittelfuß abfedern',easier:'bulgarian_split_squats',harder:'pistol_squats'},
+  {id:'box_jumps',name:'Box Jumps',pattern:'legs',eq:'none',equip:['bodyweight'],lvl:3,cue:'Mit Armschwung abspringen, weich und voll auf der Box landen',easier:'jump_squats',harder:'pistol_squats'},
+  {id:'pistol_squats',name:'Pistol Squats',pattern:'legs',eq:'none',equip:['bodyweight'],lvl:4,cue:'Standbein stabil halten, kontrolliert tief und kraftvoll hoch',easier:'jump_squats',harder:null},
 
-  {id:'dead_bug',name:'Dead Bug',pattern:'core',eq:'none',lvl:1,cue:'Unteren Rücken fest am Boden halten, gegengleich strecken',easier:null,harder:'plank'},
-  {id:'plank',name:'Plank',pattern:'core',eq:'none',lvl:1,cue:'Bauch und Gesäß fest anspannen, Becken nicht durchhängen lassen',easier:'dead_bug',harder:'side_plank'},
-  {id:'side_plank',name:'Side Plank',pattern:'core',eq:'none',lvl:2,cue:'Hüfte hoch drücken, Körper bildet eine gerade Seitenlinie',easier:'plank',harder:'hollow_hold'},
-  {id:'knee_raises',name:'Knee Raises',pattern:'core',eq:'bar',lvl:2,cue:'Ohne Schwung hängen, Knie aus der Bauchspannung hochziehen',easier:'plank',harder:'hanging_leg_raises'},
-  {id:'hollow_hold',name:'Hollow Body Hold',pattern:'core',eq:'none',lvl:3,cue:'Lendenwirbelsäule fest in den Boden pressen, Rippen nach unten',easier:'side_plank',harder:'lsit'},
-  {id:'hanging_leg_raises',name:'Hanging Leg Raises',pattern:'core',eq:'bar',lvl:3,cue:'Beine gestreckt heben, Pendeln aus den Schultern kontrollieren',easier:'knee_raises',harder:'lsit'},
-  {id:'lsit',name:'L-Sit',pattern:'core',eq:'none',lvl:4,cue:'Schultern aktiv nach unten drücken, Beine gestreckt auf Hüfthöhe',easier:'hollow_hold',harder:null},
+  {id:'dead_bug',name:'Dead Bug',pattern:'core',eq:'none',equip:['bodyweight'],lvl:1,cue:'Unteren Rücken fest am Boden halten, gegengleich strecken',easier:null,harder:'plank'},
+  {id:'plank',name:'Plank',pattern:'core',eq:'none',equip:['bodyweight'],lvl:1,cue:'Bauch und Gesäß fest anspannen, Becken nicht durchhängen lassen',easier:'dead_bug',harder:'side_plank'},
+  {id:'side_plank',name:'Side Plank',pattern:'core',eq:'none',equip:['bodyweight'],lvl:2,cue:'Hüfte hoch drücken, Körper bildet eine gerade Seitenlinie',easier:'plank',harder:'hollow_hold'},
+  {id:'knee_raises',name:'Knee Raises',pattern:'core',eq:'bar',equip:['bar'],lvl:2,cue:'Ohne Schwung hängen, Knie aus der Bauchspannung hochziehen',easier:'plank',harder:'hanging_leg_raises'},
+  {id:'hollow_hold',name:'Hollow Body Hold',pattern:'core',eq:'none',equip:['bodyweight'],lvl:3,cue:'Lendenwirbelsäule fest in den Boden pressen, Rippen nach unten',easier:'side_plank',harder:'lsit'},
+  {id:'hanging_leg_raises',name:'Hanging Leg Raises',pattern:'core',eq:'bar',equip:['bar'],lvl:3,cue:'Beine gestreckt heben, Pendeln aus den Schultern kontrollieren',easier:'knee_raises',harder:'lsit'},
+  {id:'lsit',name:'L-Sit',pattern:'core',eq:'none',equip:['bodyweight'],lvl:4,cue:'Schultern aktiv nach unten drücken, Beine gestreckt auf Hüfthöhe',easier:'hollow_hold',harder:null},
 
-  {id:'jumping_jacks',name:'Jumping Jacks',pattern:'cardio',eq:'none',lvl:1,cue:'Leichtfüßig auf dem Vorfuß bleiben, gleichmäßiger Atemrhythmus',easier:null,harder:'high_knees'},
-  {id:'high_knees',name:'High Knees',pattern:'cardio',eq:'none',lvl:2,cue:'Knie zügig auf Hüfthöhe ziehen, Arme aktiv mitschwingen',easier:'jumping_jacks',harder:'mountain_climbers'},
-  {id:'mountain_climbers',name:'Mountain Climbers',pattern:'cardio',eq:'none',lvl:2,cue:'Schultern über den Händen halten, Knie zügig zur Brust ziehen',easier:'high_knees',harder:'burpees'},
-  {id:'burpees',name:'Burpees',pattern:'cardio',eq:'none',lvl:3,cue:'Ruhiges Tempo finden, sauber abstützen und explosiv aufrichten',easier:'mountain_climbers',harder:null}
+  {id:'jumping_jacks',name:'Jumping Jacks',pattern:'cardio',eq:'none',equip:['bodyweight'],lvl:1,cue:'Leichtfüßig auf dem Vorfuß bleiben, gleichmäßiger Atemrhythmus',easier:null,harder:'high_knees'},
+  {id:'high_knees',name:'High Knees',pattern:'cardio',eq:'none',equip:['bodyweight'],lvl:2,cue:'Knie zügig auf Hüfthöhe ziehen, Arme aktiv mitschwingen',easier:'jumping_jacks',harder:'mountain_climbers'},
+  {id:'mountain_climbers',name:'Mountain Climbers',pattern:'cardio',eq:'none',equip:['bodyweight'],lvl:2,cue:'Schultern über den Händen halten, Knie zügig zur Brust ziehen',easier:'high_knees',harder:'burpees'},
+  {id:'burpees',name:'Burpees',pattern:'cardio',eq:'none',equip:['bodyweight'],lvl:3,cue:'Ruhiges Tempo finden, sauber abstützen und explosiv aufrichten',easier:'mountain_climbers',harder:null},
+
+  {id:'goblet_squats',name:'Goblet Squats',pattern:'legs',eq:'kettlebell',equip:['kettlebell'],lvl:1,cue:'Kettlebell eng vor der Brust halten, Ellbogen innen an den Knien',easier:'squats',harder:'kb_swings'},
+  {id:'kb_swings',name:'Kettlebell Swings',pattern:'cardio',eq:'kettlebell',equip:['kettlebell'],lvl:2,cue:'Hüfte explosiv strecken, Arme führen die Kugel nur locker mit',easier:'goblet_squats',harder:'kb_clean_press'},
+  {id:'kb_clean_press',name:'Kettlebell Clean & Press',pattern:'push',eq:'kettlebell',equip:['kettlebell'],lvl:3,cue:'Sauber in die Rack-Position umsetzen, dann stabil über Kopf drücken',easier:'db_shoulder_press',harder:null},
+
+  {id:'db_rows',name:'Kurzhantel Rudern',pattern:'pull',eq:'dumbbell',equip:['dumbbell'],lvl:1,cue:'Rücken gerade halten, Hantel kontrolliert Richtung Hüfte ziehen',easier:null,harder:'db_deadlift'},
+  {id:'db_shoulder_press',name:'Kurzhantel Schulterdrücken',pattern:'push',eq:'dumbbell',equip:['dumbbell'],lvl:2,cue:'Rumpf fest anspannen, ohne Hohlkreuz sauber über Kopf drücken',easier:null,harder:'kb_clean_press'},
+  {id:'db_deadlift',name:'Kurzhantel Kreuzheben',pattern:'legs',eq:'dumbbell',equip:['dumbbell'],lvl:2,cue:'Hüfte nach hinten schieben, Rücken neutral und Hanteln nah am Bein',easier:'goblet_squats',harder:null}
 ];
+const GEN_EQUIP_KEYS=['bodyweight','bar','kettlebell','dumbbell'];
+function getExEquip(ex){
+  if(ex&&Array.isArray(ex.equip)&&ex.equip.length)return ex.equip;
+  if(ex&&ex.eq==='bar')return ['bar'];
+  if(ex&&ex.eq==='kettlebell')return ['kettlebell'];
+  if(ex&&ex.eq==='dumbbell')return ['dumbbell'];
+  return ['bodyweight'];
+}
+function normalizeEquipSelection(input){
+  const set=new Set();
+  if(Array.isArray(input)){
+    for(const raw of input){
+      const v=String(raw||'').trim().toLowerCase();
+      if(v==='none'||v==='wall'){set.add('bodyweight');continue;}
+      if(GEN_EQUIP_KEYS.includes(v))set.add(v);
+    }
+  }else if(typeof input==='string'){
+    const v=input.trim().toLowerCase();
+    if(v==='bar'||v==='full'){set.add('bodyweight');set.add('bar');}
+    else if(GEN_EQUIP_KEYS.includes(v))set.add(v);
+    else set.add('bodyweight');
+  }
+  const norm=GEN_EQUIP_KEYS.filter(k=>set.has(k));
+  return norm.length?norm:['bodyweight'];
+}
 const EX_ALIASES=Object.freeze({
   'plank hold':'plank',
   'unterarmstütz':'plank',
@@ -5802,18 +6264,17 @@ function findEx(nameOrId){
 }
 function getExIconAuditList(){
   const extra=[
-    {id:'unterarmstuetz',name:'Unterarmstütz',pattern:'core',eq:'none',lvl:1},
-    {id:'situps',name:'Situps',pattern:'core',eq:'none',lvl:1},
-    {id:'russian_twists',name:'Russian Twists',pattern:'core',eq:'none',lvl:2},
-    {id:'kettlebell_swings',name:'Kettlebell Swings',pattern:'cardio',eq:'none',lvl:2},
-    {id:'goblet_squats',name:'Goblet Squats',pattern:'legs',eq:'none',lvl:2},
-    {id:'kurzhantel_curls',name:'Kurzhantel Curls',pattern:'pull',eq:'none',lvl:1}
+    {id:'unterarmstuetz',name:'Unterarmstütz',pattern:'core',eq:'none',equip:['bodyweight'],lvl:1},
+    {id:'situps',name:'Situps',pattern:'core',eq:'none',equip:['bodyweight'],lvl:1},
+    {id:'russian_twists',name:'Russian Twists',pattern:'core',eq:'none',equip:['bodyweight'],lvl:2},
+    {id:'kurzhantel_curls',name:'Kurzhantel Curls',pattern:'pull',eq:'dumbbell',equip:['dumbbell'],lvl:1}
   ];
   return [...EX_DB,...extra].map(x=>({
     id:x.id,
     name:x.name,
     pattern:x.pattern,
     eq:x.eq,
+    equip:getExEquip(x),
     lvl:x.lvl,
     svg:exIcon(x.name)
   }));
@@ -5830,19 +6291,21 @@ const LIMITS={
 function generateCalisthenicsWorkout(opts={}){
   const rawLvl=Number(opts.level);
   const level=Number.isFinite(rawLvl)?Math.max(1,Math.min(4,Math.round(rawLvl))):2;
-  const equipment=(opts.equipment==='bar'||opts.equipment==='full')?opts.equipment:'none';
+  const equipment=normalizeEquipSelection(opts.equipment);
+  const eqSet=new Set(equipment);
+  const isPureBodyweight=equipment.length===1&&equipment[0]==='bodyweight';
+  const hasPullGear=eqSet.has('bar')||eqSet.has('dumbbell');
   const goal=(opts.goal==='strength'||opts.goal==='conditioning')?opts.goal:'balanced';
   const rawMin=Number(opts.minutes);
   const minutes=Number.isFinite(rawMin)?Math.max(4,Math.min(40,Math.round(rawMin))):12;
 
-  const allowedEq=equipment==='none'?['none']:equipment==='bar'?['none','bar']:['none','bar','wall'];
-  const eqRank={bar:3,wall:2,none:1};
-  const pool=EX_DB.filter(x=>allowedEq.includes(x.eq));
+  const primaryPool=EX_DB.filter(x=>getExEquip(x).some(t=>eqSet.has(t)));
+  const bwFallbackPool=EX_DB.filter(x=>getExEquip(x).includes('bodyweight'));
 
   const useFive=minutes>=15||(goal==='conditioning'&&minutes>=10);
   let patternSeq;
   if(goal==='conditioning'){
-    if(equipment==='none'){
+    if(isPureBodyweight||!hasPullGear){
       patternSeq=useFive?['push','legs','cardio','core','cardio']:['push','legs','cardio','core'];
     }else{
       patternSeq=useFive?['pull','legs','cardio','push','core']:['pull','push','legs','cardio'];
@@ -5854,24 +6317,31 @@ function generateCalisthenicsWorkout(opts={}){
   }
 
   const usedIds=new Set();
+  const usedGear=new Set();
   const chosen=[];
   const pickScore=(x,preferCompound)=>{
     const lvlDiff=x.lvl<=level?(level-x.lvl):((x.lvl-level)*4+5);
-    const eqBoost=(equipment!=='none'&&preferCompound&&x.eq!=='none')?-0.45:0;
-    return lvlDiff+eqBoost-(eqRank[x.eq]||0)*0.05;
+    const exEq=getExEquip(x);
+    const matchedGear=exEq.filter(t=>t!=='bodyweight'&&eqSet.has(t));
+    const eqBoost=matchedGear.length?(preferCompound?-0.55:-0.35):0;
+    const varietyBoost=matchedGear.some(t=>!usedGear.has(t))?-0.45:0;
+    return lvlDiff+eqBoost+varietyBoost;
   };
   for(let idx=0;idx<patternSeq.length;idx++){
     const pat=patternSeq[idx];
     const prevPat=chosen.length?chosen[chosen.length-1].pattern:'';
     const preferCompound=goal==='strength'||goal==='balanced';
-    let candidates=pool.filter(x=>x.pattern===pat&&!usedIds.has(x.id)&&x.lvl<=level);
-    if(!candidates.length)candidates=pool.filter(x=>x.pattern===pat&&!usedIds.has(x.id));
-    if(!candidates.length)candidates=pool.filter(x=>!usedIds.has(x.id)&&x.pattern!==prevPat&&x.lvl<=level);
-    if(!candidates.length)candidates=pool.filter(x=>!usedIds.has(x.id));
+    let candidates=primaryPool.filter(x=>x.pattern===pat&&!usedIds.has(x.id)&&x.lvl<=level);
+    if(!candidates.length)candidates=primaryPool.filter(x=>x.pattern===pat&&!usedIds.has(x.id));
+    if(!candidates.length)candidates=primaryPool.filter(x=>!usedIds.has(x.id)&&x.pattern!==prevPat&&x.lvl<=level);
+    if(!candidates.length)candidates=primaryPool.filter(x=>!usedIds.has(x.id));
+    if(!candidates.length)candidates=bwFallbackPool.filter(x=>x.pattern===pat&&!usedIds.has(x.id)&&x.lvl<=level);
+    if(!candidates.length)candidates=bwFallbackPool.filter(x=>!usedIds.has(x.id));
     if(!candidates.length)break;
     candidates.sort((a,b)=>pickScore(a,preferCompound)-pickScore(b,preferCompound)||a.lvl-b.lvl);
     const pick=candidates[0];
     usedIds.add(pick.id);
+    getExEquip(pick).forEach(t=>{if(t!=='bodyweight')usedGear.add(t);});
     chosen.push(pick);
   }
 
@@ -5910,17 +6380,28 @@ function generateCalisthenicsWorkout(opts={}){
   };
 }
 
-let genCfg={level:2,equipment:'none',goal:'balanced',minutes:12};
+let genCfg={level:2,equipment:['bodyweight'],goal:'balanced',minutes:12};
 let genOpen=false;
 const GEN_LBL={
   level:{1:'Einsteiger',2:'Mittel',3:'Fortgeschritten',4:'Pro'},
-  equipment:{none:'Ohne Gerät',bar:'Stange',full:'Voll'},
+  equipment:{bodyweight:'Bodyweight',bar:'Klimmzugstange',kettlebell:'Kettlebell',dumbbell:'Kurzhantel'},
   goal:{balanced:'Ausgewogen',strength:'Kraft',conditioning:'Kondition'}
 };
+function formatEquipSummary(list){
+  const eq=normalizeEquipSelection(list);
+  if(eq.length<=2)return eq.map(k=>GEN_LBL.equipment[k]||k).join(' + ');
+  return `${GEN_LBL.equipment[eq[0]]||eq[0]} + ${eq.length-1} weitere`;
+}
 function renderGeneratorCard(){
   const host=$('#gen-wrap');
   if(!host)return;
-  const summary=`${GEN_LBL.level[genCfg.level]} · ${GEN_LBL.equipment[genCfg.equipment]} · ${GEN_LBL.goal[genCfg.goal]} · ${genCfg.minutes} Min`;
+  const activeEq=normalizeEquipSelection(genCfg.equipment);
+  genCfg.equipment=activeEq;
+  const summary=`${GEN_LBL.level[genCfg.level]} · ${formatEquipSummary(activeEq)} · ${GEN_LBL.goal[genCfg.goal]} · ${genCfg.minutes} Min`;
+  const eqButtons=GEN_EQUIP_KEYS.map(k=>{
+    const on=activeEq.includes(k);
+    return `<button type="button" data-geneq="${k}" aria-pressed="${on?'true':'false'}" class="${on?'on':''}"><span>${GEN_LBL.equipment[k]}</span></button>`;
+  }).join('');
   host.innerHTML=`<details class="gen-card" id="gen-card"${genOpen?' open':''}>
     <summary class="gen-sum">
       <div class="gen-sum-left">
@@ -5934,7 +6415,7 @@ function renderGeneratorCard(){
     </summary>
     <div class="gen-body">
       <div class="gen-row"><span class="gen-lbl">Level</span><div class="gen-seg c4">${[1,2,3,4].map(l=>`<button type="button" data-genlvl="${l}" class="${genCfg.level===l?'on':''}">${l===3?'Fortg.':GEN_LBL.level[l]}</button>`).join('')}</div></div>
-      <div class="gen-row"><span class="gen-lbl">Equipment</span><div class="gen-seg c3">${[['none','Ohne Gerät'],['bar','Stange'],['full','Voll']].map(([k,lbl])=>`<button type="button" data-geneq="${k}" class="${genCfg.equipment===k?'on':''}">${lbl}</button>`).join('')}</div></div>
+      <div class="gen-row"><span class="gen-lbl">Equipment</span><div class="gen-seg c2 gen-eq">${eqButtons}</div></div>
       <div class="gen-row"><span class="gen-lbl">Ziel</span><div class="gen-seg c3">${[['balanced','Ausgewogen'],['strength','Kraft'],['conditioning','Kondition']].map(([k,lbl])=>`<button type="button" data-gengoal="${k}" class="${genCfg.goal===k?'on':''}">${lbl}</button>`).join('')}</div></div>
       <div class="gen-row"><span class="gen-lbl">Dauer</span><div class="gen-seg c4">${[8,12,16,20].map(m=>`<button type="button" data-genmin="${m}" class="${genCfg.minutes===m?'on':''}">${m} Min</button>`).join('')}</div></div>
       <button type="button" class="gen-go" data-gengo="1">Generieren &amp; laden</button>
@@ -6298,7 +6779,18 @@ document.addEventListener('click',e=>{
   if(b.id==='sback'){triggerHaptic('medium');sp.page='main';renderSet();resetMainScroll();return;}
   const d=b.dataset;
   if(d.genlvl!==undefined){triggerHaptic('tick');genCfg.level=+d.genlvl;genOpen=true;renderGeneratorCard();return;}
-  if(d.geneq){triggerHaptic('tick');genCfg.equipment=d.geneq;genOpen=true;renderGeneratorCard();return;}
+  if(d.geneq){
+    triggerHaptic('tick');
+    const cur=normalizeEquipSelection(genCfg.equipment);
+    const key=d.geneq;
+    if(cur.includes(key)){
+      if(cur.length>1)genCfg.equipment=cur.filter(x=>x!==key);
+      else toast('Mindestens ein Equipment wählen');
+    }else{
+      genCfg.equipment=normalizeEquipSelection([...cur,key]);
+    }
+    genOpen=true;renderGeneratorCard();return;
+  }
   if(d.gengoal){triggerHaptic('tick');genCfg.goal=d.gengoal;genOpen=true;renderGeneratorCard();return;}
   if(d.genmin!==undefined){triggerHaptic('tick');genCfg.minutes=+d.genmin;genOpen=true;renderGeneratorCard();return;}
   if(d.gengo){triggerHaptic('medium');applyGeneratedWorkout();return;}
@@ -6344,8 +6836,19 @@ document.addEventListener('click',e=>{
   else if(d.wl!==undefined){triggerHaptic('medium');loadW(d.wl,false);}
   else if(d.ws!==undefined){triggerHaptic('medium');loadW(d.ws,true);}
   else if(d.wd!==undefined){triggerHaptic('medium');delW(d.wd);}
-  else if(d.th){triggerHaptic('medium');cfg.theme=d.th;applyTheme();renderSet();save();}
+  else if(d.th){triggerHaptic('medium');selectThemePreset(d.th);renderSet();save();}
+  else if(d.thcustom){
+    triggerHaptic('medium');
+    if(!cfg.acc)cfg.acc=getPresetAccentHex();
+    applyTheme();renderSet();save();
+  }
   else if(d.nm){triggerHaptic('medium');cfg.num=d.nm;applyTheme();renderSet();save();}
+  else if(d.accmode){
+    triggerHaptic('medium');
+    if(d.accmode==='theme'){cfg.acc='';}
+    else if(!cfg.acc){cfg.acc=getPresetAccentHex();}
+    applyTheme();renderSet();save();
+  }
   else if(d.sw){triggerHaptic('medium');cfg.acc=d.sw;applyTheme();renderSet();save();}
   else if(d.rt){triggerHaptic('medium');cfg.rate=+d.rt;renderSet();save();}
   else if(d.sn){unlockAudio();triggerHaptic('medium');cfg.startSnd=startSndId(d.sn);renderSet();save();playStartSound('preview',cfg.startSnd,true);}
@@ -8147,6 +8650,48 @@ function setRingProgress(fracRemaining){
     }
   }
 }
+function syncRunQuickAudio(){
+  const b=$('#run-qaudio');if(!b)return;
+  const on=cfg.beep!==false;
+  b.classList.toggle('is-off',!on);
+  b.setAttribute('aria-pressed',String(on));
+  b.setAttribute('aria-label',on?'Signaltöne ausstellen':'Signaltöne einschalten');
+  b.innerHTML=on
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M22 9 16 15M16 9l6 6"/></svg>';
+}
+function syncRunModeLabel(p){
+  const el=$('#run-mode');if(!el)return;
+  if(cfg.mode==='amrap'){el.textContent=rounds>0?`AMRAP · ${rounds} Rd.`:'AMRAP';return;}
+  if(cfg.mode==='rest'){el.textContent='PAUSE';return;}
+  const base=(MODES[cfg.mode]||cfg.mode||'EMOM').toUpperCase();
+  if(p&&p.t==='work'&&(p.n||1)>1){el.textContent=`${base} · Rd. ${p.r||1}/${p.n}`;return;}
+  if(p&&p.t==='prep'){el.textContent=`${base} · BEREIT`;return;}
+  if(p&&p.t==='rest'){el.textContent=`${base} · ${p.label==='SATZPAUSE'?'SATZPAUSE':'PAUSE'}`;return;}
+  el.textContent=base;
+}
+function syncRunCueLine(p){
+  const cueEl=$('#excue');if(!cueEl)return;
+  const cur=p||ph[idx];
+  const cueObj=(cur&&cfg.showCues!==false&&cur.t==='work'&&cur.ex)?findEx(cur.ex):null;
+  cueEl.textContent=cueObj?cueObj.cue:'';
+}
+function renderRunQuickSheet(){
+  const box=$('#run-qbox');if(!box)return;
+  const qThemes=[['obsidian-violet','Obsidian','#9B7BFF'],['carbon','Carbon','#ef4444'],['ice','Ice','#38bdf8'],['amber','Amber','#f59e0b'],['acid','Acid','#a3e635']];
+  const qLayouts=[['ring','Ring'],['bar','Balken'],['compact','Kompakt'],['combo','Voll + Ring'],['minimal','Minimal'],['classic','Vollfarbe']];
+  const activeKey=resolveThemeId(cfg.theme);
+  const activeTh=THEME_PRESETS[activeKey]?activeKey:'obsidian-violet';
+  const qtog=(k,lbl,on)=>`<div class="run-qrow"><span>${lbl}</span><button type="button" class="tg ${on?'on':''}" data-qtog="${k}" role="switch" aria-checked="${Boolean(on)}" aria-label="${lbl}"></button></div>`;
+  box.innerHTML=`<div class="run-qhd"><b>Timer-Einstellungen</b><button type="button" class="rank-gal-x" id="run-qclose" aria-label="Schließen">✕</button></div>`
+    +`<div class="run-qtogs">`
+    +qtog('beep','Signaltöne',cfg.beep!==false)
+    +qtog('showPacingSector','Pacing-Sektor im Ring',cfg.showPacingSector!==false)
+    +qtog('showCues','Timer-Tipps (Technik)',cfg.showCues!==false)
+    +`</div>`
+    +`<div><span class="run-qsec-lbl">Theme-Preset</span><div class="run-qpills c5">${qThemes.map(([k,n,c])=>`<button type="button" class="run-qpill ${activeTh===k?'on':''}" data-qth="${k}"><i class="run-qdot" style="background:${c}"></i><span>${n}</span></button>`).join('')}</div></div>`
+    +`<div><span class="run-qsec-lbl">Timer-Layout</span><div class="run-qpills">${qLayouts.map(([k,n])=>`<button type="button" class="run-qpill ${cfg.layout===k?'on':''}" data-qlay="${k}"><span>${n}</span></button>`).join('')}</div></div>`;
+}
 function startPhase(i){
   idx=i;const p=ph[i];
   setRingProgress(1);
@@ -8164,14 +8709,21 @@ function startPhase(i){
   }
   $('#run').className=p.t;
   $('#lab').textContent=p.label;
-  const exEl=$('#ex');
-  exEl.textContent=p.ex||'';
-  fitSingleLine(exEl);
-  const cueEl=$('#excue');
-  if(cueEl){
-    const cueObj=(cfg.showCues!==false&&p.t==='work'&&p.ex)?findEx(p.ex):null;
-    cueEl.textContent=cueObj?cueObj.cue:'';
+  syncRunModeLabel(p);
+  syncRunQuickAudio();
+  const exCard=$('#run-ex-card'),exIco=$('#ex-ico'),exEl=$('#ex');
+  if(exEl){
+    exEl.textContent=p.ex||'';
+    fitSingleLine(exEl);
   }
+  if(exIco){
+    exIco.innerHTML=p.ex?exIcon(p.ex):'';
+  }
+  if(exCard){
+    exCard.hidden=false;
+    exCard.classList.toggle('is-empty',!p.ex);
+  }
+  syncRunCueLine(p);
   $('#info').textContent=cfg.mode==='amrap'?`Runden: ${rounds}`:(p.info||'');
   const cgPh=$('#cg-phase'),cgRd=$('#cg-round'),cgSub=$('#cg-sub');
   if(cgPh)cgPh.textContent=p.label||'';
@@ -8327,6 +8879,8 @@ async function finish(){
   say(notFulfilled?'Workout beendet.':'Geschafft! Gut gemacht.');
   triggerHaptic('success');
   $('#run').hidden=true;$('#run').className='';
+  const qShDone=$('#run-qsheet');if(qShDone)qShDone.hidden=true;
+  const exCardDone=$('#run-ex-card');if(exCardDone){exCardDone.hidden=true;exCardDone.classList.remove('is-empty');}
   const cueElDone=$('#excue');if(cueElDone)cueElDone.textContent='';
   if(typeof showView==='function')showView('train');
   GamificationEngine.openSummaryModal(gamResult);
@@ -8337,6 +8891,8 @@ function stopAll(){
   unlock();
   if(!VOICE_DISABLED)try{speechSynthesis.cancel();}catch(e){}
   $('#run').hidden=true;$('#run').className='';$('#pause').style.display='';$('#pause').textContent='PAUSE';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';$('#plus').hidden=true;
+  const qShStop=$('#run-qsheet');if(qShStop)qShStop.hidden=true;
+  const exCardStop=$('#run-ex-card');if(exCardStop){exCardStop.hidden=true;exCardStop.classList.remove('is-empty');}
   const cueElStop=$('#excue');if(cueElStop)cueElStop.textContent='';
   pickWorkoutTip(true);
   render();
@@ -8425,12 +8981,68 @@ $('#stop').onclick=()=>{
   const b=$('#stop');b.textContent='SICHER?';
   stArm=setTimeout(()=>{stArm=null;if(!finished)b.textContent='STOPP';},2500);
 };
-$('#plus').onclick=()=>{unlockAudio();triggerHaptic('medium');rounds++;$('#info').textContent=`Runden: ${rounds}`;const cgRd=$('#cg-round');if(cgRd)cgRd.textContent=`Runden: ${rounds}`;beep(1000,.1);};
+$('#plus').onclick=()=>{unlockAudio();triggerHaptic('medium');rounds++;$('#info').textContent=`Runden: ${rounds}`;syncRunModeLabel(ph[idx]);const cgRd=$('#cg-round');if(cgRd)cgRd.textContent=`Runden: ${rounds}`;beep(1000,.1);};
+$('#run-qaudio').onclick=()=>{
+  unlockAudio();triggerHaptic('medium');
+  cfg.beep=cfg.beep===false;
+  syncRunQuickAudio();save();
+  if(!$('#run-qsheet').hidden)renderRunQuickSheet();
+  if(cfg.beep)playStartSound('countdown',startSndId(),true,{sec:2});
+  toast(cfg.beep?'Signaltöne an':'Signaltöne aus');
+};
+$('#run-qset').onclick=()=>{
+  triggerHaptic('tick');
+  renderRunQuickSheet();
+  $('#run-qsheet').hidden=false;
+};
+$('#run-qsheet').addEventListener('click',e=>{
+  if(e.target.id==='run-qsheet'||e.target.closest('#run-qclose')){
+    triggerHaptic('tick');$('#run-qsheet').hidden=true;return;
+  }
+  const btn=e.target.closest('button');if(!btn)return;
+  const d=btn.dataset;
+  if(d.qtog){
+    triggerHaptic('medium');
+    if(d.qtog==='beep'){
+      unlockAudio();
+      cfg.beep=cfg.beep===false;
+      syncRunQuickAudio();
+      if(cfg.beep)playStartSound('countdown',startSndId(),true,{sec:2});
+    }else if(d.qtog==='showPacingSector'){
+      cfg.showPacingSector=cfg.showPacingSector===false;
+      applyTheme();
+      const cur=ph[idx];
+      if(cur&&cur.d){
+        const remMsNow=paused?remMs:(end-performance.now());
+        setRingProgress(Math.max(0,remMsNow/1000/cur.d));
+      }
+    }else if(d.qtog==='showCues'){
+      cfg.showCues=cfg.showCues===false;
+      applyTheme();
+      syncRunCueLine(ph[idx]);
+    }
+    save();renderRunQuickSheet();
+    return;
+  }
+  if(d.qth){
+    triggerHaptic('medium');
+    selectThemePreset(d.qth);
+    save();renderRunQuickSheet();
+    return;
+  }
+  if(d.qlay){
+    triggerHaptic('medium');
+    cfg.layout=d.qlay;
+    applyTheme();save();renderRunQuickSheet();
+    setTimeout(()=>{fitSingleLine($('#ex'));fitSingleLine($('#nx'));},30);
+    return;
+  }
+});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&iv&&e.target.tagName!=='INPUT'){e.preventDefault();setPause(!paused);}});
 
 /* Übungsauswahl inkl. dauerhafter eigener Übungsbibliothek */
 const COMMON=[
-  ['Körpergewicht',['Klimmzüge','Liegestütze','Dips','Pike Push-ups','Squats','Australian Pull-ups','Ausfallschritte','Hanging Leg Raises','Knee Raises','Burpees','Box Jumps','Plank','Mountain Climbers','L-Sit']],
+  ['Bodyweight',['Klimmzüge','Liegestütze','Dips','Pike Push-ups','Squats','Australian Pull-ups','Ausfallschritte','Hanging Leg Raises','Knee Raises','Burpees','Box Jumps','Plank','Mountain Climbers','L-Sit']],
   ['Calisthenics-Progressionen',['Wand-Liegestütze','Knie-Liegestütze','Diamant-Liegestütze','Archer Push-ups','Bank-Dips','Wall Handstand Hold','Handstand-Liegestütze (HSPU)','Superman Hold','Scapula Pull-ups','Negativ-Klimmzüge','Chin-ups','Archer Pull-ups','Tucked Front Lever','Muscle-ups','Wall Sit','Bulgarian Split Squats','Jump Squats','Pistol Squats','Dead Bug','Side Plank','Hollow Body Hold','Jumping Jacks','High Knees']],
   ['Kettlebell',['Kettlebell Swings','Goblet Squats','Kettlebell Clean & Press','Turkish Get-up','Kettlebell Snatch','Kettlebell Rows']],
   ['Kurzhantel',['Kurzhantel Curls','Hammer Curls','Kurzhantel Schulterdrücken','Kurzhantel Seitheben','Kurzhantel Rudern','Kurzhantel Kreuzheben','Kurzhantel Ausfallschritte']]
@@ -10528,7 +11140,11 @@ const KNOWN_APP_STORAGE_KEYS=Object.freeze([
   'cal-workouts-presets-v3',
   'cal-workouts-presets-v1',
   'cal-v0113-ui',
-  'cal-v092-emom'
+  'cal-v092-emom',
+  'cal-v094-phasesplit',
+  'cal-v095-pacingsector',
+  'cal-v096-theme-default',
+  'cal-v097-obsidian-theme'
 ]);
 const isAppStorageKey=k=>typeof k==='string'&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype'&&(KNOWN_APP_STORAGE_KEYS.includes(k)||/^(emom[-_]|cal-)/i.test(k));
 const cleanHexColor=(v,fb)=>{
@@ -10545,6 +11161,7 @@ function sanitizeCfgBackup(raw){
     const n=clamp(val,fb,min,max);
     return Math.max(min,Math.min(max,Math.round(n*steps)/steps));
   };
+  const rawTh=(s.theme==='dark'||s.theme==='original-purple')?'obsidian-violet':s.theme;
   const out={
     font:typeof s.font==='string'&&FONTS.some(f=>f[0]===s.font)?s.font:def.font,
     vol:Math.round(clamp(s.vol,def.vol,0,1)*100)/100,
@@ -10561,8 +11178,8 @@ function sanitizeCfgBackup(raw){
     layout:typeof s.layout==='string'&&LAYOUTS.some(l=>l[0]===s.layout)?s.layout:def.layout,
     voiceName:typeof s.voiceName==='string'?s.voiceName:'',
     rate:clamp(s.rate,def.rate,0.5,2.0),
-    theme:s.theme==='dark'||s.theme==='light'||s.theme==='auto'?s.theme:def.theme,
-    acc:cleanHexColor(s.acc,def.acc),
+    theme:VALID_THEMES.includes(rawTh)?rawTh:def.theme,
+    acc:(s.acc===''||s.acc==null)?'':cleanHexColor(s.acc,''),
     num:s.num==='bold'||s.num==='thin'||s.num==='mono'?s.num:def.num,
     intro:typeof s.intro==='boolean'?s.intro:def.intro,
     showCues:typeof s.showCues==='boolean'?s.showCues:def.showCues,
@@ -10919,7 +11536,7 @@ function extractBackupPreview(parsed,fileName){
   const dObj=snapCfg||(hasSettings?obj.settings:(hasDesign?obj.design:null));
   let themeLabel=null,accColor=null;
   if(dObj&&typeof dObj==='object'&&!Array.isArray(dObj)){
-    const themeMap={dark:'Dunkel',light:'Hell',auto:'Auto'};
+    const themeMap={'obsidian-violet':'Obsidian / Violet','original-purple':'Obsidian / Violet',carbon:'Carbon / Signal',ice:'Ice / Steel',amber:'Amber / Forge',acid:'Acid / Volt',dark:'Obsidian / Violet',light:'Hell',auto:'Auto'};
     if(typeof dObj.theme==='string'&&themeMap[dObj.theme])themeLabel=themeMap[dObj.theme];
     if(typeof dObj.acc==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(dObj.acc.trim())){
       accColor=dObj.acc.trim().toLowerCase();
@@ -11317,26 +11934,73 @@ const FONTS=[
   ['rajdhani','Technisch','Rajdhani',"'Rajdhani','Avenir Next Condensed','Arial Narrow',system-ui,sans-serif",1.08,false],
   ['orbitron','Futuristisch','Orbitron',"'Orbitron','Eurostile','Arial Black',system-ui,sans-serif",.88,false]
 ];
-const SW=[['Violett','#8b5cf6'],['Limette','#9bff3c'],['Blau','#2563eb'],['Türkis','#06b6d4'],['Grün','#16a34a'],['Orange','#f97316'],['Rot','#dc2626'],['Pink','#ec4899'],['Gold','#eab308']];
+const SW=[['Lila','#9B7BFF'],['Rot','#EF4444'],['Eisblau','#38BDF8'],['Amber','#F59E0B'],['Volt','#A3E635']];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255);};
 const onc=h=>lum(h)>.25?'#111':'#fff';
 
+const THEME_PRESETS={
+  'obsidian-violet':{name:'Obsidian / Violet',sub:'Standard · Tiefes Violett-Schwarz',bg:'#09080E',surface:'#13111C',acc:'#9B7BFF'},
+  carbon:{name:'Carbon / Signal',sub:'Dunkles Carbon & Signalrot',bg:'#0b0c0e',surface:'#131519',acc:'#ef4444'},
+  ice:{name:'Ice / Steel',sub:'Kühles Blau-Grau & Eisblau',bg:'#0a1019',surface:'#111927',acc:'#38bdf8'},
+  amber:{name:'Amber / Forge',sub:'Warmes Anthrazit & Amber',bg:'#110e0b',surface:'#1b1611',acc:'#f59e0b'},
+  acid:{name:'Acid / Volt',sub:'Hoher Kontrast & Volt-Lime',bg:'#0b0d09',surface:'#141811',acc:'#a3e635'}
+};
+const VALID_THEMES=[...Object.keys(THEME_PRESETS),'original-purple','dark','light','auto'];
+function resolveThemeId(th){
+  if(th==='original-purple'||th==='dark')return 'obsidian-violet';
+  return THEME_PRESETS[th]?th:'obsidian-violet';
+}
+function getPresetAccentHex(){
+  const resolved=resolveThemeId(document.documentElement.dataset.theme||cfg.theme||'obsidian-violet');
+  const p=THEME_PRESETS[resolved]||THEME_PRESETS['obsidian-violet'];
+  return p.acc;
+}
+function getEffectiveAccentHex(){
+  return (cfg.acc&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(cfg.acc))?cfg.acc:getPresetAccentHex();
+}
+function selectThemePreset(th){
+  if(!VALID_THEMES.includes(th))return;
+  cfg.theme=(th==='dark'||th==='original-purple')?'obsidian-violet':th;
+  cfg.acc='';
+  applyTheme();
+}
 function applyTheme(){
   const r=document.documentElement,st=r.style;
+  let resolved='obsidian-violet';
   if(cfg.theme==='auto'){
     const dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches;
-    r.dataset.theme=dark?'dark':'light';
-  }else{
-    r.dataset.theme=cfg.theme;
+    resolved=dark?'obsidian-violet':'light';
+  }else if(cfg.theme==='dark'||cfg.theme==='original-purple'){
+    resolved='obsidian-violet';
+  }else if(VALID_THEMES.includes(cfg.theme)){
+    resolved=cfg.theme;
   }
+  r.dataset.theme=resolved;
+  const preset=THEME_PRESETS[resolved]||THEME_PRESETS['obsidian-violet'];
   const mt=$('meta[name="theme-color"]');
-  if(mt)mt.content=r.dataset.theme==='light'?'#e6e9ef':'#0b0c12';
+  if(mt)mt.content=resolved==='light'?'#e6e9ef':preset.bg;
   const sb=$('meta[name="apple-mobile-web-app-status-bar-style"]');
-  if(sb)sb.content=r.dataset.theme==='light'?'default':'black-translucent';
+  if(sb)sb.content=resolved==='light'?'default':'black-translucent';
   r.dataset.standalone=isAppStandalone()?'1':'0';
 
-  if(cfg.acc){st.setProperty('--acc',cfg.acc);st.setProperty('--on',onc(cfg.acc));}
-  else{st.removeProperty('--acc');st.removeProperty('--on');}
+  const customAcc=(cfg.acc&&/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(cfg.acc))?cfg.acc:'';
+  if(customAcc){
+    const onCol=onc(customAcc);
+    r.dataset.customAcc='1';
+    st.setProperty('--acc',customAcc);
+    st.setProperty('--accent',customAcc);
+    st.setProperty('--accent-soft',`color-mix(in srgb,${customAcc} 14%,transparent)`);
+    st.setProperty('--ring-glow',`color-mix(in srgb,${customAcc} 35%,transparent)`);
+    st.setProperty('--on',onCol);
+    st.setProperty('--cta-acc',customAcc);
+    st.setProperty('--cta-on',onCol);
+    st.setProperty('--cta-soft',`color-mix(in srgb,${customAcc} 16%,transparent)`);
+    st.setProperty('--cta-glow',`color-mix(in srgb,${customAcc} 40%,transparent)`);
+  }else{
+    r.removeAttribute('data-custom-acc');
+    st.removeProperty('--acc');st.removeProperty('--accent');st.removeProperty('--accent-soft');st.removeProperty('--ring-glow');st.removeProperty('--on');
+    st.removeProperty('--cta-acc');st.removeProperty('--cta-on');st.removeProperty('--cta-soft');st.removeProperty('--cta-glow');
+  }
   const pb=$('#pro-badge');if(pb)pb.hidden=!IS_PRO_VERSION;
   makeAppIcon();
   if(!LAYOUTS.some(l=>l[0]===cfg.layout))cfg.layout='ring';
@@ -11451,7 +12115,7 @@ document.addEventListener('input',e=>{
   if(t.id==='svol'){setVolumePct(+t.value,false);return;}
   if(t.id==='ssigvol'){setSignalVolPct(+t.value,false);return;}
   if(t.id==='scdlvl'){setCdLevelPct(+t.value,false);return;}
-  if(t.id==='cacc'){cfg.acc=t.value;applyTheme();document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.sw===t.value.toLowerCase()));save();}
+  if(t.id==='cacc'){cfg.acc=t.value;applyTheme();document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.sw===t.value.toLowerCase()));const md=document.querySelector('[data-accmode="custom"] .acc-mode-dot');if(md)md.style.background=t.value;const td=document.querySelector('.theme-card.is-custom .theme-sw i');if(td){td.style.background=t.value;td.style.boxShadow=`0 0 10px ${t.value}`;}save();}
   else if(t.dataset&&t.dataset.pc){cfg.pc[t.dataset.pc]=t.value;applyTheme();t.parentElement.style.background=t.value;t.parentElement.style.color=onc(t.value);save();}
 });
 
@@ -11460,8 +12124,8 @@ function preview(k){
 }
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
-const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='0.9.1',APP_DATE='19.12.2026',APP_AUTHOR='Oliver';
+const THEMES=[['obsidian-violet','Obsidian / Violet'],['carbon','Carbon / Signal'],['ice','Ice / Steel'],['amber','Amber / Forge'],['acid','Acid / Volt']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
+const APP_VERSION='0.9.2',APP_DATE='22.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const licVal=IS_PRO_VERSION?'PRO':'FREE';
@@ -11791,16 +12455,17 @@ function renderSet(){
         +goRow('rate','Sprechtempo',VOICE_DISABLED?'Deaktiviert':(RATES.find(r=>r[0]===cfg.rate)||RATES[1])[1],VOICE_DISABLED)
         +tog('tick',cfg.tick,'Tickender Ton','Jede Sekunde ein leiser Tick');
     }else if(sp.tab==='design'){
+      const curThemeObj=THEME_PRESETS[resolveThemeId(cfg.theme)]||THEME_PRESETS['obsidian-violet'];
+      const themeLabel=cfg.acc?'Eigenes Theme':curThemeObj.name;
       h+=goRow('layout','Layout',(LAYOUTS.find(l=>l[0]===cfg.layout)||LAYOUTS[0])[1],false,'Ring, Balken, Kompakt-Grid, Minimal oder Vollfarbe')
         +goRow('font','Schriftart',(FONTS.find(f=>f[0]===cfg.font)||FONTS[0])[1],false,'Typografie für Timer-Zahlen, Buttons und Menüs')
-        +goRow('theme','Darstellung',THEMES.find(x=>x[0]===cfg.theme)[1],false,'Dunkles, helles oder automatisches System-Design')
-        +goRow('acc','Akzentfarbe',`<span class="dot" style="background:${cfg.acc||'var(--acc)'}"></span>`,false,'Hauptfarbe für aktive Elemente und Highlights')
+        +goRow('theme','Darstellung',themeLabel,false,'Obsidian / Violet (Standard), 4 weitere Presets und Eigenes Theme')
         +goRow('pc','Farben im Training','',false,'Eigene Farben für Belastung, Pause und Bereit')
         +goRow('num','Zahlenstil',NUMS.find(x=>x[0]===cfg.num)[1],false,'Fett, dünn oder gleich breite Ziffern im Timer')
         +tog('intro',cfg.intro,'Startanimation','Kurzes 60→00-Intro beim Öffnen der App')
         +tog('showCues',cfg.showCues!==false,'Timer-Tipps','Kurzer Technik-Hinweis zur Übung unter dem Timer')
         +tog('showPacingSector',cfg.showPacingSector!==false,'Pacing-Sektor im Ring','Dezente Sektorfüllung im Fortschrittsring für die Phasenzeit')
-        +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen<small>Setzt Farben, Layout, Schrift, Tipps und Sektor auf Standard</small></span></button>';
+        +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen<small>Setzt Preset (Obsidian / Violet), Akzent, Layout, Tipps und Sektor zurück</small></span></button>';
     }else if(sp.tab==='info')h+=infoHtml();
     else{
       const wlSup=WakeLockManager.isSupported();
@@ -11813,6 +12478,7 @@ function renderSet(){
           ?tog('wakelock',cfg.wakelock!==false,'Display an','Bildschirm bleibt während des Trainings aktiv')
           :tog('wakelock',false,'Display an','Wird von diesem Browser/Gerät nicht unterstützt',true,'Nicht unterstützt'));
     }
+    h+=`<div class="snote" style="text-align:center;opacity:.68;margin-top:6px">EMOM Pro · Version ${APP_VERSION}</div>`;
   }else if(p==='guide')h+=guideHtml();
   else if(p==='icons')h+=iconMatrixHtml();
   else if(p==='sound')h+=soundPageHtml();
@@ -11823,11 +12489,34 @@ function renderSet(){
   }
   else if(p==='rate')h+=RATES.map(([v,n])=>li(`data-rt="${v}"`,n,cfg.rate===v)).join('');
   else if(p==='font')h+=FONTS.map(([k,n,fn,stack])=>li(`data-fn="${k}" style="font-family:${stack}"`,n+' · '+fn,cfg.font===k)).join('')+'<div class="snote">Die Schrift gilt für die ganze App.</div>';
-  else if(p==='theme')h+=THEMES.map(([v,n])=>li(`data-th="${v}"`,n,cfg.theme===v)).join('');
+  else if(p==='theme'){
+    const activeTh=resolveThemeId(cfg.theme);
+    const isCustom=Boolean(cfg.acc);
+    const curAcc=getEffectiveAccentHex();
+    const curBase=THEME_PRESETS[activeTh]||THEME_PRESETS['obsidian-violet'];
+    const presetCards=Object.entries(THEME_PRESETS).map(([k,t])=>`<button type="button" class="theme-card ${!isCustom&&activeTh===k?'on':''}" data-th="${k}"><div class="theme-sw" style="background:linear-gradient(135deg,${t.bg},${t.surface})"><i style="background:${t.surface};border:1px solid rgba(255,255,255,.18)"></i><i style="background:${t.acc};box-shadow:0 0 10px ${t.acc}"></i></div><div class="theme-hd"><b>${esc(t.name)}</b>${k==='obsidian-violet'?'<span class="theme-pill">Standard</span>':''}</div><small>${esc(t.sub)}</small></button>`).join('');
+    const customCard=`<button type="button" class="theme-card is-custom ${isCustom?'on':''}" data-thcustom="1"><div class="theme-sw" style="background:linear-gradient(135deg,${curBase.bg},${curBase.surface})"><span class="theme-sw-mix" aria-hidden="true"></span><i style="background:${curAcc};box-shadow:0 0 10px ${curAcc}"></i></div><div class="theme-hd"><b>Eigenes Theme</b>${isCustom?'<span class="theme-pill">Aktiv</span>':''}</div><small>Eigene Akzentfarbe wählen</small></button>`;
+    const customPicker=isCustom
+      ?`<div class="acc-custom-card"><div class="acc-custom-head"><b>Akzentfarbe anpassen</b><small>Ring, Tabs, CTA &amp; Badges</small></div><div class="acc-swatches" id="sw">${SW.map(([n,x])=>`<button type="button" data-sw="${x}" aria-label="${n}" style="background:${x}" class="${cfg.acc.toLowerCase()===x.toLowerCase()?'on':''}"></button>`).join('')}</div><div class="srow" style="margin-bottom:0"><span>Eigene Farbe</span><input type="color" id="cacc" value="${esc(curAcc)}"></div></div>`
+      :'';
+    h+='<span class="theme-sec-lbl">Design &amp; Theme</span><div class="theme-grid">'+presetCards+customCard+'</div>'+customPicker+'<div class="snote">Alle 5 Presets färben Navigation, Tabs, Ring und Badges konsistent über CSS-Variablen. Über „Eigenes Theme“ wählst du eine individuelle Akzentfarbe.</div>';
+  }
   else if(p==='num')h+='<div class="lays l3">'+[['bold','Fett','dick'],['thin','Digital','dünn'],['mono','Mono','gleich breit']].map(([k,n,t])=>`<button class="lay ${cfg.num===k?'on':''}" data-nm="${k}"><div class="mini nv-${k}"><span>0:45</span></div><b>${n}</b><small>${t}</small></button>`).join('')+'</div><div class="snote">So sieht die große Zeit im Training aus.</div>';
   else if(p==='prep')h+=PREPS.map(v=>li(`data-pr="${v}"`,v?v+' s':'Aus',cfg.prep===v)).join('');
   else if(p==='layout')h+='<div class="lays">'+LAYOUTS.map(([k,n,t])=>`<button class="lay ${k===cfg.layout?'on':''}" data-lay="${k}"><div class="mini m-${k}"><span>0:45</span></div><b>${n}</b><small>${t}</small></button>`).join('')+'</div>';
-  else if(p==='acc')h+='<div class="sw" id="sw">'+SW.map(([n,x])=>`<button data-sw="${x}" aria-label="${n}" style="background:${x}" class="${cfg.acc&&cfg.acc.toLowerCase()===x?'on':''}"></button>`).join('')+'</div><div class="srow"><span>Eigene Farbe</span><input type="color" id="cacc" value="'+(cfg.acc||'#8b5cf6')+'"></div>';
+  else if(p==='acc'){
+    const presetObj=THEME_PRESETS[resolveThemeId(cfg.theme)]||THEME_PRESETS['obsidian-violet'];
+    const isCustom=Boolean(cfg.acc);
+    const curAcc=getEffectiveAccentHex();
+    h+=`<div class="acc-modes">`
+      +`<button type="button" class="acc-mode ${!isCustom?'on':''}" data-accmode="theme"><span class="acc-mode-dot" style="background:${presetObj.acc}"></span><span class="acc-mode-txt"><b>Theme-Akzent</b><small>Standard: nutzt das gewählte Preset (${esc(presetObj.name)})</small></span></button>`
+      +`<button type="button" class="acc-mode ${isCustom?'on':''}" data-accmode="custom"><span class="acc-mode-dot" style="background:${curAcc}"></span><span class="acc-mode-txt"><b>Eigener Akzent</b><small>Passt primär Ring, CTA und Badges an</small></span></button>`
+      +`</div>`;
+    if(isCustom){
+      h+=`<div class="acc-custom-card"><div class="acc-swatches" id="sw">${SW.map(([n,x])=>`<button type="button" data-sw="${x}" aria-label="${n}" style="background:${x}" class="${cfg.acc.toLowerCase()===x.toLowerCase()?'on':''}"></button>`).join('')}</div><div class="srow" style="margin-bottom:0"><span>Eigene Farbe</span><input type="color" id="cacc" value="${esc(curAcc)}"></div></div>`;
+    }
+    h+='<div class="snote">Status- und Warnfarben (Belastung, Pause, Bereit, Stopp) bleiben unabhängig vom Akzent stets klar lesbar.</div>';
+  }
   else if(p==='pc')h+='<div class="tiles">'+[['work','BELASTUNG'],['rest','PAUSE'],['prep','BEREIT']].map(([k,l])=>`<label class="tile" style="background:${cfg.pc[k]};color:${onc(cfg.pc[k])}">${l}<input type="color" data-pc="${k}" value="${cfg.pc[k]}"></label>`).join('')+'</div>';
   $('#sbody').innerHTML=h;
 }
