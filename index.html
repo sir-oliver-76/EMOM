@@ -1937,9 +1937,9 @@ button.wdel svg{width:16px;height:16px}
 
 .run-ex-card{
   width:100%;max-width:720px;
-  min-height:clamp(62px,10dvh,86px);
+  min-height:clamp(48px,7.5dvh,74px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;
+  gap:3px;
   padding:2px 8px;
   background:transparent;
   border:0;
@@ -1992,7 +1992,28 @@ button.wdel svg{width:16px;height:16px}
   overflow-wrap:break-word;
   flex-shrink:0;
 }
-:root[data-cues="0"] #excue{display:none !important}
+:root[data-cues="0"] #excue,#excue:empty{display:none !important}
+:root[data-cues="0"] .run-ex-ico,
+.run-ex-card:has(#excue:empty) .run-ex-ico{
+  width:clamp(28px,5.2dvh,38px);
+  height:clamp(28px,5.2dvh,38px);
+}
+:root[data-cues="0"] #ex,
+.run-ex-card:has(#excue:empty) #ex{
+  height:auto;
+  min-height:clamp(34px,5.6dvh,50px);
+  max-height:calc(2 * 1.12em);
+  line-height:1.12;
+  font-size:clamp(1.48rem,min(8.2vw,4.9dvh),2.35rem);
+  max-width:100%;
+  white-space:normal;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  overflow-wrap:break-word;
+}
 :root[data-theme="light"] [data-layout=minimal] .run-ex-card,
 :root[data-theme="light"] [data-layout=minimal] .run-ex-ico,
 :root[data-theme="light"] [data-layout=minimal] #ex{
@@ -2012,14 +2033,14 @@ button.wdel svg{width:16px;height:16px}
 #tw{
   display:grid;place-items:center;
   width:100%;
-  margin-top:auto;
+  margin:auto 0;
   height:clamp(124px,min(72vw,34dvh,66vmin),320px);
   min-height:clamp(124px,min(72vw,34dvh,66vmin),320px);
   max-height:clamp(124px,min(72vw,34dvh,66vmin),320px);
   flex-shrink:0;
 }
 #ring{display:none;overflow:visible}
-#ring circle{fill:none;stroke-width:3.5}
+#ring circle{fill:none;stroke-width:4.0}
 #ring .rb{stroke:rgba(255,255,255,.22)}
 #rp{fill:var(--ringc,var(--pc,var(--acc)));fill-opacity:.13;stroke:none;pointer-events:none}
 :root[data-pacing-sector="0"] #rp{display:none !important}
@@ -2030,25 +2051,39 @@ button.wdel svg{width:16px;height:16px}
 [data-num=mono] #time{font-family:var(--font);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 
 .run-meta{
+  --run-meta-gap:clamp(2px,.5dvh,4px);
+  --run-info-fs:clamp(.84rem,min(4.1vw,2.5dvh),1.22rem);
+  --run-info-lh:1.25;
+  --run-info-fw:700;
+  --run-info-mh:clamp(22px,3.2dvh,28px);
+  --run-nx-fs:clamp(.95rem,min(5vw,3.2dvh),1.55rem);
+  --run-nx-lh:1.25;
+  --run-nx-fw:900;
+  --run-nx-mh:clamp(26px,4.2dvh,36px);
+  --run-tot-fs:clamp(.76rem,min(3.3vw,2dvh),1rem);
+  --run-tot-lh:1.3;
+  --run-tot-fw:400;
+  --run-tot-mh:clamp(22px,3.2dvh,28px);
+  --run-track-mt:clamp(4px,.7dvh,7px);
   width:100%;max-width:720px;
   margin-top:0;
   height:auto;
-  min-height:clamp(84px,13.5dvh,124px);
+  min-height:calc(var(--run-info-mh) + var(--run-nx-mh) + var(--run-tot-mh) + 10px + var(--run-track-mt) + (3 * var(--run-meta-gap)) + 2px);
   max-height:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(3px,.6dvh,5px);
-  padding-bottom:4px;
+  gap:var(--run-meta-gap);
+  padding-bottom:2px;
   flex-shrink:0;
   overflow:visible;
 }
 #info{
   width:100%;
   height:auto;
-  min-height:clamp(22px,3.2dvh,28px);
+  min-height:var(--run-info-mh);
   max-height:none;
-  line-height:1.25;
-  font-size:clamp(.84rem,min(4.1vw,2.5dvh),1.22rem);
-  font-weight:700;
+  line-height:var(--run-info-lh);
+  font-size:var(--run-info-fs);
+  font-weight:var(--run-info-fw);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   flex-shrink:0;
 }
@@ -2087,26 +2122,28 @@ button.wdel svg{width:16px;height:16px}
 }
 .run-xp-inline .emom-ico-bolt{width:.92em;height:.92em}
 #run.done #nx:empty,#run.done #tot:empty{display:none}
-#nx{
+#nx,
+#nx.em{
   width:100%;
   height:auto;
-  min-height:clamp(26px,4.2dvh,36px);
+  min-height:var(--run-nx-mh);
   max-height:none;
-  line-height:1.25;
-  font-size:clamp(.84rem,min(4.1vw,2.5dvh),1.24rem);
+  line-height:var(--run-nx-lh);
+  font-size:var(--run-nx-fs);
+  font-weight:var(--run-nx-fw);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   opacity:.92;
   flex-shrink:0;
 }
-#nx.em{font-size:clamp(.95rem,min(5vw,3.2dvh),1.55rem);font-weight:900}
 #tot{
   width:100%;
   height:auto;
-  min-height:clamp(22px,3.2dvh,28px);
+  min-height:var(--run-tot-mh);
   max-height:none;
-  line-height:1.3;
+  line-height:var(--run-tot-lh);
   padding-bottom:2px;
-  font-size:clamp(.76rem,min(3.3vw,2dvh),1rem);
+  font-size:var(--run-tot-fs);
+  font-weight:var(--run-tot-fw);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   opacity:.82;
   flex-shrink:0;
@@ -2116,7 +2153,7 @@ button.wdel svg{width:16px;height:16px}
   width:min(88%,400px);
   height:10px;
   display:flex;align-items:center;
-  margin:0 auto clamp(3px,.5dvh,6px);
+  margin:var(--run-track-mt) auto 0;
   flex-shrink:0;
 }
 #bar{
@@ -2148,7 +2185,7 @@ button.wdel svg{width:16px;height:16px}
   flex-shrink:0;
 }
 #plus:not([hidden]),
-#plus[hidden] + .ctl{margin-top:auto}
+#plus[hidden] + .ctl{margin-top:0}
 .ctl{display:flex;gap:8px;width:100%;max-width:720px;flex-shrink:0}
 .ctl button{
   flex:1;padding:clamp(11px,1.9dvh,15px) 4px;
@@ -2197,17 +2234,17 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=ring] #rf{stroke:var(--ringc,#22C55E);filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ringc,#22C55E) 46%,transparent))}
 [data-layout=ring] #bar i{background:var(--ringc,#22C55E)}
 [data-layout=ring] #lab{background:var(--pglow,color-mix(in srgb,var(--pc) 15%,transparent));border:1px solid color-mix(in srgb,var(--pc) 42%,transparent);color:var(--ringc)}
-[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:clamp(160px,min(72vw,35dvh,66vmin),340px);height:clamp(160px,min(72vw,35dvh,66vmin),340px);min-height:clamp(160px,min(72vw,35dvh,66vmin),340px);max-height:clamp(160px,min(72vw,35dvh,66vmin),340px);aspect-ratio:1}
+[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:clamp(200px,min(86vw,45dvh,86vmin),416px);height:clamp(200px,min(86vw,45dvh,86vmin),416px);min-height:clamp(200px,min(86vw,45dvh,86vmin),416px);max-height:clamp(200px,min(86vw,45dvh,86vmin),416px);aspect-ratio:1;margin:auto 0;padding:0}
 [data-layout=ring] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-[data-layout=ring] #time{font-size:clamp(2.5rem,min(18.5vw,12dvh,17vmin),6.2rem);position:relative}
+[data-layout=ring] #time{font-size:clamp(2.5rem,min(16.5vw,11.5dvh,16vmin),5.8rem);max-width:78%;padding:0 4px;box-sizing:border-box;text-align:center;position:relative}
 [data-layout=ring] .ctl button{border-radius:999px}
 
-[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:clamp(160px,min(72vw,35dvh,66vmin),340px);height:clamp(160px,min(72vw,35dvh,66vmin),340px);min-height:clamp(160px,min(72vw,35dvh,66vmin),340px);max-height:clamp(160px,min(72vw,35dvh,66vmin),340px);aspect-ratio:1}
+[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:clamp(200px,min(86vw,45dvh,86vmin),416px);height:clamp(200px,min(86vw,45dvh,86vmin),416px);min-height:clamp(200px,min(86vw,45dvh,86vmin),416px);max-height:clamp(200px,min(86vw,45dvh,86vmin),416px);aspect-ratio:1;margin:auto 0;padding:0}
 [data-layout=combo] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 [data-layout=combo] #ring .rb{stroke:currentColor;stroke-opacity:.25}
 [data-layout=combo] #rp{fill:currentColor;fill-opacity:.11}
 [data-layout=combo] #run{--ringc:currentColor}
-[data-layout=combo] #time{font-size:clamp(2.5rem,min(18.5vw,12dvh,17vmin),6.2rem);position:relative}
+[data-layout=combo] #time{font-size:clamp(2.5rem,min(16.5vw,11.5dvh,16vmin),5.8rem);max-width:78%;padding:0 4px;box-sizing:border-box;text-align:center;position:relative}
 [data-layout=combo] .ctl button{border-radius:999px}
 
 /* Balken + Zahl */
@@ -2258,11 +2295,13 @@ button.wdel svg{width:16px;height:16px}
 }
 [data-layout=telemetry] #tw{
   position:relative;display:grid;place-items:center;
-  width:clamp(176px,min(74vw,36dvh,68vmin),340px);
-  height:clamp(176px,min(74vw,36dvh,68vmin),340px);
-  min-height:clamp(176px,min(74vw,36dvh,68vmin),340px);
-  max-height:clamp(176px,min(74vw,36dvh,68vmin),340px);
+  width:clamp(200px,min(86vw,45dvh,86vmin),416px);
+  height:clamp(200px,min(86vw,45dvh,86vmin),416px);
+  min-height:clamp(200px,min(86vw,45dvh,86vmin),416px);
+  max-height:clamp(200px,min(86vw,45dvh,86vmin),416px);
   aspect-ratio:1;
+  margin:auto 0;
+  padding:0;
 }
 [data-layout=telemetry] #tw::before{
   content:"";position:absolute;inset:12%;border-radius:50%;
@@ -2270,12 +2309,13 @@ button.wdel svg{width:16px;height:16px}
   pointer-events:none;
 }
 [data-layout=telemetry] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-[data-layout=telemetry] #ring circle{stroke-width:2.1}
+[data-layout=telemetry] #ring circle{stroke-width:2.4}
 [data-layout=telemetry] #ring .rb{stroke:rgba(148,163,184,.26)}
 [data-layout=telemetry] #rp{fill:var(--pc);fill-opacity:.09}
 [data-layout=telemetry] #rf{stroke:var(--pc);filter:none}
 [data-layout=telemetry] #time{
-  font-size:clamp(2.5rem,min(17.5vw,11.5dvh,16.5vmin),6rem);
+  font-size:clamp(2.5rem,min(16.5vw,11.5dvh,16vmin),5.8rem);
+  max-width:78%;padding:0 4px;box-sizing:border-box;text-align:center;
   font-variant-numeric:tabular-nums;position:relative;letter-spacing:.02em;color:#f8fafc;
 }
 [data-layout=telemetry] .run-ex-card,
@@ -2284,9 +2324,9 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=telemetry] #excue{color:rgba(203,213,225,.72)}
 [data-layout=telemetry] .run-meta{
   width:min(100%,460px);
-  gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px) * 0.25);
+  gap:var(--run-meta-gap);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px) * 0.25);
 }
-[data-layout=telemetry] #info{color:#f1f5f9;font-weight:800;letter-spacing:.02em}
+[data-layout=telemetry] #info{color:#f1f5f9;font-weight:var(--run-info-fw);letter-spacing:.02em}
 [data-layout=telemetry] #nx{color:rgba(203,213,225,.76)}
 [data-layout=telemetry] #tot{
   margin-top:4px;padding-top:6px;
@@ -2388,21 +2428,23 @@ button.wdel svg{width:16px;height:16px}
   overflow:visible;
 }
 [data-layout=split] #bar i{background:var(--pc)}
-[data-layout=split] .session-track{grid-column:1 / -1;width:100%;margin:0 0 2px}
-[data-layout=split] #nx{grid-column:1 / -1;min-height:20px;font-size:clamp(.78rem,min(3.5vw,2dvh),.98rem);color:rgba(226,232,240,.74)}
-[data-layout=split] #nx:empty{display:none}
+[data-layout=split] .session-track{grid-column:1 / -1;grid-row:3;width:100%;margin:var(--run-track-mt) 0 0}
+[data-layout=split] #nx,
+[data-layout=split] #nx.em{grid-column:1 / -1;grid-row:2;min-height:var(--run-nx-mh);font-size:var(--run-nx-fs);line-height:var(--run-nx-lh);font-weight:var(--run-nx-fw);color:rgba(226,232,240,.74)}
+[data-layout=split] #nx:empty{visibility:hidden}
+[data-layout=split] #run.done #nx:empty{display:none}
 [data-layout=split] #info{
-  grid-column:1;
+  grid-column:1;grid-row:1;
   padding:2px 10px 2px 4px;
   border-right:1px solid rgba(255,255,255,.14);
-  font-size:clamp(.82rem,min(3.7vw,2.1dvh),1.05rem);
+  font-size:var(--run-info-fs);line-height:var(--run-info-lh);font-weight:var(--run-info-fw);
   font-variant-numeric:tabular-nums;
   text-align:center;color:#f8fafc;
 }
 [data-layout=split] #tot{
-  grid-column:2;
+  grid-column:2;grid-row:1;
   padding:2px 4px 2px 10px;
-  font-size:clamp(.82rem,min(3.7vw,2.1dvh),1.05rem);
+  font-size:var(--run-tot-fs);line-height:var(--run-tot-lh);font-weight:var(--run-tot-fw);
   font-variant-numeric:tabular-nums;
   text-align:center;color:#f8fafc;opacity:.92;
 }
@@ -2443,7 +2485,7 @@ button.wdel svg{width:16px;height:16px}
   border-radius:6px;color:var(--pc);letter-spacing:.16em;
 }
 [data-layout=oled] #tw{
-  margin-top:auto;
+  margin:auto 0;
   height:auto;min-height:clamp(112px,24dvh,240px);max-height:none;
 }
 [data-layout=oled] #time{
@@ -2647,13 +2689,20 @@ button.wdel svg{width:16px;height:16px}
     line-height:1.15;font-size:clamp(.96rem,min(3.8vw,6.4dvh),1.45rem);
   }
   #run #excue{min-height:calc(2 * 1.25em);line-height:1.25;font-size:clamp(.7rem,min(2.1vw,3.3dvh),.84rem)}
+  :root[data-cues="0"] #run #ex,
+  #run .run-ex-card:has(#excue:empty) #ex{
+    max-height:calc(2 * 1.14em);
+    line-height:1.14;
+    font-size:clamp(1.22rem,min(4.8vw,8.6dvh),1.85rem);
+  }
   #run #tw,
   [data-layout=ring] #run #tw,
-  [data-layout=combo] #run #tw{
+  [data-layout=combo] #run #tw,
+  [data-layout=telemetry] #run #tw{
     grid-area:timer;
-    margin-top:0;
-    width:clamp(148px,min(42vw,66dvh),280px);
-    height:clamp(148px,min(42vw,66dvh),280px);
+    margin:0;
+    width:clamp(176px,min(46vw,78dvh),340px);
+    height:clamp(176px,min(46vw,78dvh),340px);
     min-height:0;max-height:none;
   }
   [data-layout=bar] #run #tw{
@@ -2664,22 +2713,34 @@ button.wdel svg{width:16px;height:16px}
   [data-layout=bar] #run #pbar-wrap{width:min(100%,300px)}
   #run #time{font-size:clamp(2.8rem,min(18vw,28dvh),6.2rem)}
   [data-layout=ring] #run #time,
-  [data-layout=combo] #run #time{
-    font-size:clamp(2.2rem,min(11vw,18dvh),4.4rem);
+  [data-layout=combo] #run #time,
+  [data-layout=telemetry] #run #time{
+    font-size:clamp(2.2rem,min(10.5vw,17.5dvh),4.4rem);
   }
   [data-layout=bar] #run #time{font-size:clamp(2.6rem,min(15vw,24dvh),5.2rem)}
   #run .run-meta{
+    --run-meta-gap:clamp(2px,.6dvh,4px);
+    --run-info-fs:clamp(.8rem,min(2.6vw,4.2dvh),1.08rem);
+    --run-info-lh:1.22;
+    --run-info-mh:clamp(18px,4.8dvh,24px);
+    --run-nx-fs:clamp(.9rem,min(3vw,4.8dvh),1.26rem);
+    --run-nx-lh:1.22;
+    --run-nx-mh:clamp(20px,5.6dvh,28px);
+    --run-tot-fs:clamp(.72rem,min(2.2vw,3.4dvh),.92rem);
+    --run-tot-lh:1.2;
+    --run-tot-mh:clamp(18px,4.6dvh,22px);
+    --run-track-mt:4px;
     grid-area:meta;
     margin-top:0;
     width:100%;height:auto;min-height:0;max-height:none;
     justify-content:center;
     align-self:center;
   }
-  #run .session-track{width:min(94%,360px);margin-bottom:4px}
-  #run #info{height:auto;min-height:18px;max-height:none;line-height:1.22;font-size:clamp(.8rem,min(2.6vw,4.2dvh),1.08rem)}
-  #run #nx{height:auto;min-height:20px;max-height:none;line-height:1.22;font-size:clamp(.8rem,min(2.6vw,4.2dvh),1.08rem)}
-  #run #nx.em{font-size:clamp(.9rem,min(3vw,4.8dvh),1.26rem)}
-  #run #tot{height:auto;min-height:18px;max-height:none;line-height:1.2;font-size:clamp(.72rem,min(2.2vw,3.4dvh),.92rem)}
+  #run .session-track{width:min(94%,360px);margin-top:var(--run-track-mt);margin-bottom:0}
+  #run #info{height:auto;min-height:var(--run-info-mh);max-height:none;line-height:var(--run-info-lh);font-size:var(--run-info-fs);font-weight:var(--run-info-fw)}
+  #run #nx,
+  #run #nx.em{height:auto;min-height:var(--run-nx-mh);max-height:none;line-height:var(--run-nx-lh);font-size:var(--run-nx-fs);font-weight:var(--run-nx-fw)}
+  #run #tot{height:auto;min-height:var(--run-tot-mh);max-height:none;line-height:var(--run-tot-lh);font-size:var(--run-tot-fs);font-weight:var(--run-tot-fw)}
   #run #bar{height:4px;min-height:4px;max-height:4px}
   #run #plus{
     grid-area:plus;
@@ -5538,7 +5599,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       </span>
       <span class="hist-entry-txt">
         <b>Historie</b>
-        <small id="hist-count">0 abgeschlossene Einheiten</small>
+        <small id="hist-count">0 Einheiten</small>
       </span>
       <i class="chev" aria-hidden="true"></i>
     </button>
@@ -5560,7 +5621,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       </span>
       <span class="hist-entry-txt">
         <b>Statistik</b>
-        <small id="stat-sub">Jahreskurve &amp; Übungs-Auswertung</small>
+        <small id="stat-sub">Kurve &amp; Übungen</small>
       </span>
       <i class="chev" aria-hidden="true"></i>
     </button>
@@ -5572,7 +5633,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
         </span>
         <span class="hist-entry-txt">
           <b>Erfolge</b>
-          <small id="ach-sub">Challenges &amp; Auszeichnungen</small>
+          <small id="ach-sub">Abzeichen &amp; Woche</small>
         </span>
         <span class="ach-sum-new" id="ach-new-badge" hidden>Neu</span>
         <i class="chev" aria-hidden="true"></i>
@@ -5585,7 +5646,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
         <div class="exh">Fortschritt &amp; Daten sichern</div>
         <span class="io-badge" id="backup-due-badge" hidden>Backup fällig</span>
       </div>
-      <p class="io-sub">Sichert XP, Level, Streaks, eigene Workouts und Design (inkl. Akzentfarbe) als Datei – nützlich vor dem Löschen von Browserdaten oder beim Gerätewechsel.</p>
+      <p class="io-sub">Export &amp; Import als JSON.</p>
       <p class="io-rem" id="backup-due-sub" hidden></p>
       <div class="io-grid">
         <button class="io-btn" id="wexp">
@@ -5597,7 +5658,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
           <span>Stand laden (.json)</span>
         </button>
       </div>
-      <p class="io-note">Speicherung erfolgt lokal auf diesem Gerät.</p>
+      <p class="io-note">Lokal gespeichert.</p>
       <input type="file" id="wfile" accept=".json,application/json" hidden>
     </section>
   </div>
@@ -5624,6 +5685,13 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       </button>
     </div>
   </div>
+  <div id="run-ex-card" class="run-ex-card" hidden>
+    <div class="run-ex-line">
+      <div id="ex-ico" class="run-ex-ico" aria-hidden="true"></div>
+      <div id="ex"></div>
+    </div>
+    <div id="excue"></div>
+  </div>
   <div id="tw">
     <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
       <path id="rp" d=""/>
@@ -5636,21 +5704,14 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <div id="pbar-marks"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
     </div>
   </div>
-  <div id="run-ex-card" class="run-ex-card" hidden>
-    <div class="run-ex-line">
-      <div id="ex-ico" class="run-ex-ico" aria-hidden="true"></div>
-      <div id="ex"></div>
-    </div>
-    <div id="excue"></div>
-  </div>
   <div class="run-meta">
+    <div id="info"></div>
+    <div id="nx"></div>
+    <div id="tot"></div>
     <div class="session-track" id="session-track">
       <div id="bar"><i></i></div>
       <div class="round-markers" id="round-markers" aria-hidden="true"></div>
     </div>
-    <div id="info"></div>
-    <div id="nx"></div>
-    <div id="tot"></div>
   </div>
   <button id="plus" hidden>+1 Runde</button>
   <div class="ctl">
@@ -8812,7 +8873,7 @@ function renderRunQuickSheet(){
     +`<div class="run-qtogs">`
     +qtog('beep','Signaltöne',cfg.beep!==false)
     +qtog('showPacingSector','Pacing-Sektor im Ring',cfg.showPacingSector!==false)
-    +qtog('showCues','Timer-Tipps (Technik)',cfg.showCues!==false)
+    +qtog('showCues','Timer-Tipps',cfg.showCues!==false)
     +`</div>`
     +`<div><span class="run-qsec-lbl">Timer-Layout</span><div class="run-qpills">${qLayouts.map(([k,n])=>`<button type="button" class="run-qpill ${cfg.layout===k?'on':''}" data-qlay="${k}"><span>${n}</span></button>`).join('')}</div></div>`
     +`<div><span class="run-qsec-lbl">Zahlenstil</span><div class="run-qpills">${NUMS.map(([k,n])=>`<button type="button" class="run-qpill ${cfg.num===k?'on':''}" data-qnum="${k}"><span>${n}</span></button>`).join('')}</div></div>`;
@@ -8852,7 +8913,7 @@ function startPhase(i){
   $('#info').textContent=cfg.mode==='amrap'?`Runden: ${rounds}`:(p.info||'');
   const em=p.t!=='work';
   const nxEl=$('#nx');
-  nxEl.className=em?'em':'';
+  nxEl.className='';
   nxEl.textContent=p.nx?(p.t==='prep'?'Erste Übung: ':em?'Als Nächstes: ':'Danach: ')+p.nx:'';
   fitSingleLine(nxEl);
   let s;
@@ -9133,6 +9194,7 @@ $('#run-qsheet').addEventListener('click',e=>{
       cfg.showCues=cfg.showCues===false;
       applyTheme();
       syncRunCueLine(ph[idx]);
+      const exEl=$('#ex');if(exEl){exEl.style.fontSize='';fitSingleLine(exEl);}
     }
     save();renderRunQuickSheet();
     return;
@@ -9243,10 +9305,10 @@ const PRESET_MIX_PLANS={
   'Basis-Welle':{d:4,emom:{iv:40,re:20},tab:{w:35,re:20},rs:40,pace:'balanced'}
 };
 const PRESET_DISPLAY_META={
-  'Full Body Marathon':{label:'Intervall',focus:'Ganzkörper-Rhythmus · saubere Technik · kontrollierte Pausen'},
-  'Basis-Welle':{label:'Mix',focus:'Zug, Druck, Core & Mobility'},
-  'Stange & Boden':{label:'Bodyweight',focus:'Klimmzug/Row · Liegestütz/Dips · Rumpf'},
-  'Minuten-Schliff':{label:'EMOM',focus:'Kettlebell/Swing · Schulter-Stabilität · Tempo-Wdh.'}
+  'Full Body Marathon':{label:'Intervall',focus:'Ganzkörper · Technik'},
+  'Basis-Welle':{label:'Mix',focus:'Zug · Druck · Core'},
+  'Stange & Boden':{label:'Bodyweight',focus:'Pull · Push · Rumpf'},
+  'Minuten-Schliff':{label:'EMOM',focus:'Kettlebell · Stabilität'}
 };
 const PRESETS_KEY='cal-workouts-presets-v3';
 let W={};
@@ -9878,7 +9940,7 @@ function renderAchievementsCard(now=Date.now()){
   const wk=m.challenges[0];
   const wkShown=Math.min(wk.current,wk.target);
 
-  if(sub)sub.textContent=`${unlockedCount} / ${totalCount} Auszeichnungen · Woche ${wkShown}/${wk.target}`;
+  if(sub)sub.textContent=`${unlockedCount}/${totalCount} · Woche ${wkShown}/${wk.target}`;
   if(newBadge){
     newBadge.hidden=unseenCount===0;
     newBadge.textContent=unseenCount===1?'Neu':`${unseenCount} Neu`;
@@ -9943,7 +10005,7 @@ function renderHistoryCount(){
   const el=$('#hist-count');
   if(!el)return;
   const n=loadHistory().length;
-  el.textContent=n===0?'Noch keine abgeschlossenen Einheiten':`${n} ${n===1?'abgeschlossene Einheit':'abgeschlossene Einheiten'}`;
+  el.textContent=n===0?'0 Einheiten':`${n} ${n===1?'Einheit':'Einheiten'}`;
 }
 function renderCalendarSummarySub(){
   const el=$('#cal-sub');
@@ -9960,7 +10022,7 @@ function renderCalendarSummarySub(){
     if(x&&x.date&&x.date.startsWith(ym))activeSet.add(x.date);
   });
   const cnt=activeSet.size;
-  el.textContent=cnt===0?'Monatsübersicht':`Monatsübersicht · ${cnt} ${cnt===1?'aktiver Tag':'aktive Tage'}`;
+  el.textContent=cnt===0?'Monatsübersicht':`${cnt} ${cnt===1?'Tag':'Tage'} aktiv`;
 }
 function openHistoryModal(){
   const modal=$('#hist-modal'),sheet=$('#hist-msheet');
@@ -12600,50 +12662,50 @@ function renderSet(){
       const sigPct=Math.round(clampSignalVol(cfg.signalVol)*100);
       const cdPct=Math.round(clampCdLevel(cfg.cdLevel)*100);
       const volCard=(id,lbl,help,val,min,max,step,stepAttr,stepSize)=>`<div class="srow vol vol-card${id==='svol'?' vol-card-top':''}">`
-        +`<div class="vol-head"><span>${lbl}<small>${help}</small></span><span class="sv" id="${id}-v">${val} %</span></div>`
+        +`<div class="vol-head"><span>${lbl}${help?`<small>${help}</small>`:''}</span><span class="sv" id="${id}-v">${val} %</span></div>`
         +`<div class="vol-ctrl"><button type="button" class="vol-btn" data-${stepAttr}="-${stepSize}" aria-label="${lbl} um ${stepSize} % verringern">${SPK1}</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lbl}" aria-valuetext="${val} %"><button type="button" class="vol-btn" data-${stepAttr}="${stepSize}" aria-label="${lbl} um ${stepSize} % erhöhen">${SPK2}</button></div>`
         +`</div>`;
       const vibSup=supportsVibration();
       h+='<span class="theme-sec-lbl">Audio &amp; Lautstärke</span>'
         +tog('beep',cfg.beep,'Soundeffekt')
-        +volCard('svol','Lautstärke','Grundlautstärke für alle Timer-Signale und Klicks.',volPct,0,100,1,'volstep',10)
-        +volCard('ssigvol','Signal-Lautstärke','Gesamtpegel der Cues relativ zur Musik – hebt Signale über laufende Hintergrundmusik.',sigPct,20,150,5,'sigvolstep',10)
+        +volCard('svol','Lautstärke','',volPct,0,100,1,'volstep',10)
+        +volCard('ssigvol','Signal-Lautstärke','Pegel über Musik',sigPct,20,150,5,'sigvolstep',10)
         +'<span class="theme-sec-lbl">Signale &amp; Countdowns</span>'
         +goRow('sound','Sounds & Signale',`${sLbl} · ${fLbl}`)
-        +tog('phaseSplit',cfg.phaseSplit===true,'Phasen-Signale trennen','Übungsstart hell/aufsteigend, Pause tiefer/abfallend')
-        +tog('roundRestCue',cfg.roundRestCue!==false,'Satzpause extra markieren','Längere Satzpause als Doppel-Tiefimpuls')
-        +tog('roundCountCue',!!cfg.roundCountCue,'Runden-Zählton','Am Rundenbeginn 1×/2×/3× kurzer Takt-Impuls (max. 3×)')
-        +volCard('scdlvl','Phasenpegel (Countdown)','Lautstärke der 3–2–1-Countdowns im Verhältnis zu Start- und Pausen-Signalen.',cdPct,40,80,5,'cdlvlstep',5)
-        +tog('tick',cfg.tick,'Tickender Ton','Jede Sekunde ein leiser Tick')
+        +tog('phaseSplit',cfg.phaseSplit===true,'Phasen-Signale trennen')
+        +tog('roundRestCue',cfg.roundRestCue!==false,'Satzpause extra markieren')
+        +tog('roundCountCue',!!cfg.roundCountCue,'Runden-Zählton')
+        +volCard('scdlvl','Phasenpegel (Countdown)','3–2–1 im Verhältnis',cdPct,40,80,5,'cdlvlstep',5)
+        +tog('tick',cfg.tick,'Tickender Ton')
         +'<span class="theme-sec-lbl">Haptik &amp; Feedback</span>'
         +(vibSup
-          ?tog('haptics',HapticEngine.isEnabled(),'Haptisches Feedback','Taptic Engine & Vibration bei Taps')
-          :tog('haptics',false,'Haptisches Feedback','Wird von diesem Browser/Gerät nicht unterstützt',true))
+          ?tog('haptics',HapticEngine.isEnabled(),'Haptisches Feedback')
+          :tog('haptics',false,'Haptisches Feedback','Nicht unterstützt',true))
         +'<span class="theme-sec-lbl">Sprachausgabe</span>'
-        +tog('voice',false,'Stimmassistent','Sprachansagen sind aktuell pausiert',VOICE_DISABLED,'Bald verfügbar')
+        +tog('voice',false,'Stimmassistent','Pausiert',VOICE_DISABLED,'Bald verfügbar')
         +goRow('voice','Stimme',VOICE_DISABLED?'Deaktiviert':(vo?vlabel(vo):'Automatisch'),VOICE_DISABLED)
         +goRow('rate','Sprechtempo',VOICE_DISABLED?'Deaktiviert':(RATES.find(r=>r[0]===cfg.rate)||RATES[1])[1],VOICE_DISABLED);
     }else if(sp.tab==='design'){
       const curThemeObj=THEME_PRESETS[resolveThemeId(cfg.theme)]||THEME_PRESETS['obsidian-violet'];
       const themeLabel=cfg.acc?'Eigenes Theme':curThemeObj.name;
       h+='<span class="theme-sec-lbl">Timer &amp; Darstellung</span>'
-        +goRow('layout','Timer-Layout',(LAYOUTS.find(l=>l[0]===cfg.layout)||LAYOUTS[0])[1],false,'Ring, Balken, Telemetry, Split-Stage, OLED & mehr')
-        +tog('showCues',cfg.showCues!==false,'Timer-Tipps','Kurzer Technik-Hinweis zur Übung unter dem Timer')
-        +goRow('theme','Darstellung',themeLabel,false,'Obsidian / Violet (Standard), 4 weitere Presets und Eigenes Theme')
-        +goRow('pc','Farben im Training','',false,'Eigene Farben für Belastung, Pause und Bereit')
-        +tog('showPacingSector',cfg.showPacingSector!==false,'Pacing-Sektor im Ring','Dezente Sektorfüllung im Fortschrittsring für die Phasenzeit')
+        +goRow('layout','Timer-Layout',(LAYOUTS.find(l=>l[0]===cfg.layout)||LAYOUTS[0])[1])
+        +tog('showCues',cfg.showCues!==false,'Timer-Tipps')
+        +goRow('theme','Darstellung',themeLabel)
+        +goRow('pc','Farben im Training','')
+        +tog('showPacingSector',cfg.showPacingSector!==false,'Pacing-Sektor im Ring','Sektorfüllung im Ring')
         +'<span class="theme-sec-lbl">Typografie &amp; Intro</span>'
-        +goRow('num','Zahlenstil',NUMS.find(x=>x[0]===cfg.num)[1],false,'Fett, dünn oder gleich breite Ziffern im Timer')
-        +goRow('font','Schriftart',(FONTS.find(f=>f[0]===cfg.font)||FONTS[0])[1],false,'Typografie für Timer-Zahlen, Buttons und Menüs')
-        +tog('intro',cfg.intro,'Startanimation','Kurzes 60→00-Intro beim Öffnen der App')
-        +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen<small>Setzt Preset (Obsidian / Violet), Akzent, Layout, Tipps und Sektor zurück</small></span></button>';
+        +goRow('num','Zahlenstil',NUMS.find(x=>x[0]===cfg.num)[1])
+        +goRow('font','Schriftart',(FONTS.find(f=>f[0]===cfg.font)||FONTS[0])[1])
+        +tog('intro',cfg.intro,'Startanimation')
+        +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen</span></button>';
     }else if(sp.tab==='info')h+=infoHtml();
     else{
       const wlSup=WakeLockManager.isSupported();
       h+=goRow('prep','Vorbereitung',cfg.prep?cfg.prep+' s':'Aus')
         +(wlSup
-          ?tog('wakelock',cfg.wakelock!==false,'Display an','Bildschirm bleibt während des Trainings aktiv')
-          :tog('wakelock',false,'Display an','Wird von diesem Browser/Gerät nicht unterstützt',true,'Nicht unterstützt'));
+          ?tog('wakelock',cfg.wakelock!==false,'Display an')
+          :tog('wakelock',false,'Display an','Nicht unterstützt',true,'Nicht unterstützt'));
     }
     h+=`<div class="snote" style="text-align:center;opacity:.68;margin-top:6px">EMOM Pro · Version ${APP_VERSION}</div>`;
   }else if(p==='guide')h+=guideHtml();
