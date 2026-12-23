@@ -11493,6 +11493,7 @@ const KNOWN_APP_STORAGE_KEYS=Object.freeze([
   'emom_haptics',
   'emom_start_sound',
   'emom_final_sound',
+  'emom_timer_layout',
   'emom-last-tip',
   'cal-workouts-presets-v3',
   'cal-workouts-presets-v1',
@@ -11503,6 +11504,14 @@ const KNOWN_APP_STORAGE_KEYS=Object.freeze([
   'cal-v096-theme-default',
   'cal-v097-obsidian-theme'
 ]);
+const REMOVED_TIMER_LAYOUT_IDS=Object.freeze(['compact','split','telemetry']);
+const normalizeTimerLayoutId=(v,fb)=>{
+  const defLay=(typeof fb==='string'&&fb)?fb:DEF().layout;
+  if(typeof v!=='string')return defLay;
+  const raw=v.trim().toLowerCase();
+  if(!raw||REMOVED_TIMER_LAYOUT_IDS.includes(raw))return defLay;
+  return LAYOUTS.some(l=>l[0]===raw)?raw:defLay;
+};
 const isAppStorageKey=k=>typeof k==='string'&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype'&&(KNOWN_APP_STORAGE_KEYS.includes(k)||/^(emom[-_]|cal-)/i.test(k));
 const cleanHexColor=(v,fb)=>{
   if(typeof v!=='string')return fb;
@@ -11518,9 +11527,14 @@ function sanitizeCfgBackup(raw){
     const n=clamp(val,fb,min,max);
     return Math.max(min,Math.min(max,Math.round(n*steps)/steps));
   };
-  const rawTh=(s.theme==='dark'||s.theme==='original-purple')?'obsidian-violet':s.theme;
+  const normKey=v=>typeof v==='string'?v.trim().toLowerCase():'';
+  const rawThIn=normKey(s.theme);
+  const rawTh=(rawThIn==='dark'||rawThIn==='original-purple')?'obsidian-violet':rawThIn;
+  const rawFont=normKey(s.font);
+  const rawNum=normKey(s.num);
+  const rawMode=normKey(s.mode);
   const out={
-    font:typeof s.font==='string'&&FONTS.some(f=>f[0]===s.font)?s.font:def.font,
+    font:rawFont&&FONTS.some(f=>f[0]===rawFont)?rawFont:def.font,
     vol:Math.round(clamp(s.vol,def.vol,0,1)*100)/100,
     signalVol:clampStep(s.signalVol,def.signalVol,0.2,1.5,20),
     tick:typeof s.tick==='boolean'?s.tick:def.tick,
@@ -11531,13 +11545,12 @@ function sanitizeCfgBackup(raw){
     roundRestCue:typeof s.roundRestCue==='boolean'?s.roundRestCue:def.roundRestCue,
     roundCountCue:typeof s.roundCountCue==='boolean'?s.roundCountCue:def.roundCountCue,
     cdLevel:clampStep(s.cdLevel,def.cdLevel,0.4,0.8,20),
-    audioPunch:typeof s.audioPunch==='boolean'?s.audioPunch:def.audioPunch,
-    layout:typeof s.layout==='string'&&LAYOUTS.some(l=>l[0]===s.layout)?s.layout:def.layout,
+    layout:normalizeTimerLayoutId(s.layout,def.layout),
     voiceName:typeof s.voiceName==='string'?s.voiceName:'',
     rate:clamp(s.rate,def.rate,0.5,2.0),
     theme:VALID_THEMES.includes(rawTh)?rawTh:def.theme,
     acc:(s.acc===''||s.acc==null)?'':cleanHexColor(s.acc,''),
-    num:s.num==='bold'||s.num==='thin'||s.num==='mono'?s.num:def.num,
+    num:rawNum&&NUMS.some(n=>n[0]===rawNum)?rawNum:def.num,
     intro:typeof s.intro==='boolean'?s.intro:def.intro,
     showCues:typeof s.showCues==='boolean'?s.showCues:def.showCues,
     showPacingSector:typeof s.showPacingSector==='boolean'?s.showPacingSector:def.showPacingSector,
@@ -11547,7 +11560,7 @@ function sanitizeCfgBackup(raw){
       rest:cleanHexColor(s.pc&&s.pc.rest,def.pc.rest),
       prep:cleanHexColor(s.pc&&s.pc.prep,def.pc.prep)
     },
-    mode:Object.prototype.hasOwnProperty.call(MODES,s.mode)?String(s.mode):def.mode,
+    mode:rawMode&&Object.prototype.hasOwnProperty.call(MODES,rawMode)?rawMode:def.mode,
     prep:Math.round(clamp(s.prep,def.prep,0,60)),
     voice:VOICE_DISABLED?false:Boolean(s.voice),
     beep:typeof s.beep==='boolean'?s.beep:def.beep,
@@ -11572,6 +11585,7 @@ function sanitizeCfgBackup(raw){
       s:Math.round(clamp(s.rest&&s.rest.s,def.rest.s,10,600))
     }
   };
+  if(typeof s.audioPunch==='boolean')out.audioPunch=s.audioPunch;
   return out;
 }
 function extractAudioBackup(cleanCfg){
@@ -11593,7 +11607,6 @@ function extractAudioBackup(cleanCfg){
     roundCountCue:Boolean(c.roundCountCue),
     cdLevel:c.cdLevel,
     cdLevelPct:cdPct,
-    audioPunch:Boolean(c.audioPunch),
     sliders:{svol:volPct,ssigvol:sigPct,scdlvl:cdPct}
   };
 }
@@ -11720,6 +11733,7 @@ function buildFullStorageSnapshot(){
   storage['emom_haptics']=HapticEngine.isEnabled()?'true':'false';
   storage[START_SND_KEY]=cleanCfg.startSnd;
   storage[FINAL_SND_KEY]=cleanCfg.finalSnd;
+  storage[TIMER_LAYOUT_KEY]=cleanCfg.layout;
 
   return {
     app:'EMOM Pro',
@@ -11738,6 +11752,8 @@ function buildFullStorageSnapshot(){
       font:cleanCfg.font,
       num:cleanCfg.num,
       intro:cleanCfg.intro,
+      showCues:cleanCfg.showCues,
+      showPacingSector:cleanCfg.showPacingSector,
       pc:Object.assign({},cleanCfg.pc)
     },
     gamification:{
@@ -11843,7 +11859,10 @@ function extractBackupPreview(parsed,fileName){
   };
 
   const verRaw=typeof obj.appVersion==='string'?obj.appVersion:(typeof obj.version==='string'?obj.version:null);
-  const schemaNum=Number.isFinite(Number(obj.schemaVersion))?Math.floor(Number(obj.schemaVersion)):null;
+  const rawSchema=obj.schemaVersion;
+  const schemaNum=(rawSchema!==null&&rawSchema!==undefined&&rawSchema!==''&&Number.isFinite(Number(rawSchema))&&Math.floor(Number(rawSchema))>0)
+    ?Math.floor(Number(rawSchema))
+    :null;
   const exportedLabel=formatBackupDate(obj.exportDate||obj.exportedAt)
     ||(hasSnapshot
       ?(schemaNum?`Snapshot (Schema v${schemaNum})`:'Snapshot-Backup')
@@ -11890,14 +11909,30 @@ function extractBackupPreview(parsed,fileName){
   }
 
   const snapCfg=hasSnapshot?readJson('cal-timer2'):null;
+  const snapLayoutRaw=entryMap&&entryMap.has(TIMER_LAYOUT_KEY)?String(entryMap.get(TIMER_LAYOUT_KEY)||'').trim():'';
   const dObj=snapCfg||(hasSettings?obj.settings:(hasDesign?obj.design:null));
-  let themeLabel=null,accColor=null;
+  let themeLabel=null,accColor=null,layoutLabel=null;
   if(dObj&&typeof dObj==='object'&&!Array.isArray(dObj)){
     const themeMap={'obsidian-violet':'Obsidian / Violet','original-purple':'Obsidian / Violet',carbon:'Carbon / Signal',ice:'Ice / Steel',amber:'Amber / Forge',acid:'Acid / Volt',dark:'Obsidian / Violet',light:'Hell',auto:'Auto'};
-    if(typeof dObj.theme==='string'&&themeMap[dObj.theme])themeLabel=themeMap[dObj.theme];
+    const rawTh=typeof dObj.theme==='string'?dObj.theme.trim().toLowerCase():'';
+    if(rawTh&&themeMap[rawTh])themeLabel=themeMap[rawTh];
     if(typeof dObj.acc==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(dObj.acc.trim())){
       accColor=dObj.acc.trim().toLowerCase();
     }
+  }
+  const rawLayCandidate=snapLayoutRaw&&LAYOUTS.some(l=>l[0]===snapLayoutRaw.toLowerCase())
+    ?snapLayoutRaw
+    :(dObj&&typeof dObj.layout==='string'&&dObj.layout.trim()
+      ?dObj.layout
+      :(hasDesign&&typeof obj.design.layout==='string'&&obj.design.layout.trim()
+        ?obj.design.layout
+        :(snapLayoutRaw||'')));
+  if(rawLayCandidate){
+    const rawLay=rawLayCandidate.trim().toLowerCase();
+    const normLay=normalizeTimerLayoutId(rawLay,DEF().layout);
+    const layMeta=LAYOUTS.find(l=>l[0]===normLay);
+    const layName=layMeta?layMeta[1]:normLay;
+    layoutLabel=(rawLay!==normLay)?`${layName} (Fallback für „${rawLayCandidate.trim()}“)`:layName;
   }
 
   let audioTxt=null;
@@ -11920,6 +11955,7 @@ function extractBackupPreview(parsed,fileName){
     extCount,
     themeLabel,
     accColor,
+    layoutLabel,
     audioTxt,
     keyCount:hasSnapshot?validEntries.length:null
   };
@@ -11948,6 +11984,7 @@ function openImportPreview(parsed,fileName){
       :esc(info.themeLabel);
     rows.push(`<div class="gam-row"><small>Theme &amp; Akzentfarbe</small><b>${accPart}</b></div>`);
   }
+  if(info.layoutLabel)rows.push(`<div class="gam-row"><small>Timer-Layout</small><b>${esc(info.layoutLabel)}</b></div>`);
   if(info.audioTxt)rows.push(`<div class="gam-row"><small>Ton &amp; Pegel</small><b>${esc(info.audioTxt)}</b></div>`);
   if(info.keyCount!==null){
     rows.push(`<div class="gam-row"><small>Enthaltene Einträge</small><b>${info.keyCount} Keys</b></div>`);
@@ -12016,6 +12053,7 @@ function applyBackupPayload(parsed){
       }catch(err){}
 
       let rawCfgFromSnapshot=null;
+      let rawLayoutFromSnapshot='';
       let parsedGamFromSnapshot=null;
       let snapshotHadExt=false,snapshotHadAch=false;
       for(const [k,v] of validEntries){
@@ -12023,6 +12061,8 @@ function applyBackupPayload(parsed){
         try{
           if(k==='cal-timer2'){
             rawCfgFromSnapshot=JSON.parse(rawStr);
+          }else if(k===TIMER_LAYOUT_KEY){
+            rawLayoutFromSnapshot=rawStr;
           }else if(k==='cal-workouts'){
             const rawW=JSON.parse(rawStr);
             const nextW={};
@@ -12082,8 +12122,8 @@ function applyBackupPayload(parsed){
         const baseForSettings=rawCfgFromSnapshot?mergedCfg:Object.assign(mergedCfg,obj.settings,{pc:Object.assign({},mergedCfg.pc,obj.settings.pc)});
         if(!rawCfgFromSnapshot){mergedCfg=baseForSettings;designApplied=true;audioApplied=true;}
         else{
-          for(const k of ['signalVol','phaseSplit','roundRestCue','roundCountCue','cdLevel','audioPunch']){
-            if(mergedCfg[k]===undefined&&obj.settings[k]!==undefined)mergedCfg[k]=obj.settings[k];
+          for(const k of ['signalVol','phaseSplit','roundRestCue','roundCountCue','cdLevel','audioPunch','showCues','showPacingSector','wakelock','layout','font','num','theme','acc','intro','mode','prep']){
+            if((rawCfgFromSnapshot[k]===undefined||mergedCfg[k]===undefined)&&obj.settings[k]!==undefined)mergedCfg[k]=obj.settings[k];
           }
         }
       }
@@ -12102,9 +12142,14 @@ function applyBackupPayload(parsed){
         mergedCfg=Object.assign(mergedCfg,obj.design,{pc:Object.assign({},mergedCfg.pc,obj.design.pc)});
         designApplied=true;
       }
+      const normSnapLay=typeof rawLayoutFromSnapshot==='string'?rawLayoutFromSnapshot.trim().toLowerCase():'';
+      if(normSnapLay&&LAYOUTS.some(l=>l[0]===normSnapLay)){
+        mergedCfg.layout=normSnapLay;
+      }
       cfg=sanitizeCfgBackup(mergedCfg);
       localStorage.setItem('cal-timer2',JSON.stringify(cfg));
       try{
+        localStorage.setItem(TIMER_LAYOUT_KEY,cfg.layout);
         localStorage.setItem(START_SND_KEY,cfg.startSnd);
         localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);
       }catch(err){}
@@ -12124,6 +12169,10 @@ function applyBackupPayload(parsed){
       try{
         localStorage.setItem('cal-v0113-ui','1');
         localStorage.setItem('cal-v092-emom','1');
+        localStorage.setItem('cal-v094-phasesplit','1');
+        localStorage.setItem('cal-v095-pacingsector','1');
+        localStorage.setItem('cal-v096-theme-default','1');
+        localStorage.setItem('cal-v097-obsidian-theme','1');
         localStorage.setItem(PRESETS_KEY,'1');
       }catch(err){}
 
@@ -12166,6 +12215,7 @@ function applyBackupPayload(parsed){
         }
       }
       try{
+        localStorage.setItem(TIMER_LAYOUT_KEY,cfg.layout);
         localStorage.setItem(START_SND_KEY,cfg.startSnd);
         localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);
       }catch(err){}
