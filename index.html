@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>EMOM – Every Minute On the Minute</title>
+<title>EMOM Pro</title>
 <meta name="theme-color" content="#0b0c0e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,6 +44,7 @@
   --t-rest:#ffffff;
   --c-prep:#D49022;
   --t-prep:#111111;
+  --streak-flame:#D97A4A;
   --nav-h:54px;
 }
 :root:is([data-theme="obsidian-violet"],[data-theme="original-purple"]){
@@ -146,6 +147,7 @@
   --danger:#c93232;
   --danger-soft:rgba(201,50,50,.12);
   --cal-ext:#0f766e;
+  --streak-flame:#C45F2D;
 }
 *{
   box-sizing:border-box;
@@ -3326,6 +3328,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   max-height:4.5rem;
   padding:0;
   box-sizing:border-box;
+  border:0;
+  outline:none;
+  background:transparent;
+  box-shadow:none;
+  filter:none;
 }
 .gam-bar-top .gam-lvl{
   font-size:.94rem;
@@ -3357,9 +3364,9 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   flex-shrink:0;
   color:var(--fg);
 }
-.gam-streak-pill svg{width:15px;height:15px;color:var(--rank-c,var(--acc));flex-shrink:0;display:block;transform:scale(1.05);transform-origin:center}
+.gam-streak-pill svg{width:15px;height:15px;color:var(--streak-flame,#D97A4A);flex-shrink:0;display:block}
 .gam-streak-pill.idle{color:var(--mut)}
-.gam-streak-pill.idle svg{color:var(--mut)}
+.gam-streak-pill.idle svg{color:var(--streak-flame,#D97A4A);opacity:.38;filter:saturate(.25)}
 .gam-freeze-pill{
   display:inline-flex;
   align-items:center;
@@ -3529,7 +3536,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   stroke-linejoin:round;
 }
 :root[data-theme="light"] .gam-rank-ico{
-  filter:drop-shadow(0 2px 5px rgba(15,23,42,.26)) drop-shadow(0 1px 4px color-mix(in srgb,var(--rank-c,var(--acc)) 28%,transparent));
+  filter:none;
 }
 :root[data-theme="light"] .ath-emblem{
   filter:drop-shadow(0 6px 14px rgba(15,23,42,.24)) drop-shadow(0 2px 8px color-mix(in srgb,var(--rank-c,var(--acc)) 30%,transparent));
@@ -3558,6 +3565,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 @keyframes legendAuraLight{
   from{filter:drop-shadow(0 3px 7px rgba(15,23,42,.26)) drop-shadow(0 0 8px rgba(217,119,6,.42))}
   to{filter:drop-shadow(0 4px 10px rgba(15,23,42,.30)) drop-shadow(0 0 14px rgba(217,119,6,.66))}
+}
+.gam-bar .rank-aura-legend,
+:root[data-theme="light"] .gam-bar .rank-aura-legend{
+  animation:none;
+  filter:none;
 }
 
 /* Unified Athlete Status Hero (Workouts Tab) – deckende Fläche mit ruhigem Fade in den Tab */
@@ -3816,9 +3828,9 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.ath-streak svg{width:13px;height:13px;color:var(--rank-c,var(--acc));flex-shrink:0;display:block;transform:scale(1.05);transform-origin:center}
+.ath-streak svg{width:14px;height:14px;color:var(--streak-flame,#D97A4A);flex-shrink:0;display:block}
 .ath-streak.idle{color:var(--mut)}
-.ath-streak.idle svg{color:var(--mut)}
+.ath-streak.idle svg{color:var(--streak-flame,#D97A4A);opacity:.38;filter:saturate(.25)}
 .ath-freezes{
   display:inline-flex;
   align-items:center;
@@ -5231,13 +5243,14 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .gam-flame{
   width:38px;height:38px;
   border-radius:12px;
-  background:color-mix(in srgb,var(--rank-c,var(--acc)) 16%,var(--card));
-  color:var(--rank-c,var(--acc));
+  background:color-mix(in srgb,var(--streak-flame,#D97A4A) 14%,var(--card));
+  color:var(--streak-flame,#D97A4A);
   display:grid;
   place-items:center;
   flex-shrink:0;
 }
-.gam-flame svg{width:15px;height:15px;flex-shrink:0;display:block;transform:scale(1.05);transform-origin:center}
+.gam-flame.idle{opacity:.42;filter:saturate(.25)}
+.gam-flame svg{width:19px;height:19px;flex-shrink:0;display:block}
 .gam-smain{font-size:1rem;font-weight:800}
 .gam-ssub{font-size:.76rem;color:var(--mut);margin-top:2px;line-height:1.3}
 .gam-shields{
@@ -5883,7 +5896,7 @@ const DEF=()=>({
   mode:'emom',prep:10,voice:false,beep:true,
   ex:['Squats','Liegestütze','Klimmzüge','Dips'],
   customEx:[],
-  emom:{d:3,iv:60,re:0,rs:0},
+  emom:{d:3,iv:40,re:20,rs:0},
   tab:{d:3,w:20,re:10,rs:60},
   amrap:{m:12},
   rest:{s:90}
@@ -5894,6 +5907,7 @@ try{
   const s=JSON.parse(localStorage.getItem('cal-timer2')||'null');
   if(s){
     cfg=Object.assign(DEF(),s);
+    if(!cfg.mode||!MODES[cfg.mode])cfg.mode='emom';
     cfg.showCues=cfg.showCues!==false;
     cfg.showPacingSector=cfg.showPacingSector!==false;
     for(const k of ['emom','tab','amrap','rest'])cfg[k]=Object.assign(DEF()[k],s[k]);
@@ -6521,7 +6535,7 @@ function exIcon(name){
 
 const SYMBOL_KEY_WHITELIST=Object.freeze(['flame','bolt']);
 const APP_SYMBOL_SVGS=Object.freeze({
-  flame:'<svg class="emom-ico emom-ico-flame" data-icon="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 3.2-1.2 5.3-3 7.2C7.4 10.9 6 12.7 6 15.2A6 6 0 0 0 18 15c0-3.3-2.1-6.1-4.3-8.4-.7-.8-1.4-2.3-1.7-4.6zm0 16.5a2.8 2.8 0 0 1-2.8-2.8c0-1.4.9-2.4 2.1-3.6.5-.5 1-1.1 1.3-1.8.8 1.2 2.2 2.9 2.2 5.2 0 1.7-1.2 3-2.8 3z"/></svg>',
+  flame:'<svg class="emom-ico emom-ico-flame" data-icon="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c.4 3-1.1 4.9-2.8 6.7C7.6 11.2 6.5 12.9 6.5 15.1a5.5 5.5 0 0 0 11 0c0-3-1.9-5.5-3.9-7.6-.6-.7-1.2-2-1.6-4.7z" fill="currentColor" fill-opacity=".2"/><path d="M12 18.8a2.4 2.4 0 0 1-2.4-2.4c0-1.2.8-2.1 1.7-3 .4-.4.8-.9 1.1-1.5.7 1 1.9 2.4 1.9 4.4a2.4 2.4 0 0 1-2.3 2.5z" fill="currentColor" fill-opacity=".82" stroke="none"/></svg>',
   bolt:'<svg class="emom-ico emom-ico-bolt" data-icon="bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2L4.5 13.5H11L9.8 22L19.5 10.5H13L13.2 2Z"/></svg>'
 });
 function normalizeSymbolKey(key,fallback='bolt'){
@@ -6813,7 +6827,7 @@ function generateCalisthenicsWorkout(opts={}){
   };
 }
 
-let genCfg={mode:'tab',pace:'balanced',level:2,equipment:['bodyweight'],goal:'balanced',minutes:12};
+let genCfg={mode:'emom',pace:'balanced',level:2,equipment:['bodyweight'],goal:'balanced',minutes:12};
 let activeGenMix=null;
 let genOpen=false;
 const GEN_LBL={
@@ -6831,7 +6845,7 @@ function formatEquipSummary(list){
 function renderGeneratorCard(){
   const host=$('#gen-wrap');
   if(!host)return;
-  if(genCfg.mode!=='emom'&&genCfg.mode!=='mix'&&genCfg.mode!=='tab')genCfg.mode='tab';
+  if(genCfg.mode!=='emom'&&genCfg.mode!=='mix'&&genCfg.mode!=='tab')genCfg.mode='emom';
   if(genCfg.pace!=='tight'&&genCfg.pace!=='relaxed'&&genCfg.pace!=='balanced')genCfg.pace='balanced';
   const summary=`${GEN_LBL.mode[genCfg.mode]} · Pause: ${GEN_LBL.pace[genCfg.pace]} · ${GEN_LBL.goal[genCfg.goal]} · ${genCfg.minutes} Min`;
   host.innerHTML=`<details class="gen-card" id="gen-card"${genOpen?' open':''}>
@@ -8254,10 +8268,10 @@ const GamificationEngine=(()=>{
     const lv=calcLevelInfo(state.totalXp);
     const sv=getStreakView(state);
     const rank=lv.rank;
-    el.style.setProperty('--rank-c',rank.color);
+    el.style.removeProperty('--rank-c');
     el.innerHTML=`
       <button type="button" class="gam-bar-center" data-rankmodal="1" aria-label="Ränge und Wappen anzeigen">
-        <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,43,'bar')}</span>
+        <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,43,'bar',false)}</span>
       </button>
       <div class="gam-bar-body">
         <div class="gam-bar-top">
@@ -8520,7 +8534,7 @@ const GamificationEngine=(()=>{
       <div class="gam-card">
         <div class="gam-streak-box">
           <div class="gam-streak-l">
-            <div class="gam-flame">${FLAME_SVG}</div>
+            <div class="gam-flame${res.streak.active>0?'':' idle'}">${FLAME_SVG}</div>
             <div>
               <div class="gam-smain">${res.streak.active} ${res.streak.active===1?'Tag':'Tage'} Streak</div>
               <div class="gam-ssub">${esc(res.streakStatusNote||res.streak.note)}</div>
