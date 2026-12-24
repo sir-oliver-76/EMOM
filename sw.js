@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emom-pro-static-v0.9.2';
+const CACHE_NAME = 'emom-pro-static-v0.9.4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -6,7 +6,10 @@ const STATIC_ASSETS = [
   '/icon-192.png',
   '/icon-512.png',
   '/icon-maskable-512.png',
-  '/apple-touch-icon.png'
+  '/apple-touch-icon.png',
+  '/src/i18n/index.js',
+  '/src/i18n/de.json',
+  '/src/i18n/en.json'
 ];
 
 self.addEventListener('install', (event) => {
