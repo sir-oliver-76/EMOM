@@ -1998,8 +1998,8 @@ button.wdel svg{width:16px;height:16px}
   max-height:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:5px;
-  margin:clamp(2px,.8dvh,8px) 0 0;
-  padding:2px 8px;
+  margin:auto 0;
+  padding:0 8px;
   background:transparent;
   border:0;
   border-radius:0;
@@ -2019,7 +2019,7 @@ button.wdel svg{width:16px;height:16px}
 #ex{
   min-width:0;width:auto;max-width:100%;flex:0 1 auto;
   height:auto;
-  min-height:clamp(36px,5.4dvh,52px);
+  min-height:0;
   max-height:clamp(46px,6.8dvh,64px);
   line-height:1.06;
   letter-spacing:-.015em;
@@ -2052,7 +2052,7 @@ button.wdel svg{width:16px;height:16px}
 :root[data-cues="0"] #ex,
 .run-ex-card:has(#excue:empty) #ex{
   height:auto;
-  min-height:clamp(42px,6.4dvh,62px);
+  min-height:0;
   max-height:calc(2 * 1.06em);
   line-height:1.05;
   letter-spacing:-.02em;
@@ -2083,13 +2083,14 @@ button.wdel svg{width:16px;height:16px}
 #tw{
   display:grid;place-items:center;
   width:100%;
-  margin:auto 0;
+  margin:0 0 auto;
   height:clamp(116px,min(68vw,32dvh,62vmin),298px);
   min-height:clamp(116px,min(68vw,32dvh,62vmin),298px);
   max-height:clamp(116px,min(68vw,32dvh,62vmin),298px);
   flex-shrink:0;
   box-sizing:border-box;
 }
+#run.done #tw{margin:auto 0}
 #ring{display:none;overflow:visible}
 #ring circle{fill:none;stroke-width:4.0}
 #ring .rb{stroke:rgba(255,255,255,.22)}
@@ -2316,12 +2317,12 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=ring] #rf{stroke:var(--ringc,#1FA354);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ringc,#1FA354) 36%,transparent))}
 [data-layout=ring] #bar i{background:var(--ringc,#1FA354)}
 [data-layout=ring] #lab{background:var(--pglow,color-mix(in srgb,var(--pc) 15%,transparent));border:1px solid color-mix(in srgb,var(--pc) 42%,transparent);color:var(--ringc)}
-[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:clamp(188px,min(80vw,42dvh,80vmin),388px);height:clamp(188px,min(80vw,42dvh,80vmin),388px);min-height:clamp(188px,min(80vw,42dvh,80vmin),388px);max-height:clamp(188px,min(80vw,42dvh,80vmin),388px);aspect-ratio:1;margin:auto 0;padding:0}
+[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:clamp(188px,min(80vw,42dvh,80vmin),388px);height:clamp(188px,min(80vw,42dvh,80vmin),388px);min-height:clamp(188px,min(80vw,42dvh,80vmin),388px);max-height:clamp(188px,min(80vw,42dvh,80vmin),388px);aspect-ratio:1;margin:0 0 auto;padding:0}
 [data-layout=ring] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 [data-layout=ring] #time{font-size:clamp(2.85rem,min(19.2vw,12dvh,18.8vmin),6.35rem);max-width:84%;padding:0 4px;box-sizing:border-box;text-align:center;position:relative}
 [data-layout=ring] .ctl button{border-radius:999px}
 
-[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:clamp(188px,min(80vw,42dvh,80vmin),388px);height:clamp(188px,min(80vw,42dvh,80vmin),388px);min-height:clamp(188px,min(80vw,42dvh,80vmin),388px);max-height:clamp(188px,min(80vw,42dvh,80vmin),388px);aspect-ratio:1;margin:auto 0;padding:0}
+[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:clamp(188px,min(80vw,42dvh,80vmin),388px);height:clamp(188px,min(80vw,42dvh,80vmin),388px);min-height:clamp(188px,min(80vw,42dvh,80vmin),388px);max-height:clamp(188px,min(80vw,42dvh,80vmin),388px);aspect-ratio:1;margin:0 0 auto;padding:0}
 [data-layout=combo] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 [data-layout=combo] #ring .rb{stroke:currentColor;stroke-opacity:.25}
 [data-layout=combo] #rp{fill:currentColor;fill-opacity:.10;stroke:none}
@@ -2340,6 +2341,7 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=bar] #tw{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(12px,2.4dvh,20px);
+  margin:0 0 auto;
   height:clamp(136px,27dvh,230px);min-height:clamp(136px,27dvh,230px);max-height:clamp(136px,27dvh,230px);
 }
 [data-layout=bar] #time{font-size:clamp(3.3rem,min(26vw,21dvh),9.4rem);line-height:.95}
@@ -2412,7 +2414,7 @@ button.wdel svg{width:16px;height:16px}
   min-height:clamp(188px,min(80vw,42dvh,80vmin),388px);
   max-height:clamp(188px,min(80vw,42dvh,80vmin),388px);
   aspect-ratio:1;
-  margin:auto 0;
+  margin:0 0 auto;
   padding:0;
   flex-shrink:0;
   box-sizing:border-box;
@@ -2508,7 +2510,7 @@ button.wdel svg{width:16px;height:16px}
   border-radius:6px;color:var(--pc);letter-spacing:.16em;
 }
 [data-layout=oled] #tw{
-  margin:auto 0;
+  margin:0 0 auto;
   height:auto;min-height:clamp(112px,24dvh,240px);max-height:none;
 }
 [data-layout=oled] #time{
@@ -2594,7 +2596,7 @@ button.wdel svg{width:16px;height:16px}
   min-height:clamp(188px,min(80vw,42dvh,80vmin),388px);
   max-height:clamp(188px,min(80vw,42dvh,80vmin),388px);
   aspect-ratio:1;
-  margin:auto 0;
+  margin:0 0 auto;
   padding:0;
 }
 :is([data-layout=dotmatrix],[data-layout=dotmatrixdepth],[data-layout=ringmatrix]) #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -2903,17 +2905,16 @@ button.wdel svg{width:16px;height:16px}
   }
   #run .run-topbar{grid-area:topbar;align-self:start;height:clamp(30px,9dvh,38px);min-height:clamp(30px,9dvh,38px);max-height:clamp(30px,9dvh,38px)}
   #run .run-ex-card{
-    --run-ex-h:clamp(68px,19dvh,88px);
     grid-area:excard;margin:0;align-self:center;
-    height:var(--run-ex-h);min-height:var(--run-ex-h);max-height:var(--run-ex-h);
+    height:auto;min-height:0;max-height:none;
     padding:0 4px;
   }
   #run #lab{height:22px;min-height:22px;max-height:22px;font-size:.7rem}
   #run #ex{
-    height:auto;min-height:clamp(26px,7dvh,36px);max-height:none;
+    height:auto;min-height:0;max-height:none;
     line-height:1.1;font-size:clamp(1.22rem,min(4.8vw,8.2dvh),1.82rem);
   }
-  #run #excue{min-height:calc(2 * 1.25em);max-height:calc(2 * 1.25em);line-height:1.25;font-size:clamp(.7rem,min(2.1vw,3.3dvh),.84rem)}
+  #run #excue{min-height:0;max-height:calc(2 * 1.25em);line-height:1.25;font-size:clamp(.7rem,min(2.1vw,3.3dvh),.84rem)}
   :root[data-cues="0"] #run #ex,
   #run .run-ex-card:has(#excue:empty) #ex{
     max-height:calc(2 * 1.08em);
@@ -6438,9 +6439,27 @@ const EmomI18n=(()=>{
   if(DICTS.en&&!DICTS.en.share)DICTS.en.share={action:'Share',title:'Share',whatsapp:'WhatsApp',sms:'SMS',save:'Save',more:'More',previewAlt:'Share card preview',rendering:'Rendering image…',saved:'Saved as PNG',savedAttachHint:'Image saved – attach it in {app}',shared:'Shared',copiedAndSaved:'Image saved & text copied',error:'Could not create image',openApp:'Open {app}',summaryKicker:'Workout complete',summaryRankUpKicker:'Rank up',summaryLevelUpKicker:'Level up',badgeKicker:'Achievement',rankKicker:'Rank Crest',rankShowcaseTitle:'Crest Showcase',rankShowcaseAria:'{rank} – open crest showcase',rankStatusHint:'9:16 status image for WhatsApp',shareSummaryText:'{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro',shareBadgeText:'{title} ({tier}) – {desc} · EMOM Pro',shareRankText:'{rank} · {range} – EMOM Pro',metricXp:'XP',metricLevel:'Level',metricStreak:'Streak',statusUnlocked:'Unlocked',statusLocked:'Locked'};
   if(DICTS.de&&DICTS.de.share&&!DICTS.de.share.rankMotto)DICTS.de.share.rankMotto=Object.assign({},RANK_MOTTO_FALLBACKS.de);
   if(DICTS.en&&DICTS.en.share&&!DICTS.en.share.rankMotto)DICTS.en.share.rankMotto=Object.assign({},RANK_MOTTO_FALLBACKS.en);
+  const RANK_NAME_FALLBACKS={
+    de:{r0:'Einsteiger',r1:'Taktgeber',r2:'Maschine',r3:'Unaufhaltsam',r4:'Eisenlunge',r5:'EMOM-Legende'},
+    en:{r0:'Rookie',r1:'Pacesetter',r2:'Machine',r3:'Unstoppable',r4:'Iron Lung',r5:'EMOM Legend'},
+    es:{r0:'Novato',r1:'Marcador',r2:'Máquina',r3:'Imparable',r4:'Pulmón de Acero',r5:'Leyenda EMOM'},
+    pt:{r0:'Iniciante',r1:'Ritmo Certo',r2:'Máquina',r3:'Imparável',r4:'Pulmão de Aço',r5:'Lenda EMOM'},
+    fr:{r0:'Débutant',r1:'Meneur',r2:'Machine',r3:'Inarrêtable',r4:'Poumon d’Acier',r5:'Légende EMOM'}
+  };
+  const HERO_LABEL_FALLBACKS={
+    es:{statusAria:'Estado de entrenamiento',ranksAria:'Ver rangos y emblemas',levelAria:'Ver rangos y nivel',level:'Nivel',lvShort:'Nv.',xpProgress:'Progreso de XP',freezeTitle:'Congelaciones de racha disponibles'},
+    pt:{statusAria:'Status de treino',ranksAria:'Ver patentes e emblemas',levelAria:'Ver patentes e nível',level:'Nível',lvShort:'Nv.',xpProgress:'Progresso de XP',freezeTitle:'Proteções de sequência disponíveis'},
+    fr:{statusAria:'Statut d’entraînement',ranksAria:'Voir les rangs et emblèmes',levelAria:'Voir les rangs et le niveau',level:'Niveau',lvShort:'Nv.',xpProgress:'Progression XP',freezeTitle:'Gels de série disponibles'}
+  };
+  if(DICTS.de&&DICTS.de.rank)Object.keys(RANK_NAME_FALLBACKS.de).forEach(k=>{if(!DICTS.de.rank[k])DICTS.de.rank[k]=RANK_NAME_FALLBACKS.de[k];});
+  if(DICTS.en&&DICTS.en.rank)Object.keys(RANK_NAME_FALLBACKS.en).forEach(k=>{if(!DICTS.en.rank[k])DICTS.en.rank[k]=RANK_NAME_FALLBACKS.en[k];});
   if(DICTS.de&&DICTS.de.layout&&!DICTS.de.layout.warp){DICTS.de.layout.warp='Warp / Vortex';DICTS.de.layout.warpSub='Raum-Tunnel & Twist-Ringe';DICTS.de.layout.warpShort='Warp';}
   if(DICTS.en&&DICTS.en.layout&&!DICTS.en.layout.warp){DICTS.en.layout.warp='Warp / Vortex';DICTS.en.layout.warpSub='Twisted tunnel & vortex rings';DICTS.en.layout.warpShort='Warp';}
-  if(typeof window!=='undefined')window.__EMOM_RANK_MOTTO_FALLBACKS=RANK_MOTTO_FALLBACKS;
+  if(typeof window!=='undefined'){
+    window.__EMOM_RANK_MOTTO_FALLBACKS=RANK_MOTTO_FALLBACKS;
+    window.__EMOM_RANK_NAME_FALLBACKS=RANK_NAME_FALLBACKS;
+    window.__EMOM_HERO_LABEL_FALLBACKS=HERO_LABEL_FALLBACKS;
+  }
   let currentPref='system',currentLocale='en';
   const normalizeLocale=code=>{
     if(typeof code!=='string')return null;
@@ -6578,9 +6597,45 @@ const exCueLabel=exObj=>{
   if(!exObj)return '';
   return exObj.id?t('cue.'+exObj.id,undefined,exObj.cue||''):(exObj.cue||'');
 };
+const detectExtendedLocale=()=>{
+  const pref=EmomI18n.getPref();
+  const active=EmomI18n.getLocale();
+  if(active==='es'||active==='pt'||active==='fr')return active;
+  if(pref==='system'){
+    try{
+      const list=(typeof navigator!=='undefined'&&Array.isArray(navigator.languages)&&navigator.languages.length)?navigator.languages:[typeof navigator!=='undefined'?navigator.language:''];
+      for(const item of list){
+        const base=String(item||'').trim().toLowerCase().split(/[-_]/)[0];
+        if(base==='es'||base==='pt'||base==='fr')return base;
+        if(base==='de'||base==='en')return base;
+      }
+    }catch(_){}
+  }
+  return active||'en';
+};
+const heroLabel=(key,dictKey)=>{
+  const loc=detectExtendedLocale();
+  const fbs=(typeof window!=='undefined'&&window.__EMOM_HERO_LABEL_FALLBACKS)||{};
+  if(loc==='es'||loc==='pt'||loc==='fr'){
+    const raw=EmomI18n.getRaw&&EmomI18n.getRaw(dictKey);
+    if(typeof raw==='string'&&EmomI18n.getLocale()===loc)return raw;
+    if(fbs[loc]&&fbs[loc][key])return fbs[loc][key];
+  }
+  return t(dictKey);
+};
 const rankNameLabel=r=>{
   if(!r)return '';
-  return (r.idx!==undefined&&r.idx!==null)?t('rank.r'+r.idx,undefined,r.name||''):(r.name||'');
+  const hasIdx=r.idx!==undefined&&r.idx!==null&&Number.isFinite(Number(r.idx));
+  const key='r'+(hasIdx?Math.max(0,Math.min(5,Number(r.idx))):0);
+  const fbs=(typeof window!=='undefined'&&window.__EMOM_RANK_NAME_FALLBACKS)||{};
+  const enFb=(fbs.en&&fbs.en[key])||'Rookie';
+  const loc=detectExtendedLocale();
+  if(loc==='es'||loc==='pt'||loc==='fr'){
+    const direct=EmomI18n.getRaw&&EmomI18n.getRaw('rank.'+key);
+    if(typeof direct==='string'&&direct.trim()&&EmomI18n.getLocale()===loc)return direct;
+    if(fbs[loc]&&fbs[loc][key])return fbs[loc][key];
+  }
+  return hasIdx?t('rank.'+key,undefined,enFb):enFb;
 };
 const rankMottoPool=idx=>{
   const key='r'+(Number.isFinite(Number(idx))?Math.max(0,Math.min(5,Number(idx))):0);
@@ -9116,17 +9171,19 @@ const GamificationEngine=(()=>{
     const lv=calcLevelInfo(state.totalXp);
     const sv=getStreakView(state);
     const rank=lv.rank;
+    const rankDisp=rankNameLabel(rank);
+    el.setAttribute('aria-label',heroLabel('statusAria','train.statusAria'));
     el.style.removeProperty('--rank-c');
     el.innerHTML=`
-      <button type="button" class="gam-bar-center" data-rankmodal="1" aria-label="${esc(t('gam.ranksAria'))}">
+      <button type="button" class="gam-bar-center" data-rankmodal="1" aria-label="${esc(heroLabel('ranksAria','gam.ranksAria'))}">
         <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,43,'bar',false)}</span>
       </button>
       <div class="gam-bar-body">
         <div class="gam-bar-top">
-          <button type="button" class="gam-bar-right" data-rankmodal="1" aria-label="${esc(t('gam.levelAria'))}">
+          <button type="button" class="gam-bar-right" data-rankmodal="1" aria-label="${esc(heroLabel('levelAria','gam.levelAria'))}">
             <span class="gam-rank-meta">
-              <span class="gam-lvl"><span class="gam-lvl-long">${esc(t('gam.level'))}</span><span class="gam-lvl-short">${esc(t('gam.lvShort'))}</span> ${lv.level}</span>
-              <span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span>
+              <span class="gam-lvl"><span class="gam-lvl-long">${esc(heroLabel('level','gam.level'))}</span><span class="gam-lvl-short">${esc(heroLabel('lvShort','gam.lvShort'))}</span> ${lv.level}</span>
+              <span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rankDisp)}</span>
             </span>
           </button>
           <div class="gam-bar-left">
@@ -9134,14 +9191,14 @@ const GamificationEngine=(()=>{
               ${FLAME_SVG}
               <span>${sv.active}</span>
             </span>
-            <span class="gam-freeze-pill" title="${esc(t('gam.freezeTitle'))}">
+            <span class="gam-freeze-pill" title="${esc(heroLabel('freezeTitle','gam.freezeTitle'))}">
               ${SHIELD_SVG}
               <span>${sv.freezes}</span>
             </span>
           </div>
         </div>
         <div class="gam-xp-row">
-          <div class="gam-xp-track" aria-label="${esc(t('gam.xpProgress'))}">
+          <div class="gam-xp-track" aria-label="${esc(heroLabel('xpProgress','gam.xpProgress'))}">
             <div class="gam-xp-fill" style="width:${lv.pct}%"></div>
           </div>
           <span class="gam-xp-txt">${BOLT_SVG}<span>${lv.currentXp} / ${lv.nextXp} XP</span></span>
@@ -9284,7 +9341,7 @@ const GamificationEngine=(()=>{
       if(!isUnlocked){
         return `<div class="rank-gal-item locked" aria-disabled="true" style="--rc:${r.color};--rc-on:${onc(r.color)}">${innerHtml}</div>`;
       }
-      return `<button type="button" class="rank-gal-item ${cls}" data-rank-idx="${r.idx}" style="--rc:${r.color};--rc-on:${onc(r.color)}" aria-label="${esc(t('share.rankShowcaseAria',{rank:rDisp},`${rDisp} – Wappen-Ansicht öffnen`))}">${innerHtml}</button>`;
+      return `<button type="button" class="rank-gal-item ${cls}" data-rank-idx="${r.idx}" style="--rc:${r.color};--rc-on:${onc(r.color)}" aria-label="${esc(t('share.rankShowcaseAria',{rank:rDisp},`${rDisp} – ${t('share.rankShowcaseTitle',undefined,'Crest Showcase')}`))}">${innerHtml}</button>`;
     }).join('');
 
     sheet.innerHTML=`
