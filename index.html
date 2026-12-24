@@ -1513,10 +1513,10 @@ button.wdel svg{width:16px;height:16px}
 .ach-item{
   width:100%;
   height:100%;
-  padding:11px 11px 10px;
+  padding:12px 11px 10px;
   border-radius:14px;
-  background:var(--card2);
-  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fg) 3%,var(--card2)),var(--card2) 48%);
+  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -1527,14 +1527,24 @@ button.wdel svg{width:16px;height:16px}
   color:inherit;
   cursor:pointer;
   overflow:hidden;
+  position:relative;
   transition:transform .12s ease,border-color .15s ease,background-color .15s ease;
 }
+.ach-item::before{
+  content:"";
+  position:absolute;
+  top:0;left:12px;right:12px;
+  height:2px;
+  border-radius:0 0 2px 2px;
+  background:color-mix(in srgb,var(--fg) 12%,transparent);
+  pointer-events:none;
+}
 .ach-item:active{transform:scale(.985)}
-.ach-item.locked{opacity:.86}
+.ach-item.locked{opacity:.82}
 .ach-item .ach-pbar,
 .ach-modal-box .ach-pbar{
-  background:rgba(9,12,20,.66);
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.42);
+  background:rgba(9,12,20,.62);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.35);
 }
 .ach-item.locked .ach-pfill,
 .ach-modal-box:not(.unlocked) .ach-pfill{
@@ -1546,50 +1556,57 @@ button.wdel svg{width:16px;height:16px}
 .ach-modal-box.unlocked{
   --ach-c:#b8c4d4;
   --ach-text:#cbd5e1;
-  --ach-bg:rgba(148,163,184,.12);
-  --ach-bd:rgba(148,163,184,.42);
+  --ach-bg:rgba(148,163,184,.08);
+  --ach-bd:rgba(148,163,184,.34);
   --ach-bar:linear-gradient(90deg,#64748b,#9aa8bc 55%,#b8c5d6);
   --ach-bar-muted:linear-gradient(90deg,#536073,#76869c);
 }
 [data-tier="bronze"]{
   --ach-c:#c47a45;
   --ach-text:#dfa173;
-  --ach-bg:rgba(196,122,69,.13);
-  --ach-bd:rgba(196,122,69,.52);
+  --ach-bg:rgba(196,122,69,.09);
+  --ach-bd:rgba(196,122,69,.42);
   --ach-bar:linear-gradient(90deg,#8d5128,#c47a45 55%,#d6925e);
   --ach-bar-muted:linear-gradient(90deg,#764625,#a36336);
 }
 [data-tier="silver"]{
   --ach-c:#b8c4d4;
   --ach-text:#d5dfe9;
-  --ach-bg:rgba(165,180,200,.13);
-  --ach-bd:rgba(165,180,200,.52);
+  --ach-bg:rgba(165,180,200,.09);
+  --ach-bd:rgba(165,180,200,.42);
   --ach-bar:linear-gradient(90deg,#627287,#96a5ba 55%,#b5c3d4);
   --ach-bar-muted:linear-gradient(90deg,#526073,#78889e);
 }
 [data-tier="gold"]{
   --ach-c:#d9a434;
   --ach-text:#ecc468;
-  --ach-bg:rgba(217,164,52,.15);
-  --ach-bd:rgba(217,164,52,.62);
+  --ach-bg:rgba(217,164,52,.10);
+  --ach-bd:rgba(217,164,52,.48);
   --ach-bar:linear-gradient(90deg,#996912,#d49b2a 55%,#e3b44a);
   --ach-bar-muted:linear-gradient(90deg,#7d5a16,#ae8024);
 }
 [data-tier="platinum"]{
   --ach-c:#d8ecff;
   --ach-text:#e5f3ff;
-  --ach-bg:rgba(196,224,250,.15);
-  --ach-bd:rgba(212,233,252,.68);
+  --ach-bg:rgba(196,224,250,.10);
+  --ach-bd:rgba(212,233,252,.52);
   --ach-bar:linear-gradient(90deg,#5d7fa1,#91b4d8 52%,#b8d2ec);
   --ach-bar-muted:linear-gradient(90deg,#4a6785,#6f90b0);
 }
 .ach-item.unlocked{
-  background:linear-gradient(180deg,var(--ach-bg),var(--card2) 56%);
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 6px),
+    linear-gradient(180deg,color-mix(in srgb,var(--ach-c) 7%,var(--card2)),var(--card2) 60%);
   border-color:var(--ach-bd);
+  box-shadow:none;
+}
+.ach-item.unlocked::before{
+  background:var(--ach-c);
+  opacity:.85;
 }
 .ach-item.unlocked[data-tier="platinum"],
 .ach-modal-stage.unlocked[data-tier="platinum"]{
-  box-shadow:inset 0 0 0 1px rgba(226,241,255,.22);
+  box-shadow:none;
 }
 .ach-itop{
   display:flex;
@@ -1600,8 +1617,8 @@ button.wdel svg{width:16px;height:16px}
 }
 .ach-tier{
   font-size:.63rem;
-  font-weight:800;
-  letter-spacing:.05em;
+  font-weight:700;
+  letter-spacing:.07em;
   text-transform:uppercase;
   color:var(--mut);
   white-space:nowrap;
@@ -1610,12 +1627,10 @@ button.wdel svg{width:16px;height:16px}
 }
 .ach-item.unlocked .ach-tier{color:var(--ach-text)}
 .ach-new{
-  padding:1px 6px;
-  border-radius:999px;
-  font-size:.61rem;
-  font-weight:800;
-  background:var(--ach-bg);
-  border:1px solid var(--ach-bd);
+  font-size:.60rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
   color:var(--ach-text);
   white-space:nowrap;
   flex-shrink:0;
@@ -1623,7 +1638,7 @@ button.wdel svg{width:16px;height:16px}
 .ach-crest{
   width:100%;
   height:60px;
-  margin:2px 0 4px;
+  margin:4px 0 4px;
   display:grid;
   place-items:center;
   color:var(--ach-c);
@@ -1636,39 +1651,51 @@ button.wdel svg{width:16px;height:16px}
 }
 .ach-item.locked .ach-crest{
   color:#64748b;
-  opacity:.82;
+  opacity:.78;
 }
 .ach-ititle{
-  font-size:.83rem;
+  font-size:.84rem;
   font-weight:800;
   color:var(--fg);
   line-height:1.22;
+  letter-spacing:-.01em;
   overflow-wrap:break-word;
 }
 .ach-idesc{
-  font-size:.71rem;
-  font-weight:600;
+  font-size:.72rem;
+  font-weight:500;
   color:var(--mut);
-  line-height:1.32;
+  line-height:1.34;
   flex:1;
   margin-bottom:6px;
   overflow-wrap:break-word;
 }
 .ach-iprog{
   margin-top:auto;
-  padding-top:2px;
+  padding-top:4px;
+  border-top:1px solid color-mix(in srgb,var(--fg) 7%,transparent);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:7px;
-  font-size:.69rem;
+  font-size:.68rem;
   font-weight:700;
   color:var(--mut);
   font-variant-numeric:tabular-nums;
 }
-.ach-iprog .ach-pbar{flex:1;margin-top:0;height:4px;min-width:0}
+.ach-iprog .ach-pbar{flex:1;margin-top:0;height:3px;min-width:0}
 .ach-iprog > span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
-.ach-item.unlocked .ach-iprog > span{color:var(--ach-text);font-weight:800}
+.ach-item.unlocked .ach-iprog > span{color:var(--ach-text);font-weight:700}
+.ach-card-brand{
+  margin-top:5px;
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--fg) 34%,transparent);
+  text-align:right;
+  line-height:1;
+}
 .ach-item.unlocked .ach-pfill,
 .ach-modal-box.unlocked .ach-pfill{
   background:var(--ach-bar);
@@ -1681,75 +1708,89 @@ button.wdel svg{width:16px;height:16px}
   padding:2px 4px 2px;
 }
 .ach-modal-stage{
-  width:166px;
-  height:142px;
-  border-radius:24px;
+  width:176px;
+  height:148px;
+  border-radius:20px;
   display:grid;
   place-items:center;
-  margin:2px auto 12px;
-  background:linear-gradient(180deg,var(--ach-bg),var(--card2) 68%);
+  margin:4px auto 14px;
+  position:relative;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,color-mix(in srgb,var(--ach-c) 6%,var(--card2)),var(--card2) 72%);
   border:1px solid var(--ach-bd);
+  box-shadow:none;
+}
+.ach-modal-stage::before{
+  content:"";
+  position:absolute;
+  top:0;left:28px;right:28px;
+  height:2px;
+  background:var(--ach-c);
+  opacity:.72;
+  border-radius:0 0 2px 2px;
 }
 .ach-modal-stage.locked{
-  background:var(--card2);
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px),
+    var(--card2);
   border-color:color-mix(in srgb,var(--fg) 10%,transparent);
 }
+.ach-modal-stage.locked::before{
+  background:color-mix(in srgb,var(--fg) 18%,transparent);
+}
 .ach-modal-crest{
-  width:140px;
-  height:119px;
+  width:144px;
+  height:122px;
   display:grid;
   place-items:center;
   color:var(--ach-c);
 }
 .ach-modal-crest svg{
-  width:140px;
-  height:119px;
+  width:144px;
+  height:122px;
   display:block;
+  filter:none;
 }
 .ach-modal-stage.locked .ach-modal-crest{
   color:#64748b;
-  opacity:.84;
+  opacity:.80;
 }
 .ach-modal-tier{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:3px 10px;
-  border-radius:999px;
-  font-size:.68rem;
-  font-weight:800;
-  letter-spacing:.05em;
+  font-size:.70rem;
+  font-weight:700;
+  letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--ach-text);
-  background:var(--ach-bg);
-  border:1px solid var(--ach-bd);
+  background:none;
+  border:0;
+  padding:0;
 }
 .ach-modal-tier.locked{
   color:var(--mut);
-  background:var(--card2);
-  border-color:color-mix(in srgb,var(--fg) 12%,transparent);
 }
 .ach-modal-title{
-  margin:9px 0 5px;
-  font-size:1.18rem;
+  margin:7px 0 6px;
+  font-size:1.22rem;
   font-weight:900;
   color:var(--fg);
   line-height:1.2;
+  letter-spacing:-.01em;
 }
 .ach-modal-desc{
   margin:0;
-  max-width:32ch;
+  max-width:34ch;
   font-size:.86rem;
-  font-weight:600;
+  font-weight:500;
   color:var(--mut);
-  line-height:1.4;
+  line-height:1.45;
 }
 .ach-modal-box{
-  margin:14px 0 2px;
+  margin:16px 0 2px;
   padding:12px 14px;
   border-radius:14px;
   background:var(--card2);
-  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
 }
 .ach-modal-box.unlocked{
   border-color:var(--ach-bd);
@@ -1760,7 +1801,7 @@ button.wdel svg{width:16px;height:16px}
   justify-content:space-between;
   gap:10px;
   font-size:.8rem;
-  font-weight:700;
+  font-weight:600;
   color:var(--mut);
   font-variant-numeric:tabular-nums;
 }
@@ -1775,16 +1816,27 @@ button.wdel svg{width:16px;height:16px}
   color:var(--ach-text);
 }
 .ach-modal-box .ach-pbar{
-  height:7px;
+  height:5px;
   margin-top:9px;
+}
+.emom-subtle-brand{
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px solid color-mix(in srgb,var(--fg) 7%,transparent);
+  text-align:center;
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:color-mix(in srgb,var(--fg) 38%,transparent);
 }
 #ach-msheet{
   background:var(--card);
-  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
-  box-shadow:0 20px 60px rgba(0,0,0,.55);
+  border:1px solid color-mix(in srgb,var(--fg) 11%,transparent);
+  box-shadow:0 20px 56px rgba(0,0,0,.52);
 }
 #ach-msheet[data-tier]{
-  background:radial-gradient(115% 52% at 50% 0%,var(--ach-bg),var(--card) 60%);
+  background:var(--card);
   border-color:var(--ach-bd);
 }
 /* Picker Sheet – rahmenlos */
@@ -3893,8 +3945,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   .ath-foot-r{font-size:.69rem}
 }
 
-/* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal, Achievements Modal & Import Preview Modal */
-#gam-modal,#rank-modal,#hist-modal,#stat-modal,#cal-modal,#ach-modal,#ext-modal,#imp-modal,#wdet-modal{
+/* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal, Achievements Modal, Rank Showcase, Share Sheet & Import Preview Modal */
+#gam-modal,#rank-modal,#rank-show-modal,#share-modal,#hist-modal,#stat-modal,#cal-modal,#ach-modal,#ext-modal,#imp-modal,#wdet-modal{
   position:fixed;
   inset:0;
   z-index:10030;
@@ -3914,7 +3966,9 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 #rank-modal{z-index:10040}
 #wdet-modal{z-index:10041}
 #imp-modal{z-index:10042}
-#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ach-modal[hidden],#ext-modal[hidden],#imp-modal[hidden],#wdet-modal[hidden]{display:none}
+#rank-show-modal{z-index:10046;align-items:flex-end;padding:0}
+#share-modal{z-index:10050;align-items:flex-end;padding:0}
+#gam-modal[hidden],#rank-modal[hidden],#rank-show-modal[hidden],#share-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#cal-modal[hidden],#ach-modal[hidden],#ext-modal[hidden],#imp-modal[hidden],#wdet-modal[hidden]{display:none}
 .imp-file{
   display:inline-block;
   max-width:100%;
@@ -4906,16 +4960,45 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 .gam-mhead{
+  position:relative;
   text-align:center;
   margin-bottom:14px;
+}
+.gam-share-top{
+  position:absolute;
+  top:-4px;
+  right:-2px;
+}
+.head-icon-btn{
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+  border-radius:999px;
+  background:var(--card2);
+  color:var(--fg);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  cursor:pointer;
+  transition:transform .12s ease,background-color .15s ease,border-color .15s ease;
+}
+.head-icon-btn:active{transform:scale(.94)}
+.head-icon-btn svg{width:17px;height:17px;display:block}
+.head-icon-btn:hover{border-color:color-mix(in srgb,var(--fg) 22%,transparent)}
+.rank-gal-actions{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
 }
 .gam-mico{
   width:52px;height:52px;
   margin:0 auto 10px;
   border-radius:16px;
-  background:color-mix(in srgb,var(--acc) 20%,var(--card2));
-  border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);
-  box-shadow:0 0 20px color-mix(in srgb,var(--acc) 26%,transparent);
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);
+  box-shadow:none;
   color:var(--acc-ink);
   display:grid;
   place-items:center;
@@ -4923,17 +5006,20 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .gam-mico svg{width:28px;height:28px}
 .gam-mico.rankup{
   width:136px;height:110px;
-  border-radius:28px;
-  background:radial-gradient(circle,color-mix(in srgb,var(--acc) 24%,var(--card2)),var(--card2));
-  border:1px solid color-mix(in srgb,var(--acc) 24%,transparent);
-  box-shadow:0 6px 24px color-mix(in srgb,var(--acc) 26%,transparent);
+  border-radius:22px;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 7px),
+    var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);
+  box-shadow:none;
   filter:none;
 }
 .gam-mico.rankup svg,
 .gam-mico.rankup img{
   width:120px;height:96px;
   object-fit:contain;
-  filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--rank-c,var(--acc)) 48%,transparent));
+  filter:none;
+  animation:none;
 }
 .gam-mtitle{
   margin:0;
@@ -5027,6 +5113,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   margin-bottom:0;
 }
 .rank-gal-item{
+  width:100%;
   display:flex;
   align-items:center;
   gap:12px;
@@ -5036,7 +5123,20 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   background:linear-gradient(90deg,color-mix(in srgb,var(--rc,var(--acc)) 11%,var(--card2)),var(--card2) 64%);
   border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
   overflow:hidden;
-  transition:transform .15s;
+  text-align:left;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:transform .14s ease,border-color .15s ease;
+}
+.rank-gal-item:active{transform:scale(.988)}
+.rank-gal-chev{
+  color:var(--mut);
+  font-size:1.15rem;
+  font-weight:600;
+  line-height:1;
+  margin-left:-2px;
+  flex-shrink:0;
 }
 .rank-gal-item.current{
   border:1.5px solid color-mix(in srgb,var(--rc,var(--acc)) 88%,#fff);
@@ -5047,8 +5147,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   border-color:color-mix(in srgb,var(--rc,var(--acc)) 36%,transparent);
 }
 .rank-gal-item.locked{
-  opacity:0.45;
-  filter:grayscale(65%) brightness(0.75);
+  opacity:0.52;
+  filter:grayscale(65%) brightness(0.78);
 }
 .rank-gal-emblem{
   width:80px;
@@ -5113,6 +5213,216 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   background:color-mix(in srgb,var(--rc,var(--acc)) 18%,var(--card));
   border-color:color-mix(in srgb,var(--rc,var(--acc)) 50%,transparent);
 }
+
+/* Rank Showcase Bottom Sheet & Reusable Share Bottom Sheet */
+.bs-sheet{
+  width:100%;
+  max-width:480px;
+  max-height:92dvh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background:var(--card);
+  color:var(--fg);
+  border-radius:26px 26px 0 0;
+  border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent);
+  padding:10px calc(18px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px));
+  box-shadow:0 -16px 48px rgba(0,0,0,.48);
+  animation:bsSlideUp .24s cubic-bezier(.16,1,.3,1);
+}
+@keyframes bsSlideUp{
+  from{opacity:0;transform:translateY(32px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.bs-handle{
+  width:38px;
+  height:4px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--fg) 22%,transparent);
+  margin:2px auto 12px;
+}
+.rank-show-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  max-height:270px;
+  border-radius:20px;
+  margin:6px 0 16px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 7px),
+    linear-gradient(180deg,#12151c 0%,#0b0d12 100%);
+  border:1px solid color-mix(in srgb,var(--rc,var(--acc)) 34%,rgba(255,255,255,.1));
+}
+.rank-show-stage::before{
+  content:"";
+  position:absolute;
+  top:0;left:24%;right:24%;
+  height:2px;
+  background:var(--rc,var(--acc));
+  opacity:.85;
+}
+.rank-show-stage img{
+  width:72%;
+  max-width:210px;
+  height:auto;
+  max-height:190px;
+  object-fit:contain;
+  filter:none;
+}
+.rank-show-stage.locked img{
+  filter:grayscale(85%) brightness(.72);
+  opacity:.72;
+}
+.rank-show-meta{
+  text-align:center;
+  margin-bottom:16px;
+}
+.rank-show-kicker{
+  font-size:.70rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.rank-show-name{
+  margin:6px 0 4px;
+  font-size:1.55rem;
+  font-weight:900;
+  letter-spacing:-.02em;
+  color:var(--fg);
+}
+.rank-show-sub{
+  font-size:.84rem;
+  font-weight:600;
+  color:var(--mut);
+  font-variant-numeric:tabular-nums;
+}
+.rank-show-hint{
+  margin-top:8px;
+  font-size:.74rem;
+  font-weight:500;
+  color:color-mix(in srgb,var(--fg) 56%,transparent);
+}
+.rank-show-cta{
+  width:100%;
+  min-height:48px;
+  border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--rc,var(--acc)) 46%,transparent);
+  background:color-mix(in srgb,var(--rc,var(--acc)) 14%,var(--card2));
+  color:var(--fg);
+  font:inherit;
+  font-size:.92rem;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition:transform .12s ease,background-color .15s ease;
+}
+.rank-show-cta:active{transform:scale(.985)}
+.rank-show-cta svg{width:17px;height:17px}
+.share-preview-wrap{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:200px;
+  max-height:48dvh;
+  margin:4px 0 14px;
+  padding:12px;
+  border-radius:18px;
+  background:var(--card2);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+  overflow:hidden;
+}
+.share-preview-img{
+  max-width:100%;
+  max-height:44dvh;
+  width:auto;
+  height:auto;
+  border-radius:12px;
+  display:block;
+  border:1px solid rgba(255,255,255,.08);
+}
+.share-preview-img.is-status{
+  max-height:46dvh;
+  aspect-ratio:9/16;
+  object-fit:contain;
+}
+.share-loading{
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--mut);
+}
+.share-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:8px;
+}
+.share-opt{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:74px;
+  padding:10px 6px;
+  border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+  background:var(--card2);
+  color:var(--fg);
+  font:inherit;
+  font-size:.73rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .12s ease,border-color .15s ease,background-color .15s ease;
+}
+.share-opt:active{transform:scale(.95)}
+.share-opt:disabled{opacity:.45;cursor:not-allowed}
+.share-opt-ico{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:color-mix(in srgb,var(--fg) 7%,transparent);
+  display:grid;
+  place-items:center;
+  color:var(--fg);
+}
+.share-opt-ico svg{width:18px;height:18px;display:block}
+.share-opt span:last-child{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+.share-status{
+  min-height:20px;
+  margin-top:4px;
+  text-align:center;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--mut);
+}
+.share-fallback-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin:8px auto 0;
+  padding:9px 16px;
+  border-radius:12px;
+  background:color-mix(in srgb,var(--acc) 14%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 36%,transparent);
+  color:var(--fg);
+  font-size:.82rem;
+  font-weight:700;
+  text-decoration:none;
+}
+.share-fallback-wrap{text-align:center}
 .gam-card{
   background:color-mix(in srgb,var(--acc) 7%,var(--card2));
   border:1px solid color-mix(in srgb,var(--acc) 14%,transparent);
@@ -5397,7 +5707,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   box-shadow:0 18px 46px rgba(15,23,42,.24);
 }
 :root[data-theme="light"] #ach-msheet[data-tier]{
-  background:radial-gradient(115% 52% at 50% 0%,var(--ach-bg),var(--surface) 62%);
+  background:var(--surface);
   border-color:var(--ach-bd);
 }
 :root[data-theme="light"] .sheet{
@@ -5405,9 +5715,25 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   border-top:1px solid var(--border-strong);
 }
 :root[data-theme="light"] .gam-mico.rankup{
-  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rank-c,var(--acc)) 22%,#23293a),#151a26 82%);
-  border:1.5px solid color-mix(in srgb,var(--rank-c,var(--acc)) 46%,rgba(15,23,42,.38));
-  box-shadow:0 8px 24px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.12);
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 1px,transparent 1px 7px),
+    #141820;
+  border:1px solid rgba(15,23,42,.28);
+  box-shadow:none;
+}
+:root[data-theme="light"] .head-icon-btn{
+  border-color:var(--border);
+}
+:root[data-theme="light"] .bs-sheet{
+  background:var(--surface);
+  border-top-color:var(--border-strong);
+  box-shadow:0 -12px 36px rgba(15,23,42,.18);
+}
+:root[data-theme="light"] .rank-show-stage{
+  border-color:color-mix(in srgb,var(--rc,var(--acc)) 42%,var(--border-strong));
+}
+:root[data-theme="light"] .share-opt{
+  border-color:var(--border);
 }
 :root[data-theme="light"] .rank-gal-item.current{
   border:1.5px solid color-mix(in srgb,var(--rc,var(--acc)) 76%,#0f172a);
@@ -5864,6 +6190,14 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   <div class="gam-sheet" id="wdet-msheet"></div>
 </div>
 
+<div id="rank-show-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rank-show-title">
+  <div class="bs-sheet" id="rank-show-sheet"></div>
+</div>
+
+<div id="share-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-mtitle">
+  <div class="bs-sheet" id="share-msheet"></div>
+</div>
+
 <div id="pick" hidden>
   <div class="sheet">
     <div class="pt">
@@ -5888,6 +6222,8 @@ const EmomI18n=(()=>{
   const SUPPORTED_PREFS=Object.freeze(['system','de','en']);
   const DICTS=Object.create(null);
   Object.keys(I18N_INLINE_DICTS).forEach(k=>{DICTS[k]=I18N_INLINE_DICTS[k];});
+  if(DICTS.de&&!DICTS.de.share)DICTS.de.share={action:'Teilen',title:'Teilen',whatsapp:'WhatsApp',sms:'SMS',save:'Speichern',more:'Mehr',previewAlt:'Vorschau der Share-Karte',rendering:'Grafik wird erstellt…',saved:'Als PNG gespeichert',savedAttachHint:'Bild gespeichert – jetzt in {app} anhängen',shared:'Geteilt',copiedAndSaved:'Bild gespeichert & Text kopiert',error:'Grafik konnte nicht erstellt werden',openApp:'{app} öffnen',summaryKicker:'Training abgeschlossen',summaryRankUpKicker:'Rangaufstieg',summaryLevelUpKicker:'Levelaufstieg',badgeKicker:'Auszeichnung',rankKicker:'Stufen-Wappen',rankShowcaseTitle:'Wappen-Ansicht',rankShowcaseAria:'{rank} – Wappen-Ansicht öffnen',rankStatusHint:'9:16 Status-Bild für WhatsApp',shareSummaryText:'{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro',shareBadgeText:'{title} ({tier}) – {desc} · EMOM Pro',shareRankText:'{rank} · {range} – EMOM Pro',metricXp:'XP',metricLevel:'Level',metricStreak:'Streak',statusUnlocked:'Freigeschaltet',statusLocked:'Noch offen'};
+  if(DICTS.en&&!DICTS.en.share)DICTS.en.share={action:'Share',title:'Share',whatsapp:'WhatsApp',sms:'SMS',save:'Save',more:'More',previewAlt:'Share card preview',rendering:'Rendering image…',saved:'Saved as PNG',savedAttachHint:'Image saved – attach it in {app}',shared:'Shared',copiedAndSaved:'Image saved & text copied',error:'Could not create image',openApp:'Open {app}',summaryKicker:'Workout complete',summaryRankUpKicker:'Rank up',summaryLevelUpKicker:'Level up',badgeKicker:'Achievement',rankKicker:'Rank Crest',rankShowcaseTitle:'Crest Showcase',rankShowcaseAria:'{rank} – open crest showcase',rankStatusHint:'9:16 status image for WhatsApp',shareSummaryText:'{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro',shareBadgeText:'{title} ({tier}) – {desc} · EMOM Pro',shareRankText:'{rank} · {range} – EMOM Pro',metricXp:'XP',metricLevel:'Level',metricStreak:'Streak',statusUnlocked:'Unlocked',statusLocked:'Locked'};
   let currentPref='system',currentLocale='en';
   const normalizeLocale=code=>{
     if(typeof code!=='string')return null;
@@ -8068,6 +8404,14 @@ const GamificationEngine=(()=>{
   function getRankEmblemSvg(rankOrIdx,size=48,scope='em',allowAura=true){
     return getRankBadgeSVG(rankOrIdx,size,scope,allowAura);
   }
+  function getRankBadgeUri(rankOrIdx){
+    const r=typeof rankOrIdx==='number'?(RANKS[rankOrIdx]||RANKS[0]):(rankOrIdx||RANKS[0]);
+    const idx=typeof r.idx==='number'?r.idx:RANKS.findIndex(x=>x.name===r.name);
+    const safeIdx=idx>=0&&idx<RANK_BADGE_URIS.length?idx:0;
+    return RANK_BADGE_URIS[safeIdx];
+  }
+  let lastSummaryShareData=null;
+  let activeShowcaseRankIdx=null;
 
   const localDayKey=(ts=Date.now())=>toLocalDayKey(ts);
 
@@ -8652,7 +8996,7 @@ const GamificationEngine=(()=>{
       const tagInner=isCur
         ?`${getCheckBadgeHtml('is-on-current')}<span>${esc(t('common.current'))}</span>`
         :(isUnlocked?`${getCheckBadgeHtml('is-rank')}<span>${esc(t('common.reached'))}</span>`:`<span>${esc(t('gam.fromLv',{lv:r.min}))}</span>`);
-      return `<div class="rank-gal-item ${cls}" style="--rc:${r.color};--rc-on:${onc(r.color)}">
+      return `<button type="button" class="rank-gal-item ${cls}" data-rank-idx="${r.idx}" style="--rc:${r.color};--rc-on:${onc(r.color)}" aria-label="${esc(t('share.rankShowcaseAria',{rank:rDisp},`${rDisp} – Wappen-Ansicht öffnen`))}">
         <div class="rank-gal-emblem">${getRankBadgeSVG(r.idx,58,'gal',isUnlocked)}</div>
         <span class="rank-gal-sep" aria-hidden="true"></span>
         <div class="rank-gal-info">
@@ -8660,7 +9004,8 @@ const GamificationEngine=(()=>{
           <div class="rank-gal-req">${rangeTxt}</div>
         </div>
         <span class="rank-gal-tag">${tagInner}</span>
-      </div>`;
+        <span class="rank-gal-chev" aria-hidden="true">›</span>
+      </button>`;
     }).join('');
 
     sheet.innerHTML=`
@@ -8679,6 +9024,77 @@ const GamificationEngine=(()=>{
   function closeRankModal(){
     const modal=$('#rank-modal');
     if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+  }
+
+  function openRankShowcaseModal(rankIdx){
+    const modal=$('#rank-show-modal');
+    const sheet=$('#rank-show-sheet');
+    if(!modal||!sheet)return;
+    const r=RANKS.find(x=>x.idx===Number(rankIdx))||RANKS[0];
+    const state=load();
+    const lv=calcLevelInfo(state.totalXp);
+    const isCur=r.idx===lv.rank.idx;
+    const isUnlocked=lv.level>=r.min;
+    const rDisp=rankNameLabel(r);
+    const rangeTxt=r.max===Infinity?`${t('gam.level')} ${r.min}+`:`${t('gam.level')} ${r.min}–${r.max}`;
+    const statusTxt=isCur?t('common.current',undefined,'Aktuell'):(isUnlocked?t('common.reached',undefined,'Erreicht'):t('gam.fromLv',{lv:r.min},`Ab Lv. ${r.min}`));
+    activeShowcaseRankIdx=r.idx;
+    sheet.style.setProperty('--rc',r.color);
+
+    const shareIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+    sheet.innerHTML=`
+      <div class="bs-handle" aria-hidden="true"></div>
+      <div class="rank-gal-head">
+        <div>
+          <div class="rank-gal-sub" style="margin-top:0">${esc(t('share.rankShowcaseTitle',undefined,'Wappen-Ansicht'))}</div>
+        </div>
+        <div class="rank-gal-actions">
+          <button type="button" class="head-icon-btn" id="rank-show-share" aria-label="${esc(t('share.action',undefined,'Teilen'))}">${shareIco}</button>
+          <button type="button" class="rank-gal-x" id="rank-show-close" aria-label="${esc(t('common.close'))}">✕</button>
+        </div>
+      </div>
+      <div class="rank-show-stage${isUnlocked?'':' locked'}" style="--rc:${r.color}">
+        ${getRankBadgeSVG(r.idx,180,'show',false)}
+      </div>
+      <div class="rank-show-meta">
+        <div class="rank-show-kicker">${esc(t('share.rankKicker',undefined,'Stufen-Wappen'))} · ${esc(statusTxt)}</div>
+        <h2 class="rank-show-name" id="rank-show-title">${esc(rDisp)}</h2>
+        <div class="rank-show-sub">${esc(rangeTxt)}</div>
+        <div class="rank-show-hint">${esc(t('share.rankStatusHint',undefined,'9:16 Status-Bild für WhatsApp'))}</div>
+      </div>
+      <button type="button" class="rank-show-cta" id="rank-show-share-cta" style="--rc:${r.color}">${shareIco}<span>${esc(t('share.action',undefined,'Teilen'))}</span></button>
+      <div class="emom-subtle-brand">EMOM Pro</div>`;
+    modal.hidden=false;
+    triggerHaptic('tick');
+  }
+
+  function closeRankShowcaseModal(){
+    const modal=$('#rank-show-modal');
+    if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+  }
+
+  function getActiveShowcaseRankShareData(){
+    const idx=activeShowcaseRankIdx!=null?activeShowcaseRankIdx:0;
+    const r=RANKS.find(x=>x.idx===Number(idx))||RANKS[0];
+    const state=load();
+    const lv=calcLevelInfo(state.totalXp);
+    const isCur=r.idx===lv.rank.idx;
+    const isUnlocked=lv.level>=r.min;
+    const rDisp=rankNameLabel(r);
+    const rangeTxt=r.max===Infinity?`${t('gam.level')} ${r.min}+`:`${t('gam.level')} ${r.min}–${r.max}`;
+    const statusTxt=isCur?t('common.current',undefined,'Aktuell'):(isUnlocked?t('common.reached',undefined,'Erreicht'):t('gam.fromLv',{lv:r.min},`Ab Lv. ${r.min}`));
+    return {
+      kind:'rank-status',
+      rankIdx:r.idx,
+      rankName:rDisp,
+      rankColor:r.color,
+      levelRange:rangeTxt,
+      statusLabel:statusTxt,
+      unlocked:isUnlocked,
+      badgeUri:getRankBadgeUri(r.idx),
+      fileName:`emom-pro-rank-${r.idx}.png`,
+      shareText:t('share.shareRankText',{rank:rDisp,range:rangeTxt},`${rDisp} · ${rangeTxt} – EMOM Pro`)
+    };
   }
 
   function openSummaryModal(res){
@@ -8729,7 +9145,7 @@ const GamificationEngine=(()=>{
     const startPct=res.leveledUp?0:prev.pct;
     const showBadgeHead=res.rankUp||res.leveledUp;
     const headIco=showBadgeHead
-      ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,96,'mod')}</div>`
+      ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,96,'mod',false)}</div>`
       :`<div class="gam-mico">${TROPHY_SVG}</div>`;
     const headTitle=(res.xpStatus==='too_short'||res.xpStatus==='incomplete_zero')
       ?t('gam.sumIncomplete')
@@ -8740,8 +9156,31 @@ const GamificationEngine=(()=>{
       ?`${modeLabel(res.mode)||''} · ${t('gam.sumActPlan',{act:fmt(res.workoutSec),plan:fmt(res.plannedSec)})}`
       :`${modeLabel(res.mode)||''} · ${fmt(res.workoutSec)} ${t('common.min')}`;
 
+    const shareKicker=res.rankUp
+      ?t('share.summaryRankUpKicker',undefined,'Rangaufstieg')
+      :(res.leveledUp
+        ?t('share.summaryLevelUpKicker',undefined,'Levelaufstieg')
+        :t('share.summaryKicker',undefined,'Training abgeschlossen'));
+    lastSummaryShareData={
+      kind:'summary',
+      kicker:shareKicker,
+      title:headTitle,
+      subtitle:subDur,
+      accent:rank.color,
+      badgeUri:getRankBadgeUri(rank.idx),
+      rankName:rankDisp,
+      level:lv.level,
+      xpEarned:Number(res.totalEarned)||0,
+      streakDays:Number(res.streak&&res.streak.active)||0,
+      fileName:'emom-pro-summary.png',
+      shareText:t('share.shareSummaryText',{title:headTitle,sub:subDur,xp:`+${Number(res.totalEarned)||0}`,lv:lv.level,rank:rankDisp},`${headTitle} · ${subDur} · +${Number(res.totalEarned)||0} XP · Level ${lv.level} (${rankDisp}) – EMOM Pro`)
+    };
+
+    const shareIconSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+
     sheet.innerHTML=`
       <div class="gam-mhead">
+        <button type="button" class="head-icon-btn gam-share-top" id="gam-mshare" aria-label="${esc(t('share.action',undefined,'Teilen'))}" title="${esc(t('share.action',undefined,'Teilen'))}">${shareIconSvg}</button>
         ${headIco}
         <h2 class="gam-mtitle" id="gam-mtitle">${esc(headTitle)}</h2>
         <div class="gam-msub">${esc(subDur)}</div>
@@ -8997,20 +9436,44 @@ const GamificationEngine=(()=>{
     getRank,
     getRankBadgeSVG,
     getRankEmblemSvg,
+    getRankBadgeUri,
     estimateWorkoutXp,
     recordCompletedWorkout,
     renderStatusBar,
     renderAthleteCard,
     openRankModal,
     closeRankModal,
+    openRankShowcaseModal,
+    closeRankShowcaseModal,
+    getActiveShowcaseRankShareData,
+    getLastSummaryShareData:()=>lastSummaryShareData,
     openSummaryModal,
     closeSummaryModal
   };
 })();
 
 document.addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('#gam-mshare')){
+    const data=GamificationEngine.getLastSummaryShareData();
+    if(data&&typeof EmomShare!=='undefined')EmomShare.open(data);
+    return;
+  }
   if(e.target.id==='gam-modal'||(e.target.closest&&e.target.closest('#gam-mclose'))){
     GamificationEngine.closeSummaryModal();
+    return;
+  }
+  if(e.target.id==='rank-show-modal'||(e.target.closest&&e.target.closest('#rank-show-close'))){
+    GamificationEngine.closeRankShowcaseModal();
+    return;
+  }
+  if(e.target.closest&&(e.target.closest('#rank-show-share')||e.target.closest('#rank-show-share-cta'))){
+    const data=GamificationEngine.getActiveShowcaseRankShareData();
+    if(data&&typeof EmomShare!=='undefined')EmomShare.open(data);
+    return;
+  }
+  const rankItem=e.target.closest&&e.target.closest('#rank-modal [data-rank-idx]');
+  if(rankItem){
+    GamificationEngine.openRankShowcaseModal(Number(rankItem.dataset.rankIdx));
     return;
   }
   if(e.target.id==='rank-modal'||e.target.id==='rank-mclose'||e.target.id==='rank-mbtn'){
@@ -10290,12 +10753,32 @@ function openAchievementModal(achId){
         <div class="ach-pbar"${barTierAttr} aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
       </div>`;
 
+  const shareIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+  activeAchShareData={
+    kind:'badge',
+    badgeId:def.id,
+    crestSvg:getAchievementCrestSvg(def,unlocked,240,'share'),
+    tierLabel:tierInfo.label,
+    tierKey:tierInfo.key,
+    accent:unlocked?(tierInfo.pal&&tierInfo.pal.stroke?tierInfo.pal.stroke:'#94a3b8'):'#64748b',
+    title,
+    desc,
+    unlocked,
+    statusLabel:unlocked?(unlockDate?t('ach.unlockedAt',{date:unlockDate}):t('ach.unlocked')):(def.secret?t('ach.hidden'):`${cur} / ${def.target}`),
+    pct:unlocked?100:pct,
+    fileName:`emom-pro-badge-${def.id}.png`,
+    shareText:t('share.shareBadgeText',{title,tier:tierInfo.label,desc},`${title} (${tierInfo.label}) – ${desc} · EMOM Pro`)
+  };
+
   sheet.innerHTML=`
     <div class="rank-gal-head">
       <div>
         <div class="rank-gal-sub">${esc(catLbl)}</div>
       </div>
-      <button type="button" class="rank-gal-x" id="ach-close" aria-label="${esc(t('common.close'))}">✕</button>
+      <div class="rank-gal-actions">
+        <button type="button" class="head-icon-btn" id="ach-share" aria-label="${esc(t('share.action',undefined,'Teilen'))}" title="${esc(t('share.action',undefined,'Teilen'))}">${shareIco}</button>
+        <button type="button" class="rank-gal-x" id="ach-close" aria-label="${esc(t('common.close'))}">✕</button>
+      </div>
     </div>
     <div class="ach-modal-hero">
       <div class="ach-modal-stage ${unlocked?'unlocked':'locked'}"${tierAttr}>
@@ -10305,7 +10788,8 @@ function openAchievementModal(achId){
       <h2 id="ach-mtitle" class="ach-modal-title">${esc(title)}</h2>
       <p class="ach-modal-desc">${esc(desc)}</p>
     </div>
-    ${statusBoxHtml}`;
+    ${statusBoxHtml}
+    <div class="emom-subtle-brand">EMOM Pro</div>`;
   modal.hidden=false;
   triggerHaptic('tick');
 }
@@ -10313,6 +10797,559 @@ function closeAchievementModal(){
   const modal=$('#ach-modal');
   if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
 }
+
+/* Wiederverwendbarer Canvas/PNG Share-Card-Renderer & Bottom-Sheet (Zusammenfassung, Abzeichen, 9:16 Rang-Status) */
+let activeAchShareData=null;
+const EmomShare=(()=>{
+  let currentPayload=null;
+  let currentAsset=null;
+  let renderSeq=0;
+
+  const ICONS={
+    whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9.4 9.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.4.8 1.2 1.6 2 2l.6-.5c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.7.4-3.3-.4-1.6-.8-2.9-2.2-3.6-3.8-.6-1.4-.5-2.4-.2-2.9z"/></svg>',
+    sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>',
+    save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
+  };
+
+  function loadImage(src){
+    return new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.decoding='async';
+      img.onload=()=>resolve(img);
+      img.onerror=()=>reject(new Error('Image load failed'));
+      img.src=src;
+    });
+  }
+
+  function loadSvgAsImage(svgMarkup){
+    const safe=String(svgMarkup||'').includes('xmlns=')
+      ?String(svgMarkup)
+      :String(svgMarkup).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    const blob=new Blob([safe],{type:'image/svg+xml;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    return loadImage(url).finally(()=>{try{URL.revokeObjectURL(url);}catch(_){}});
+  }
+
+  function roundRectPath(ctx,x,y,w,h,r){
+    const rr=Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+rr,y);
+    ctx.arcTo(x+w,y,x+w,y+h,rr);
+    ctx.arcTo(x+w,y+h,x,y+h,rr);
+    ctx.arcTo(x,y+h,x,y,rr);
+    ctx.arcTo(x,y,x+w,y,rr);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx,text,maxWidth,maxLines=3){
+    const words=String(text||'').trim().split(/\s+/).filter(Boolean);
+    if(!words.length)return [];
+    const lines=[];
+    let cur=words[0];
+    for(let i=1;i<words.length;i++){
+      const next=cur+' '+words[i];
+      if(ctx.measureText(next).width<=maxWidth)cur=next;
+      else{
+        lines.push(cur);
+        cur=words[i];
+        if(lines.length===maxLines-1){
+          while(i+1<words.length){
+            i++;
+            const tail=cur+' '+words[i];
+            if(ctx.measureText(tail).width<=maxWidth)cur=tail;
+            else{cur=cur.slice(0,Math.max(1,cur.length-1))+'…';break;}
+          }
+          break;
+        }
+      }
+    }
+    lines.push(cur);
+    return lines.slice(0,maxLines);
+  }
+
+  function drawCarbonBackdrop(ctx,W,H,accent){
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#11141a');
+    bg.addColorStop(0.5,'#0b0d12');
+    bg.addColorStop(1,'#08090d');
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,W,H);
+
+    // Subtle carbon diagonal weave (no glow spam)
+    ctx.save();
+    ctx.strokeStyle='rgba(255,255,255,0.024)';
+    ctx.lineWidth=1;
+    const step=18;
+    for(let x=-H;x<W+H;x+=step){
+      ctx.beginPath();
+      ctx.moveTo(x,0);
+      ctx.lineTo(x+H,H);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Very calm top signal tint
+    const tint=ctx.createRadialGradient(W/2,H*0.2,40,W/2,H*0.2,W*0.85);
+    tint.addColorStop(0,hexAlpha(accent,0.14));
+    tint.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=tint;
+    ctx.fillRect(0,0,W,H);
+
+    // Hairline instrument frame
+    const pad=42;
+    roundRectPath(ctx,pad,pad,W-pad*2,H-pad*2,28);
+    ctx.strokeStyle='rgba(255,255,255,0.10)';
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+    // Precision top signal bar
+    ctx.fillStyle=hexAlpha(accent,0.88);
+    roundRectPath(ctx,W/2-96,pad-1,192,4,2);
+    ctx.fill();
+  }
+
+  function hexAlpha(hex,alpha){
+    const clean=String(hex||'#94a3b8').replace('#','').trim();
+    if(/^[0-9a-f]{6}$/i.test(clean)){
+      const r=parseInt(clean.slice(0,2),16);
+      const g=parseInt(clean.slice(2,4),16);
+      const b=parseInt(clean.slice(4,6),16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+    return `rgba(148,163,184,${alpha})`;
+  }
+
+  function drawWordmark(ctx,W,H){
+    ctx.save();
+    ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+    ctx.fillStyle='rgba(241,245,249,0.52)';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('EMOM PRO',W/2,H-96);
+    ctx.strokeStyle='rgba(255,255,255,0.08)';
+    ctx.lineWidth=1.5;
+    ctx.beginPath();
+    ctx.moveTo(140,H-134);
+    ctx.lineTo(W-140,H-134);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  async function renderCard(payload){
+    const isStatus=payload.kind==='rank-status';
+    const W=1080;
+    const H=isStatus?1920:1350;
+    const canvas=document.createElement('canvas');
+    canvas.width=W;
+    canvas.height=H;
+    const ctx=canvas.getContext('2d');
+    const accent=payload.accent||payload.rankColor||'#94a3b8';
+
+    drawCarbonBackdrop(ctx,W,H,accent);
+
+    if(payload.kind==='summary'){
+      // Kicker
+      ctx.textAlign='center';
+      ctx.fillStyle='rgba(203,213,225,0.72)';
+      ctx.font='700 26px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.kicker||'').toUpperCase(),W/2,138);
+
+      // Crest plate (flat hardware recess, zero glow)
+      roundRectPath(ctx,W/2-190,196,380,320,34);
+      ctx.fillStyle='#141821';
+      ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.12)';
+      ctx.lineWidth=2;
+      ctx.stroke();
+
+      if(payload.badgeUri){
+        try{
+          const img=await loadImage(payload.badgeUri);
+          const scale=Math.min(310/img.width,250/img.height);
+          const dw=img.width*scale,dh=img.height*scale;
+          ctx.drawImage(img,(W-dw)/2,196+(320-dh)/2,dw,dh);
+        }catch(_){}
+      }
+
+      // Title & subtitle
+      ctx.fillStyle='#f8fafc';
+      ctx.font='800 66px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(payload.title||'',W/2,618,W-160);
+      ctx.fillStyle='rgba(203,213,225,0.78)';
+      ctx.font='600 32px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(payload.subtitle||'',W/2,684,W-160);
+
+      // 3-column hardware readout strip
+      const boxY=790,boxH=230,gap=24,margin=96;
+      const cellW=(W-margin*2-gap*2)/3;
+      const metrics=[
+        {lbl:t('share.metricXp',undefined,'XP').toUpperCase(),val:`+${Number(payload.xpEarned)||0}`},
+        {lbl:t('share.metricLevel',undefined,'Level').toUpperCase(),val:String(payload.level||1)},
+        {lbl:t('share.metricStreak',undefined,'Streak').toUpperCase(),val:tp('unit.day',payload.streakDays||0)}
+      ];
+      metrics.forEach((m,i)=>{
+        const x=margin+i*(cellW+gap);
+        roundRectPath(ctx,x,boxY,cellW,boxH,24);
+        ctx.fillStyle='rgba(255,255,255,0.035)';
+        ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,0.10)';
+        ctx.lineWidth=1.5;
+        ctx.stroke();
+        ctx.fillStyle='rgba(148,163,184,0.88)';
+        ctx.font='700 22px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+        ctx.fillText(m.lbl,x+cellW/2,boxY+78);
+        ctx.fillStyle='#f8fafc';
+        ctx.font='800 54px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+        ctx.fillText(m.val,x+cellW/2,boxY+152,cellW-24);
+      });
+
+      // Rank footer caption
+      ctx.fillStyle=hexAlpha(accent,0.92);
+      ctx.font='700 30px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.rankName||''),W/2,1104);
+      drawWordmark(ctx,W,H);
+    }else if(payload.kind==='badge'){
+      ctx.textAlign='center';
+      ctx.fillStyle='rgba(203,213,225,0.72)';
+      ctx.font='700 26px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(t('share.badgeKicker',undefined,'Auszeichnung').toUpperCase(),W/2,138);
+
+      // Crest instrument stage
+      roundRectPath(ctx,W/2-210,200,420,354,36);
+      ctx.fillStyle='#141821';
+      ctx.fill();
+      ctx.strokeStyle=hexAlpha(accent,payload.unlocked?0.48:0.18);
+      ctx.lineWidth=2;
+      ctx.stroke();
+
+      ctx.fillStyle=hexAlpha(accent,payload.unlocked?0.85:0.3);
+      roundRectPath(ctx,W/2-68,200,136,4,2);
+      ctx.fill();
+
+      if(payload.crestSvg){
+        try{
+          const img=await loadSvgAsImage(payload.crestSvg);
+          const scale=Math.min(318/img.width,270/img.height);
+          const dw=img.width*scale,dh=img.height*scale;
+          ctx.drawImage(img,(W-dw)/2,200+(354-dh)/2,dw,dh);
+        }catch(_){}
+      }
+
+      // Tier label (unboxed)
+      ctx.fillStyle=hexAlpha(accent,0.95);
+      ctx.font='700 26px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.tierLabel||'').toUpperCase(),W/2,638);
+
+      // Title
+      ctx.fillStyle='#f8fafc';
+      ctx.font='800 62px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      const titleLines=wrapLines(ctx,payload.title||'',W-180,2);
+      titleLines.forEach((line,i)=>ctx.fillText(line,W/2,718+i*72));
+
+      // Criterion / Spruch
+      const descStartY=718+titleLines.length*72+28;
+      ctx.fillStyle='rgba(203,213,225,0.80)';
+      ctx.font='500 34px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      const descLines=wrapLines(ctx,payload.desc||'',W-220,3);
+      descLines.forEach((line,i)=>ctx.fillText(line,W/2,descStartY+i*48));
+
+      // Quiet status bar box
+      const bx=140,by=985,bw=W-280,bh=124;
+      roundRectPath(ctx,bx,by,bw,bh,22);
+      ctx.fillStyle='rgba(255,255,255,0.035)';
+      ctx.fill();
+      ctx.strokeStyle=hexAlpha(accent,payload.unlocked?0.36:0.14);
+      ctx.lineWidth=1.5;
+      ctx.stroke();
+
+      ctx.fillStyle=payload.unlocked?hexAlpha(accent,0.95):'#cbd5e1';
+      ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.statusLabel||''),W/2,by+48);
+
+      const barX=bx+56,barY=by+80,barW=bw-112,barH=12;
+      roundRectPath(ctx,barX,barY,barW,barH,6);
+      ctx.fillStyle='rgba(255,255,255,0.10)';
+      ctx.fill();
+      const fillW=Math.max(0,Math.min(100,Number(payload.pct)||0))/100*barW;
+      if(fillW>0){
+        roundRectPath(ctx,barX,barY,Math.max(12,fillW),barH,6);
+        ctx.fillStyle=hexAlpha(accent,payload.unlocked?0.92:0.55);
+        ctx.fill();
+      }
+      drawWordmark(ctx,W,H);
+    }else{
+      // 9:16 WhatsApp-Status Rank Showcase card (Carbon-Signal backdrop)
+      ctx.save();
+      // Subtle architectural carbon bands
+      ctx.fillStyle=hexAlpha(accent,0.06);
+      ctx.fillRect(42,H*0.30,W-84,H*0.34);
+      ctx.strokeStyle=hexAlpha(accent,0.22);
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(112,H*0.30);
+      ctx.lineTo(W-112,H*0.30);
+      ctx.moveTo(112,H*0.64);
+      ctx.lineTo(W-112,H*0.64);
+      ctx.stroke();
+
+      // Kicker
+      ctx.textAlign='center';
+      ctx.fillStyle='rgba(203,213,225,0.72)';
+      ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(t('share.rankKicker',undefined,'Stufen-Wappen').toUpperCase(),W/2,260);
+
+      // Signal diamond reticle behind crest (ultra calm, geometric, zero glow)
+      ctx.strokeStyle=hexAlpha(accent,0.26);
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.arc(W/2,880,310,0,Math.PI*2);
+      ctx.stroke();
+      ctx.strokeStyle='rgba(255,255,255,0.08)';
+      ctx.beginPath();
+      ctx.arc(W/2,880,352,0,Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+
+      if(payload.badgeUri){
+        try{
+          const img=await loadImage(payload.badgeUri);
+          if(!payload.unlocked){ctx.save();ctx.filter='grayscale(85%) brightness(0.76)';}
+          const scale=Math.min(540/img.width,470/img.height);
+          const dw=img.width*scale,dh=img.height*scale;
+          ctx.drawImage(img,(W-dw)/2,880-dh/2,dw,dh);
+          if(!payload.unlocked)ctx.restore();
+        }catch(_){}
+      }
+
+      // Rank name & range
+      ctx.textAlign='center';
+      ctx.fillStyle=hexAlpha(accent,0.92);
+      ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.statusLabel||'').toUpperCase(),W/2,1350);
+
+      ctx.fillStyle='#f8fafc';
+      ctx.font='800 88px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.rankName||''),W/2,1462,W-160);
+
+      ctx.fillStyle='rgba(203,213,225,0.78)';
+      ctx.font='600 36px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+      ctx.fillText(String(payload.levelRange||''),W/2,1538);
+
+      drawWordmark(ctx,W,H);
+    }
+
+    const dataUrl=canvas.toDataURL('image/png');
+    const blob=await new Promise(res=>canvas.toBlob(b=>res(b),'image/png'));
+    return {canvas,dataUrl,blob,fileName:payload.fileName||'emom-pro-share.png'};
+  }
+
+  function setStatus(msg,fallbackUrl,fallbackApp){
+    const st=$('#share-status');
+    const fb=$('#share-fallback');
+    if(st)st.textContent=msg||'';
+    if(fb){
+      if(fallbackUrl&&fallbackApp){
+        fb.innerHTML=`<a class="share-fallback-link" href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('share.openApp',{app:fallbackApp},`${fallbackApp} öffnen`))}</a>`;
+      }else{
+        fb.innerHTML='';
+      }
+    }
+  }
+
+  function triggerDownload(asset){
+    if(!asset||!asset.dataUrl)return false;
+    try{
+      const a=document.createElement('a');
+      a.href=asset.dataUrl;
+      a.download=asset.fileName||'emom-pro-share.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    }catch(_){return false;}
+  }
+
+  async function tryCopyText(text){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    }catch(_){}
+    return false;
+  }
+
+  // Capacitor Share readiness (uses native plugin when running inside Capacitor shell)
+  async function tryCapacitorShare(asset,payload){
+    try{
+      const cap=window.Capacitor;
+      const isNative=cap&&(typeof cap.isNativePlatform==='function'?cap.isNativePlatform():false);
+      const sharePlugin=cap&&cap.Plugins&&cap.Plugins.Share;
+      if(!isNative||!sharePlugin||typeof sharePlugin.share!=='function')return false;
+      let fileUrl=undefined;
+      const fsPlugin=cap.Plugins&&cap.Plugins.Filesystem;
+      if(fsPlugin&&typeof fsPlugin.writeFile==='function'&&asset&&asset.dataUrl){
+        try{
+          const b64=asset.dataUrl.split(',')[1]||'';
+          const path=asset.fileName||'emom-pro-share.png';
+          const written=await fsPlugin.writeFile({path,data:b64,directory:'CACHE'});
+          if(written&&written.uri)fileUrl=written.uri;
+        }catch(_){}
+      }
+      await sharePlugin.share({
+        title:'EMOM Pro',
+        text:payload.shareText||'EMOM Pro',
+        files:fileUrl?[fileUrl]:undefined,
+        dialogTitle:t('share.title',undefined,'Teilen')
+      });
+      return true;
+    }catch(err){
+      if(err&&/cancel/i.test(String(err.message||err)))return 'cancelled';
+      return false;
+    }
+  }
+
+  async function tryWebShare(asset,payload,withFile=true){
+    if(typeof navigator==='undefined'||typeof navigator.share!=='function')return false;
+    try{
+      if(withFile&&asset&&asset.blob&&typeof File==='function'){
+        const file=new File([asset.blob],asset.fileName||'emom-pro-share.png',{type:'image/png'});
+        if(!navigator.canShare||navigator.canShare({files:[file]})){
+          await navigator.share({title:'EMOM Pro',text:payload.shareText||'EMOM Pro',files:[file]});
+          return true;
+        }
+      }
+      if(!withFile){
+        await navigator.share({title:'EMOM Pro',text:payload.shareText||'EMOM Pro'});
+        return true;
+      }
+    }catch(err){
+      if(err&&err.name==='AbortError')return 'cancelled';
+      return false;
+    }
+    return false;
+  }
+
+  async function handleChannel(ch){
+    if(!currentPayload||!currentAsset)return;
+    triggerHaptic('tick');
+    const text=currentPayload.shareText||'EMOM Pro';
+
+    if(ch==='save'){
+      const ok=triggerDownload(currentAsset);
+      setStatus(ok?t('share.saved',undefined,'Als PNG gespeichert'):t('share.error',undefined,'Grafik konnte nicht erstellt werden'));
+      return;
+    }
+
+    if(ch==='whatsapp'||ch==='sms'){
+      const appName=ch==='whatsapp'?t('share.whatsapp',undefined,'WhatsApp'):t('share.sms',undefined,'SMS');
+      const capRes=await tryCapacitorShare(currentAsset,currentPayload);
+      if(capRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
+      if(capRes==='cancelled')return;
+
+      const webRes=await tryWebShare(currentAsset,currentPayload,true);
+      if(webRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
+      if(webRes==='cancelled')return;
+
+      triggerDownload(currentAsset);
+      await tryCopyText(text);
+      const url=ch==='whatsapp'
+        ?`https://wa.me/?text=${encodeURIComponent(text)}`
+        :`sms:?body=${encodeURIComponent(text)}`;
+      setStatus(t('share.savedAttachHint',{app:appName},`Bild gespeichert – jetzt in ${appName} anhängen`),url,appName);
+      return;
+    }
+
+    // More (•••)
+    const capRes=await tryCapacitorShare(currentAsset,currentPayload);
+    if(capRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
+    if(capRes==='cancelled')return;
+
+    const webFileRes=await tryWebShare(currentAsset,currentPayload,true);
+    if(webFileRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
+    if(webFileRes==='cancelled')return;
+
+    const webTxtRes=await tryWebShare(currentAsset,currentPayload,false);
+    if(webTxtRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
+    if(webTxtRes==='cancelled')return;
+
+    triggerDownload(currentAsset);
+    await tryCopyText(text);
+    setStatus(t('share.copiedAndSaved',undefined,'Bild gespeichert & Text kopiert'));
+  }
+
+  async function open(payload){
+    const modal=$('#share-modal');
+    const sheet=$('#share-msheet');
+    if(!modal||!sheet||!payload)return;
+    currentPayload=payload;
+    currentAsset=null;
+    const seq=++renderSeq;
+    const isStatus=payload.kind==='rank-status';
+
+    sheet.innerHTML=`
+      <div class="bs-handle" aria-hidden="true"></div>
+      <div class="rank-gal-head">
+        <div>
+          <h2 id="share-mtitle">${esc(t('share.title',undefined,'Teilen'))}</h2>
+          ${isStatus?`<div class="rank-gal-sub">${esc(t('share.rankStatusHint',undefined,'9:16 Status-Bild für WhatsApp'))}</div>`:''}
+        </div>
+        <button type="button" class="rank-gal-x" id="share-close" aria-label="${esc(t('common.close'))}">✕</button>
+      </div>
+      <div class="share-preview-wrap" id="share-preview-wrap">
+        <span class="share-loading">${esc(t('share.rendering',undefined,'Grafik wird erstellt…'))}</span>
+      </div>
+      <div class="share-grid">
+        <button type="button" class="share-opt" data-share-ch="whatsapp" disabled>
+          <span class="share-opt-ico">${ICONS.whatsapp}</span>
+          <span>${esc(t('share.whatsapp',undefined,'WhatsApp'))}</span>
+        </button>
+        <button type="button" class="share-opt" data-share-ch="sms" disabled>
+          <span class="share-opt-ico">${ICONS.sms}</span>
+          <span>${esc(t('share.sms',undefined,'SMS'))}</span>
+        </button>
+        <button type="button" class="share-opt" data-share-ch="save" disabled>
+          <span class="share-opt-ico">${ICONS.save}</span>
+          <span>${esc(t('share.save',undefined,'Speichern'))}</span>
+        </button>
+        <button type="button" class="share-opt" data-share-ch="more" disabled>
+          <span class="share-opt-ico">${ICONS.more}</span>
+          <span>${esc(t('share.more',undefined,'Mehr'))}</span>
+        </button>
+      </div>
+      <div class="share-status" id="share-status" aria-live="polite"></div>
+      <div class="share-fallback-wrap" id="share-fallback"></div>`;
+    modal.hidden=false;
+    triggerHaptic('tick');
+
+    try{
+      const asset=await renderCard(payload);
+      if(seq!==renderSeq)return;
+      currentAsset=asset;
+      const wrap=$('#share-preview-wrap');
+      if(wrap){
+        wrap.innerHTML=`<img class="share-preview-img${isStatus?' is-status':''}" src="${asset.dataUrl}" alt="${esc(t('share.previewAlt',undefined,'Vorschau der Share-Karte'))}">`;
+      }
+      sheet.querySelectorAll('.share-opt').forEach(b=>{b.disabled=false;});
+    }catch(_){
+      if(seq!==renderSeq)return;
+      const wrap=$('#share-preview-wrap');
+      if(wrap)wrap.innerHTML=`<span class="share-loading">${esc(t('share.error',undefined,'Grafik konnte nicht erstellt werden'))}</span>`;
+    }
+  }
+
+  function close(){
+    const modal=$('#share-modal');
+    if(modal&&!modal.hidden){
+      modal.hidden=true;
+      renderSeq++;
+      triggerHaptic('medium');
+    }
+  }
+
+  return {open,close,handleChannel,renderCard};
+})();
 function evaluateAchievementsAndChallenges({awardBonus=false,reconcile=false,now=Date.now()}={}){
   const m=computeAchievementsMetrics(now);
   const st=loadAchievementsState();
@@ -10407,6 +11444,7 @@ function renderAchievementsCard(now=Date.now()){
         <div class="ach-pbar"${barTierAttr} aria-hidden="true"><div class="ach-pfill" style="width:${pct}%"></div></div>
         <span>${progHtml}</span>
       </div>
+      <div class="ach-card-brand" aria-hidden="true">EMOM Pro</div>
     </button>`;
   }).join('');
 
@@ -11607,6 +12645,10 @@ document.addEventListener('click',e=>{
   if(e.target.id==='hist-modal'||e.target.id==='hist-close')closeHistoryModal();
   if(e.target.id==='stat-modal'||e.target.id==='stat-close')closeStatModal();
   if(e.target.id==='cal-modal'||e.target.id==='cal-close')closeCalendarModal();
+  if(e.target.id==='share-modal'||(e.target.closest&&e.target.closest('#share-close'))){EmomShare.close();return;}
+  const shareOpt=e.target.closest&&e.target.closest('#share-modal [data-share-ch]');
+  if(shareOpt&&!shareOpt.disabled){EmomShare.handleChannel(shareOpt.dataset.shareCh);return;}
+  if(e.target.closest&&e.target.closest('#ach-share')){if(activeAchShareData)EmomShare.open(activeAchShareData);return;}
   if(e.target.id==='ach-modal'||e.target.id==='ach-close'){closeAchievementModal();return;}
   if(e.target.id==='ext-modal'||e.target.id==='ext-close'||e.target.id==='ext-cancel')closeExtModal();
   const achBtn=e.target.closest&&e.target.closest('#ach-body [data-ach-id]');
@@ -11678,11 +12720,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  const wd=$('#wdet-modal'),gm=$('#gam-modal'),em=$('#ext-modal'),am=$('#ach-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal');
+  const sh=$('#share-modal'),rs=$('#rank-show-modal'),wd=$('#wdet-modal'),gm=$('#gam-modal'),em=$('#ext-modal'),am=$('#ach-modal'),cm=$('#cal-modal'),hm=$('#hist-modal'),sm=$('#stat-modal'),rm=$('#rank-modal');
+  if(sh&&!sh.hidden){EmomShare.close();return;}
+  if(rs&&!rs.hidden){GamificationEngine.closeRankShowcaseModal();return;}
   if(wd&&!wd.hidden){closeWorkoutDetailModal();return;}
   if(gm&&!gm.hidden){GamificationEngine.closeSummaryModal();return;}
   if(em&&!em.hidden){closeExtModal();return;}
   if(am&&!am.hidden){closeAchievementModal();return;}
+  if(rm&&!rm.hidden){GamificationEngine.closeRankModal();return;}
   if(cm&&!cm.hidden)closeCalendarModal();
   if(hm&&!hm.hidden)closeHistoryModal();
   if(sm&&!sm.hidden)closeStatModal();
