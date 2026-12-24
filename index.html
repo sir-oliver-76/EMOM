@@ -411,15 +411,15 @@ main#setup{
   letter-spacing:.11em !important;
   text-transform:uppercase !important;
   line-height:1 !important;
-  color:#eef2f7;
-  background:linear-gradient(135deg,rgba(248,250,252,.22),color-mix(in srgb,var(--accent) 16%,rgba(148,163,184,.14)) 55%,rgba(226,232,240,.08));
-  border:1px solid color-mix(in srgb,var(--accent) 34%,rgba(226,232,240,.34));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 8px rgba(0,0,0,.22);
+  color:#e2e8f0;
+  background:linear-gradient(135deg,rgba(248,250,252,.18),rgba(148,163,184,.12) 55%,rgba(30,41,59,.42));
+  border:1px solid rgba(148,163,184,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 3px rgba(0,0,0,.28);
 }
 :root[data-theme="light"] .pro-badge{
   color:#0f172a;
   background:linear-gradient(135deg,#ffffff,#e2e8f0 55%,#cbd5e1);
-  border:1px solid rgba(15,23,42,.22);
+  border:1px solid rgba(15,23,42,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(15,23,42,.08);
 }
 .srow .pro-badge{margin-top:0}
@@ -2771,7 +2771,6 @@ button.wdel svg{width:16px;height:16px}
   color:var(--acc-ink);
 }
 :root[data-custom-acc="1"] .sum-xp-pill{box-shadow:0 0 14px var(--cta-glow)}
-:root[data-custom-acc="1"] .pro-badge{border-color:color-mix(in srgb,var(--cta-acc) 55%,rgba(226,232,240,.38))}
 
 @media (orientation:landscape) and (max-height:520px){
   #run:not([hidden]){
@@ -5149,7 +5148,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .rank-gal-item.locked{
   opacity:0.52;
   filter:grayscale(65%) brightness(0.78);
+  cursor:default;
+  pointer-events:none;
 }
+.rank-gal-item.locked:active{transform:none}
 .rank-gal-emblem{
   width:80px;
   height:72px;
@@ -5240,40 +5242,84 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   background:color-mix(in srgb,var(--fg) 22%,transparent);
   margin:2px auto 12px;
 }
+.rank-show-motto{
+  margin:2px 0 8px;
+  text-align:center;
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:.98rem;
+  font-weight:700;
+  font-style:italic;
+  letter-spacing:.02em;
+  line-height:1.25;
+  color:color-mix(in srgb,var(--fg) 84%,transparent);
+}
 .rank-show-stage{
   position:relative;
   width:100%;
-  aspect-ratio:4/3;
-  max-height:270px;
-  border-radius:20px;
-  margin:6px 0 16px;
+  min-height:224px;
+  max-height:296px;
+  margin:4px 0 12px;
   display:grid;
   place-items:center;
-  overflow:hidden;
-  background:
-    repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 7px),
-    linear-gradient(180deg,#12151c 0%,#0b0d12 100%);
-  border:1px solid color-mix(in srgb,var(--rc,var(--acc)) 34%,rgba(255,255,255,.1));
-}
-.rank-show-stage::before{
-  content:"";
-  position:absolute;
-  top:0;left:24%;right:24%;
-  height:2px;
-  background:var(--rc,var(--acc));
-  opacity:.85;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  overflow:visible;
 }
 .rank-show-stage img{
-  width:72%;
-  max-width:210px;
+  width:84%;
+  max-width:280px;
   height:auto;
-  max-height:190px;
+  max-height:256px;
   object-fit:contain;
   filter:none;
 }
 .rank-show-stage.locked img{
   filter:grayscale(85%) brightness(.72);
   opacity:.72;
+}
+.emom-logo-lockup{
+  margin-top:16px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:6px;
+  border:0;
+  background:transparent;
+}
+.emom-logo-main{
+  display:inline-block;
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+  font-size:21px !important;
+  font-weight:900 !important;
+  font-style:italic !important;
+  transform:skewX(-8deg);
+  transform-origin:left bottom;
+  letter-spacing:.04em !important;
+  line-height:1 !important;
+  text-transform:none !important;
+  color:#ffffff;
+}
+.emom-logo-lockup .pro-badge{
+  margin-top:1px;
+  padding:2.5px 6px;
+  font-size:8.4px !important;
+  color:#e2e8f0;
+  background:linear-gradient(135deg,rgba(248,250,252,.18),rgba(148,163,184,.12) 55%,rgba(30,41,59,.42));
+  border:1px solid rgba(148,163,184,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+:root[data-theme="light"] .emom-logo-lockup .pro-badge{
+  color:#0f172a;
+  background:linear-gradient(135deg,#ffffff,#e2e8f0 55%,#cbd5e1);
+  border:1px solid rgba(15,23,42,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+#share-msheet .emom-logo-lockup{
+  margin-top:10px;
+}
+:root[data-theme="light"] .emom-logo-main{
+  color:#0f172a;
 }
 .rank-show-meta{
   text-align:center;
@@ -5730,7 +5776,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   box-shadow:0 -12px 36px rgba(15,23,42,.18);
 }
 :root[data-theme="light"] .rank-show-stage{
-  border-color:color-mix(in srgb,var(--rc,var(--acc)) 42%,var(--border-strong));
+  border:0;
+  background:transparent;
 }
 :root[data-theme="light"] .share-opt{
   border-color:var(--border);
@@ -6222,8 +6269,53 @@ const EmomI18n=(()=>{
   const SUPPORTED_PREFS=Object.freeze(['system','de','en']);
   const DICTS=Object.create(null);
   Object.keys(I18N_INLINE_DICTS).forEach(k=>{DICTS[k]=I18N_INLINE_DICTS[k];});
+  const RANK_MOTTO_FALLBACKS={
+    de:{
+      r0:['Jede Minute zählt.','Der erste Takt steht.','Einfach anfangen. Dranbleiben.'],
+      r1:['Halte den Takt.','Sauberer Rhythmus.','Du gibst das Tempo vor.'],
+      r2:['Präzision unter Druck.','Läuft wie ein Uhrwerk.','Stark in jeder Runde.'],
+      r3:['Keine Ausreden.','Nicht zu bremsen.','Druck macht dich schärfer.'],
+      r4:['Tief atmen. Weiterziehen.','Mehr Luft. Mehr Biss.','Wenn andere stoppen, gehst du.'],
+      r5:['Geschmiedet in Minuten.','Konstanz schlägt Hype.','Spitze durch Disziplin.']
+    },
+    en:{
+      r0:['Every minute counts.','First rep sets the tone.','Start clean. Stay sharp.'],
+      r1:['Hold the pace.','Clean rhythm. Zero drift.','You set the tempo.'],
+      r2:['Precision under pressure.','Built like clockwork.','Strong every round.'],
+      r3:['Zero excuses.','Nothing slows you down.','Pressure sharpens steel.'],
+      r4:['Breathe deep. Keep driving.','More engine. More grit.','When others stop, you go.'],
+      r5:['Forged minute by minute.','Consistency beats hype.','Earned through discipline.']
+    },
+    es:{
+      r0:['Cada minuto cuenta.','El primer paso manda.','Empieza fuerte. Sigue firme.'],
+      r1:['Mantén el ritmo.','Ritmo limpio. Sin pausa.','Tú marcas el paso.'],
+      r2:['Precisión bajo presión.','Precisión de reloj.','Fuerte en cada ronda.'],
+      r3:['Sin excusas.','Nada te frena.','La presión te afila.'],
+      r4:['Respira hondo. Sigue firme.','Más motor. Más garra.','Cuando paran, tú sigues.'],
+      r5:['Forjado minuto a minuto.','Constancia sobre ruido.','Ganado con disciplina.']
+    },
+    pt:{
+      r0:['Cada minuto conta.','O primeiro ritmo manda.','Comece bem. Mantenha o foco.'],
+      r1:['Mantenha o ritmo.','Ritmo limpo. Sem perder.','Você dita o passo.'],
+      r2:['Precisão sob pressão.','Precisão de relógio.','Forte em cada rodada.'],
+      r3:['Sem desculpas.','Nada te para.','A pressão te afia.'],
+      r4:['Respire fundo. Siga firme.','Mais motor. Mais garra.','Quando param, você vai.'],
+      r5:['Forjado minuto a minuto.','Constância vence o barulho.','Conquistado na disciplina.']
+    },
+    fr:{
+      r0:['Chaque minute compte.','Le premier rythme est posé.','Commence net. Tiens bon.'],
+      r1:['Tiens le rythme.','Cadence nette. Sans faiblir.','Tu donnes le tempo.'],
+      r2:['Précision sous pression.','Réglé comme une horloge.','Solide à chaque round.'],
+      r3:['Zéro excuse.','Rien ne t’arrête.','La pression t’affûte.'],
+      r4:['Respire fort. Continue.','Plus de souffle. Plus de cran.','Quand ils s’arrêtent, tu avances.'],
+      r5:['Forgé minute par minute.','La constance bat le bruit.','Gagné par discipline.']
+    }
+  };
   if(DICTS.de&&!DICTS.de.share)DICTS.de.share={action:'Teilen',title:'Teilen',whatsapp:'WhatsApp',sms:'SMS',save:'Speichern',more:'Mehr',previewAlt:'Vorschau der Share-Karte',rendering:'Grafik wird erstellt…',saved:'Als PNG gespeichert',savedAttachHint:'Bild gespeichert – jetzt in {app} anhängen',shared:'Geteilt',copiedAndSaved:'Bild gespeichert & Text kopiert',error:'Grafik konnte nicht erstellt werden',openApp:'{app} öffnen',summaryKicker:'Training abgeschlossen',summaryRankUpKicker:'Rangaufstieg',summaryLevelUpKicker:'Levelaufstieg',badgeKicker:'Auszeichnung',rankKicker:'Stufen-Wappen',rankShowcaseTitle:'Wappen-Ansicht',rankShowcaseAria:'{rank} – Wappen-Ansicht öffnen',rankStatusHint:'9:16 Status-Bild für WhatsApp',shareSummaryText:'{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro',shareBadgeText:'{title} ({tier}) – {desc} · EMOM Pro',shareRankText:'{rank} · {range} – EMOM Pro',metricXp:'XP',metricLevel:'Level',metricStreak:'Streak',statusUnlocked:'Freigeschaltet',statusLocked:'Noch offen'};
   if(DICTS.en&&!DICTS.en.share)DICTS.en.share={action:'Share',title:'Share',whatsapp:'WhatsApp',sms:'SMS',save:'Save',more:'More',previewAlt:'Share card preview',rendering:'Rendering image…',saved:'Saved as PNG',savedAttachHint:'Image saved – attach it in {app}',shared:'Shared',copiedAndSaved:'Image saved & text copied',error:'Could not create image',openApp:'Open {app}',summaryKicker:'Workout complete',summaryRankUpKicker:'Rank up',summaryLevelUpKicker:'Level up',badgeKicker:'Achievement',rankKicker:'Rank Crest',rankShowcaseTitle:'Crest Showcase',rankShowcaseAria:'{rank} – open crest showcase',rankStatusHint:'9:16 status image for WhatsApp',shareSummaryText:'{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro',shareBadgeText:'{title} ({tier}) – {desc} · EMOM Pro',shareRankText:'{rank} · {range} – EMOM Pro',metricXp:'XP',metricLevel:'Level',metricStreak:'Streak',statusUnlocked:'Unlocked',statusLocked:'Locked'};
+  if(DICTS.de&&DICTS.de.share&&!DICTS.de.share.rankMotto)DICTS.de.share.rankMotto=Object.assign({},RANK_MOTTO_FALLBACKS.de);
+  if(DICTS.en&&DICTS.en.share&&!DICTS.en.share.rankMotto)DICTS.en.share.rankMotto=Object.assign({},RANK_MOTTO_FALLBACKS.en);
+  if(typeof window!=='undefined')window.__EMOM_RANK_MOTTO_FALLBACKS=RANK_MOTTO_FALLBACKS;
   let currentPref='system',currentLocale='en';
   const normalizeLocale=code=>{
     if(typeof code!=='string')return null;
@@ -6251,6 +6343,24 @@ const EmomI18n=(()=>{
       cur=cur[p];
     }
     return typeof cur==='string'?cur:undefined;
+  };
+  const lookupRaw=(dict,key)=>{
+    if(!dict||typeof dict!=='object'||typeof key!=='string'||!key)return undefined;
+    let cur=dict;
+    for(const p of key.split('.')){
+      if(!cur||typeof cur!=='object'||!Object.prototype.hasOwnProperty.call(cur,p))return undefined;
+      cur=cur[p];
+    }
+    return cur;
+  };
+  const getRaw=key=>{
+    const safeKey=typeof key==='string'?key:'';
+    if(!safeKey)return undefined;
+    const v=lookupRaw(DICTS[currentLocale],safeKey);
+    if(v!==undefined)return v;
+    const e=lookupRaw(DICTS.en,safeKey);
+    if(e!==undefined)return e;
+    return lookupRaw(DICTS.de,safeKey);
   };
   const format=(tpl,params)=>{
     if(typeof tpl!=='string')return '';
@@ -6296,7 +6406,7 @@ const EmomI18n=(()=>{
     getLocale:()=>currentLocale,
     getDateLocale:()=>currentLocale==='de'?'de-DE':'en-US',
     getSpeechLocale:()=>currentLocale==='de'?'de-DE':'en-US',
-    t,tp
+    t,tp,getRaw
   });
 })();
 window.EmomI18n=EmomI18n;
@@ -6346,6 +6456,44 @@ const exCueLabel=exObj=>{
 const rankNameLabel=r=>{
   if(!r)return '';
   return (r.idx!==undefined&&r.idx!==null)?t('rank.r'+r.idx,undefined,r.name||''):(r.name||'');
+};
+const rankMottoPool=idx=>{
+  const key='r'+(Number.isFinite(Number(idx))?Math.max(0,Math.min(5,Number(idx))):0);
+  const fbs=(typeof window!=='undefined'&&window.__EMOM_RANK_MOTTO_FALLBACKS)||{};
+  const normalizeList=val=>Array.isArray(val)?val.filter(s=>typeof s==='string'&&s.trim()):(typeof val==='string'&&val.trim()?[val]:[]);
+  const pref=EmomI18n.getPref();
+  const active=EmomI18n.getLocale();
+  // In system mode, support es/pt/fr device locales even without full locale JSONs.
+  if(pref==='system'){
+    try{
+      const list=(typeof navigator!=='undefined'&&Array.isArray(navigator.languages)&&navigator.languages.length)?navigator.languages:[typeof navigator!=='undefined'?navigator.language:''];
+      for(const item of list){
+        const base=String(item||'').trim().toLowerCase().split(/[-_]/)[0];
+        if(base==='es'||base==='pt'||base==='fr'){
+          if(active===base){
+            const direct=normalizeList(EmomI18n.getRaw&&EmomI18n.getRaw('share.rankMotto.'+key));
+            if(direct.length)return direct;
+          }
+          const fb=normalizeList(fbs[base]&&fbs[base][key]);
+          if(fb.length)return fb;
+          break;
+        }
+        if(base==='de'||base==='en')break;
+      }
+    }catch(_){}
+  }
+  const fromDict=normalizeList(EmomI18n.getRaw&&EmomI18n.getRaw('share.rankMotto.'+key));
+  if(fromDict.length)return fromDict;
+  const enPool=normalizeList(fbs.en&&fbs.en[key]);
+  if(enPool.length)return enPool;
+  const dePool=normalizeList(fbs.de&&fbs.de[key]);
+  return dePool.length?dePool:['Every minute counts.'];
+};
+const rankMottoLabel=(idx,prev)=>{
+  const pool=rankMottoPool(idx);
+  if(pool.length<=1)return pool[0]||'Every minute counts.';
+  const filtered=(prev&&pool.includes(prev))?pool.filter(s=>s!==prev):pool;
+  return filtered[Math.floor(Math.random()*filtered.length)];
 };
 const extTypeLabel=name=>{
   const raw=String(name||'');
@@ -6433,6 +6581,8 @@ function applyLanguageChange(pref){
   safeRun(()=>{const cm=$('#cal-modal');if(cm&&!cm.hidden)renderCalendarModal();});
   safeRun(()=>{const hm=$('#hist-modal');if(hm&&!hm.hidden)openHistoryModal();});
   safeRun(()=>{const rm=$('#rank-modal');if(rm&&!rm.hidden)GamificationEngine.openRankModal();});
+  safeRun(()=>{const rs=$('#rank-show-modal');if(rs&&!rs.hidden)GamificationEngine.openRankShowcaseModal();});
+  safeRun(()=>{const sm=$('#share-modal');if(sm&&!sm.hidden&&typeof EmomShare!=='undefined'&&EmomShare.getCurrentKind&&EmomShare.getCurrentKind()==='rank-status')EmomShare.open(GamificationEngine.getActiveShowcaseRankShareData());});
   safeRun(renderSet);
 }
 
@@ -8412,6 +8562,7 @@ const GamificationEngine=(()=>{
   }
   let lastSummaryShareData=null;
   let activeShowcaseRankIdx=null;
+  let activeShowcaseMotto='';
 
   const localDayKey=(ts=Date.now())=>toLocalDayKey(ts);
 
@@ -8996,7 +9147,7 @@ const GamificationEngine=(()=>{
       const tagInner=isCur
         ?`${getCheckBadgeHtml('is-on-current')}<span>${esc(t('common.current'))}</span>`
         :(isUnlocked?`${getCheckBadgeHtml('is-rank')}<span>${esc(t('common.reached'))}</span>`:`<span>${esc(t('gam.fromLv',{lv:r.min}))}</span>`);
-      return `<button type="button" class="rank-gal-item ${cls}" data-rank-idx="${r.idx}" style="--rc:${r.color};--rc-on:${onc(r.color)}" aria-label="${esc(t('share.rankShowcaseAria',{rank:rDisp},`${rDisp} – Wappen-Ansicht öffnen`))}">
+      const innerHtml=`
         <div class="rank-gal-emblem">${getRankBadgeSVG(r.idx,58,'gal',isUnlocked)}</div>
         <span class="rank-gal-sep" aria-hidden="true"></span>
         <div class="rank-gal-info">
@@ -9004,8 +9155,11 @@ const GamificationEngine=(()=>{
           <div class="rank-gal-req">${rangeTxt}</div>
         </div>
         <span class="rank-gal-tag">${tagInner}</span>
-        <span class="rank-gal-chev" aria-hidden="true">›</span>
-      </button>`;
+        ${isUnlocked?'<span class="rank-gal-chev" aria-hidden="true">›</span>':''}`;
+      if(!isUnlocked){
+        return `<div class="rank-gal-item locked" aria-disabled="true" style="--rc:${r.color};--rc-on:${onc(r.color)}">${innerHtml}</div>`;
+      }
+      return `<button type="button" class="rank-gal-item ${cls}" data-rank-idx="${r.idx}" style="--rc:${r.color};--rc-on:${onc(r.color)}" aria-label="${esc(t('share.rankShowcaseAria',{rank:rDisp},`${rDisp} – Wappen-Ansicht öffnen`))}">${innerHtml}</button>`;
     }).join('');
 
     sheet.innerHTML=`
@@ -9030,15 +9184,19 @@ const GamificationEngine=(()=>{
     const modal=$('#rank-show-modal');
     const sheet=$('#rank-show-sheet');
     if(!modal||!sheet)return;
-    const r=RANKS.find(x=>x.idx===Number(rankIdx))||RANKS[0];
+    const resolvedIdx=(rankIdx===undefined||rankIdx===null)?(activeShowcaseRankIdx!=null?activeShowcaseRankIdx:0):Number(rankIdx);
+    const r=RANKS.find(x=>x.idx===resolvedIdx)||RANKS[0];
     const state=load();
     const lv=calcLevelInfo(state.totalXp);
     const isCur=r.idx===lv.rank.idx;
     const isUnlocked=lv.level>=r.min;
+    if(!isUnlocked)return;
     const rDisp=rankNameLabel(r);
+    const motto=rankMottoLabel(r.idx,activeShowcaseMotto);
     const rangeTxt=r.max===Infinity?`${t('gam.level')} ${r.min}+`:`${t('gam.level')} ${r.min}–${r.max}`;
-    const statusTxt=isCur?t('common.current',undefined,'Aktuell'):(isUnlocked?t('common.reached',undefined,'Erreicht'):t('gam.fromLv',{lv:r.min},`Ab Lv. ${r.min}`));
+    const statusTxt=isCur?t('common.current',undefined,'Aktuell'):t('common.reached',undefined,'Erreicht');
     activeShowcaseRankIdx=r.idx;
+    activeShowcaseMotto=motto;
     sheet.style.setProperty('--rc',r.color);
 
     const shareIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
@@ -9053,17 +9211,18 @@ const GamificationEngine=(()=>{
           <button type="button" class="rank-gal-x" id="rank-show-close" aria-label="${esc(t('common.close'))}">✕</button>
         </div>
       </div>
-      <div class="rank-show-stage${isUnlocked?'':' locked'}" style="--rc:${r.color}">
-        ${getRankBadgeSVG(r.idx,180,'show',false)}
+      <div class="rank-show-motto">${esc(motto)}</div>
+      <div class="rank-show-stage" style="--rc:${r.color}">
+        ${getRankBadgeSVG(r.idx,250,'show',false)}
       </div>
       <div class="rank-show-meta">
-        <div class="rank-show-kicker">${esc(t('share.rankKicker',undefined,'Stufen-Wappen'))} · ${esc(statusTxt)}</div>
+        <div class="rank-show-kicker">${esc(statusTxt)}</div>
         <h2 class="rank-show-name" id="rank-show-title">${esc(rDisp)}</h2>
         <div class="rank-show-sub">${esc(rangeTxt)}</div>
         <div class="rank-show-hint">${esc(t('share.rankStatusHint',undefined,'9:16 Status-Bild für WhatsApp'))}</div>
       </div>
       <button type="button" class="rank-show-cta" id="rank-show-share-cta" style="--rc:${r.color}">${shareIco}<span>${esc(t('share.action',undefined,'Teilen'))}</span></button>
-      <div class="emom-subtle-brand">EMOM Pro</div>`;
+      <div class="emom-logo-lockup" aria-label="EMOM Pro"><span class="emom-logo-main">EMOM</span><span class="pro-badge">PRO</span></div>`;
     modal.hidden=false;
     triggerHaptic('tick');
   }
@@ -9081,6 +9240,9 @@ const GamificationEngine=(()=>{
     const isCur=r.idx===lv.rank.idx;
     const isUnlocked=lv.level>=r.min;
     const rDisp=rankNameLabel(r);
+    const pool=rankMottoPool(r.idx);
+    const motto=(activeShowcaseMotto&&pool.includes(activeShowcaseMotto))?activeShowcaseMotto:rankMottoLabel(r.idx);
+    activeShowcaseMotto=motto;
     const rangeTxt=r.max===Infinity?`${t('gam.level')} ${r.min}+`:`${t('gam.level')} ${r.min}–${r.max}`;
     const statusTxt=isCur?t('common.current',undefined,'Aktuell'):(isUnlocked?t('common.reached',undefined,'Erreicht'):t('gam.fromLv',{lv:r.min},`Ab Lv. ${r.min}`));
     return {
@@ -9088,6 +9250,7 @@ const GamificationEngine=(()=>{
       rankIdx:r.idx,
       rankName:rDisp,
       rankColor:r.color,
+      motto,
       levelRange:rangeTxt,
       statusLabel:statusTxt,
       unlocked:isUnlocked,
@@ -10789,7 +10952,7 @@ function openAchievementModal(achId){
       <p class="ach-modal-desc">${esc(desc)}</p>
     </div>
     ${statusBoxHtml}
-    <div class="emom-subtle-brand">EMOM Pro</div>`;
+    <div class="emom-logo-lockup" aria-label="EMOM Pro"><span class="emom-logo-main">EMOM</span><span class="pro-badge">PRO</span></div>`;
   modal.hidden=false;
   triggerHaptic('tick');
 }
@@ -10868,7 +11031,9 @@ const EmomShare=(()=>{
     return lines.slice(0,maxLines);
   }
 
-  function drawCarbonBackdrop(ctx,W,H,accent){
+  function drawCarbonBackdrop(ctx,W,H,accent,opts){
+    const showFrame=!opts||opts.showFrame!==false;
+    const isStatus=Boolean(opts&&opts.isStatus);
     const bg=ctx.createLinearGradient(0,0,0,H);
     bg.addColorStop(0,'#11141a');
     bg.addColorStop(0.5,'#0b0d12');
@@ -10878,7 +11043,7 @@ const EmomShare=(()=>{
 
     // Subtle carbon diagonal weave (no glow spam)
     ctx.save();
-    ctx.strokeStyle='rgba(255,255,255,0.024)';
+    ctx.strokeStyle='rgba(255,255,255,0.020)';
     ctx.lineWidth=1;
     const step=18;
     for(let x=-H;x<W+H;x+=step){
@@ -10889,24 +11054,53 @@ const EmomShare=(()=>{
     }
     ctx.restore();
 
-    // Very calm top signal tint
-    const tint=ctx.createRadialGradient(W/2,H*0.2,40,W/2,H*0.2,W*0.85);
-    tint.addColorStop(0,hexAlpha(accent,0.14));
+    // Gentle seamless radial tint (centered on crest for 9:16 status)
+    const tintY=isStatus?810:H*0.2;
+    const tintR=isStatus?W*0.76:W*0.85;
+    const tint=ctx.createRadialGradient(W/2,tintY,40,W/2,tintY,tintR);
+    tint.addColorStop(0,hexAlpha(accent,isStatus?0.12:0.14));
     tint.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=tint;
     ctx.fillRect(0,0,W,H);
 
-    // Hairline instrument frame
-    const pad=42;
-    roundRectPath(ctx,pad,pad,W-pad*2,H-pad*2,28);
-    ctx.strokeStyle='rgba(255,255,255,0.10)';
-    ctx.lineWidth=2;
-    ctx.stroke();
+    if(showFrame){
+      // Hairline instrument frame (summary & badge cards)
+      const pad=42;
+      roundRectPath(ctx,pad,pad,W-pad*2,H-pad*2,28);
+      ctx.strokeStyle='rgba(255,255,255,0.10)';
+      ctx.lineWidth=2;
+      ctx.stroke();
 
-    // Precision top signal bar
-    ctx.fillStyle=hexAlpha(accent,0.88);
-    roundRectPath(ctx,W/2-96,pad-1,192,4,2);
-    ctx.fill();
+      // Precision top signal bar
+      ctx.fillStyle=hexAlpha(accent,0.88);
+      roundRectPath(ctx,W/2-96,pad-1,192,4,2);
+      ctx.fill();
+    }
+  }
+
+  function drawCrestSeamless(ctx,img,cx,cy,maxW,maxH,unlocked){
+    const scale=Math.min(maxW/img.width,maxH/img.height);
+    const dw=Math.max(1,Math.round(img.width*scale));
+    const dh=Math.max(1,Math.round(img.height*scale));
+    const off=document.createElement('canvas');
+    off.width=dw;
+    off.height=dh;
+    const octx=off.getContext('2d');
+    if(!unlocked)octx.filter='grayscale(85%) brightness(0.76)';
+    octx.drawImage(img,0,0,dw,dh);
+    octx.filter='none';
+
+    // Seamless outer edge feather (keeps entire crest crisp, trims any stray edge pixel)
+    octx.globalCompositeOperation='destination-in';
+    const r=Math.max(dw,dh)*0.5;
+    const mask=octx.createRadialGradient(dw/2,dh/2,r*0.88,dw/2,dh/2,r*1.02);
+    mask.addColorStop(0,'rgba(0,0,0,1)');
+    mask.addColorStop(1,'rgba(0,0,0,0)');
+    octx.fillStyle=mask;
+    octx.fillRect(0,0,dw,dh);
+    octx.globalCompositeOperation='source-over';
+
+    ctx.drawImage(off,cx-dw/2,cy-dh/2,dw,dh);
   }
 
   function hexAlpha(hex,alpha){
@@ -10920,19 +11114,73 @@ const EmomShare=(()=>{
     return `rgba(148,163,184,${alpha})`;
   }
 
-  function drawWordmark(ctx,W,H){
+  function drawWordmark(ctx,W,H,opts){
+    const isStatus=Boolean(opts&&opts.isStatus);
+    const cy=isStatus?1620:H-88;
+    const mainSize=isStatus?58:42;
+    const proSize=isStatus?17:13;
+    const gap=isStatus?14:10;
+    const padX=isStatus?14:11;
+    const pillH=isStatus?32:24;
+    const fam="'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+
     ctx.save();
-    ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-    ctx.fillStyle='rgba(241,245,249,0.52)';
-    ctx.textAlign='center';
+    if(!isStatus){
+      ctx.strokeStyle='rgba(255,255,255,0.08)';
+      ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.moveTo(140,H-134);
+      ctx.lineTo(W-140,H-134);
+      ctx.stroke();
+    }
+
+    ctx.font=`italic 900 ${mainSize}px ${fam}`;
+    const mainW=ctx.measureText('EMOM').width;
+
+    ctx.font=`800 ${proSize}px ${fam}`;
+    const proLetters='PRO'.split('');
+    const letterTrack=isStatus?2.2:1.6;
+    let proTextW=0;
+    proLetters.forEach((ch,i)=>{proTextW+=ctx.measureText(ch).width+(i<proLetters.length-1?letterTrack:0);});
+    const pillW=proTextW+padX*2;
+
+    const totalW=mainW+gap+pillW;
+    const startX=(W-totalW)/2;
+
+    // Skewed italic bold white "EMOM" matching hero-title
+    ctx.save();
+    ctx.translate(startX,cy);
+    ctx.transform(1,0,-0.14,1,0,0);
+    ctx.font=`italic 900 ${mainSize}px ${fam}`;
+    ctx.fillStyle='#ffffff';
+    ctx.textAlign='left';
     ctx.textBaseline='middle';
-    ctx.fillText('EMOM PRO',W/2,H-96);
-    ctx.strokeStyle='rgba(255,255,255,0.08)';
-    ctx.lineWidth=1.5;
-    ctx.beginPath();
-    ctx.moveTo(140,H-134);
-    ctx.lineTo(W-140,H-134);
+    ctx.fillText('EMOM',0,0);
+    ctx.restore();
+
+    // Raised dark platinum/graphite "PRO" pill (fully decoupled from accent color)
+    const px=startX+mainW+gap;
+    const py=cy-mainSize*0.44;
+    const pg=ctx.createLinearGradient(px,py,px+pillW,py+pillH);
+    pg.addColorStop(0,'rgba(248,250,252,0.20)');
+    pg.addColorStop(0.55,'rgba(148,163,184,0.14)');
+    pg.addColorStop(1,'rgba(30,41,59,0.44)');
+    roundRectPath(ctx,px,py,pillW,pillH,pillH/2);
+    ctx.fillStyle=pg;
+    ctx.fill();
+    ctx.strokeStyle='rgba(148,163,184,0.42)';
+    ctx.lineWidth=isStatus?1.8:1.4;
     ctx.stroke();
+
+    ctx.font=`800 ${proSize}px ${fam}`;
+    ctx.fillStyle='#e2e8f0';
+    ctx.textAlign='left';
+    ctx.textBaseline='middle';
+    let lx=px+padX;
+    proLetters.forEach(ch=>{
+      ctx.fillText(ch,lx,py+pillH/2+0.5);
+      lx+=ctx.measureText(ch).width+letterTrack;
+    });
     ctx.restore();
   }
 
@@ -10946,7 +11194,7 @@ const EmomShare=(()=>{
     const ctx=canvas.getContext('2d');
     const accent=payload.accent||payload.rankColor||'#94a3b8';
 
-    drawCarbonBackdrop(ctx,W,H,accent);
+    drawCarbonBackdrop(ctx,W,H,accent,{showFrame:!isStatus,isStatus});
 
     if(payload.kind==='summary'){
       // Kicker
@@ -11079,64 +11327,40 @@ const EmomShare=(()=>{
       }
       drawWordmark(ctx,W,H);
     }else{
-      // 9:16 WhatsApp-Status Rank Showcase card (Carbon-Signal backdrop)
+      // 9:16 WhatsApp-Status Rank Showcase card (seamless carbon backdrop, zero bars/frames)
+      // Safe zones: keep key content clear of top ~200px & bottom ~210px WhatsApp overlays
+      const motto=String(payload.motto||rankMottoLabel(payload.rankIdx));
       ctx.save();
-      // Subtle architectural carbon bands
-      ctx.fillStyle=hexAlpha(accent,0.06);
-      ctx.fillRect(42,H*0.30,W-84,H*0.34);
-      ctx.strokeStyle=hexAlpha(accent,0.22);
-      ctx.lineWidth=2;
-      ctx.beginPath();
-      ctx.moveTo(112,H*0.30);
-      ctx.lineTo(W-112,H*0.30);
-      ctx.moveTo(112,H*0.64);
-      ctx.lineTo(W-112,H*0.64);
-      ctx.stroke();
-
-      // Kicker
       ctx.textAlign='center';
-      ctx.fillStyle='rgba(203,213,225,0.72)';
-      ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-      ctx.fillText(t('share.rankKicker',undefined,'Stufen-Wappen').toUpperCase(),W/2,260);
-
-      // Signal diamond reticle behind crest (ultra calm, geometric, zero glow)
-      ctx.strokeStyle=hexAlpha(accent,0.26);
-      ctx.lineWidth=2;
-      ctx.beginPath();
-      ctx.arc(W/2,880,310,0,Math.PI*2);
-      ctx.stroke();
-      ctx.strokeStyle='rgba(255,255,255,0.08)';
-      ctx.beginPath();
-      ctx.arc(W/2,880,352,0,Math.PI*2);
-      ctx.stroke();
+      ctx.textBaseline='middle';
+      ctx.fillStyle='rgba(226,232,240,0.88)';
+      ctx.font="italic 700 42px 'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+      const mottoLines=wrapLines(ctx,motto,W-180,2);
+      mottoLines.forEach((line,i)=>ctx.fillText(line,W/2,320+i*54));
       ctx.restore();
 
       if(payload.badgeUri){
         try{
           const img=await loadImage(payload.badgeUri);
-          if(!payload.unlocked){ctx.save();ctx.filter='grayscale(85%) brightness(0.76)';}
-          const scale=Math.min(540/img.width,470/img.height);
-          const dw=img.width*scale,dh=img.height*scale;
-          ctx.drawImage(img,(W-dw)/2,880-dh/2,dw,dh);
-          if(!payload.unlocked)ctx.restore();
+          drawCrestSeamless(ctx,img,W/2,810,760,660,Boolean(payload.unlocked));
         }catch(_){}
       }
 
-      // Rank name & range
+      // Status, Rank name & level range
       ctx.textAlign='center';
       ctx.fillStyle=hexAlpha(accent,0.92);
-      ctx.font='700 28px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-      ctx.fillText(String(payload.statusLabel||'').toUpperCase(),W/2,1350);
+      ctx.font="700 28px 'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+      ctx.fillText(String(payload.statusLabel||'').toUpperCase(),W/2,1275);
 
       ctx.fillStyle='#f8fafc';
-      ctx.font='800 88px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-      ctx.fillText(String(payload.rankName||''),W/2,1462,W-160);
+      ctx.font="800 92px 'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+      ctx.fillText(String(payload.rankName||''),W/2,1380,W-160);
 
       ctx.fillStyle='rgba(203,213,225,0.78)';
-      ctx.font='600 36px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-      ctx.fillText(String(payload.levelRange||''),W/2,1538);
+      ctx.font="600 38px 'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+      ctx.fillText(String(payload.levelRange||''),W/2,1462);
 
-      drawWordmark(ctx,W,H);
+      drawWordmark(ctx,W,H,{isStatus:true});
     }
 
     const dataUrl=canvas.toDataURL('image/png');
@@ -11319,7 +11543,8 @@ const EmomShare=(()=>{
         </button>
       </div>
       <div class="share-status" id="share-status" aria-live="polite"></div>
-      <div class="share-fallback-wrap" id="share-fallback"></div>`;
+      <div class="share-fallback-wrap" id="share-fallback"></div>
+      <div class="emom-logo-lockup" aria-label="EMOM Pro"><span class="emom-logo-main">EMOM</span><span class="pro-badge">PRO</span></div>`;
     modal.hidden=false;
     triggerHaptic('tick');
 
@@ -11348,7 +11573,7 @@ const EmomShare=(()=>{
     }
   }
 
-  return {open,close,handleChannel,renderCard};
+  return {open,close,handleChannel,renderCard,getCurrentKind:()=>currentPayload?currentPayload.kind:null};
 })();
 function evaluateAchievementsAndChallenges({awardBonus=false,reconcile=false,now=Date.now()}={}){
   const m=computeAchievementsMetrics(now);

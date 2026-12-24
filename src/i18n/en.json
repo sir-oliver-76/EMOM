@@ -955,6 +955,38 @@
     "metricLevel": "Level",
     "metricStreak": "Streak",
     "statusUnlocked": "Unlocked",
-    "statusLocked": "Locked"
+    "statusLocked": "Locked",
+    "rankMotto": {
+      "r0": [
+        "Every minute counts.",
+        "First rep sets the tone.",
+        "Start clean. Stay sharp."
+      ],
+      "r1": [
+        "Hold the pace.",
+        "Clean rhythm. Zero drift.",
+        "You set the tempo."
+      ],
+      "r2": [
+        "Precision under pressure.",
+        "Built like clockwork.",
+        "Strong every round."
+      ],
+      "r3": [
+        "Zero excuses.",
+        "Nothing slows you down.",
+        "Pressure sharpens steel."
+      ],
+      "r4": [
+        "Breathe deep. Keep driving.",
+        "More engine. More grit.",
+        "When others stop, you go."
+      ],
+      "r5": [
+        "Forged minute by minute.",
+        "Consistency beats hype.",
+        "Earned through discipline."
+      ]
+    }
   }
 }

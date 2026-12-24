@@ -955,6 +955,38 @@
     "metricLevel": "Level",
     "metricStreak": "Streak",
     "statusUnlocked": "Freigeschaltet",
-    "statusLocked": "Noch offen"
+    "statusLocked": "Noch offen",
+    "rankMotto": {
+      "r0": [
+        "Jede Minute zählt.",
+        "Der erste Takt steht.",
+        "Einfach anfangen. Dranbleiben."
+      ],
+      "r1": [
+        "Halte den Takt.",
+        "Sauberer Rhythmus.",
+        "Du gibst das Tempo vor."
+      ],
+      "r2": [
+        "Präzision unter Druck.",
+        "Läuft wie ein Uhrwerk.",
+        "Stark in jeder Runde."
+      ],
+      "r3": [
+        "Keine Ausreden.",
+        "Nicht zu bremsen.",
+        "Druck macht dich schärfer."
+      ],
+      "r4": [
+        "Tief atmen. Weiterziehen.",
+        "Mehr Luft. Mehr Biss.",
+        "Wenn andere stoppen, gehst du."
+      ],
+      "r5": [
+        "Geschmiedet in Minuten.",
+        "Konstanz schlägt Hype.",
+        "Spitze durch Disziplin."
+      ]
+    }
   }
 }

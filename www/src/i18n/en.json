@@ -924,5 +924,69 @@
     "s5Title": "Backup & Auto-Reminder",
     "s5b1": "<b>.json Export/Import:</b> Saves workouts, gamification data (XP, level, streak), external activities, achievements, and settings.",
     "s5b2": "<b>Auto-reminder:</b> Appears subtly on the backup card only after at least <b>7 days</b> since export and <b>3 new or changed entries</b> — no popups or auto-downloads."
+  },
+  "share": {
+    "action": "Share",
+    "title": "Share",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "save": "Save",
+    "more": "More",
+    "previewAlt": "Share card preview",
+    "rendering": "Rendering image…",
+    "saved": "Saved as PNG",
+    "savedAttachHint": "Image saved – attach it in {app}",
+    "shared": "Shared",
+    "copiedAndSaved": "Image saved & text copied",
+    "error": "Could not create image",
+    "openApp": "Open {app}",
+    "summaryKicker": "Workout complete",
+    "summaryRankUpKicker": "Rank up",
+    "summaryLevelUpKicker": "Level up",
+    "badgeKicker": "Achievement",
+    "rankKicker": "Rank Crest",
+    "rankShowcaseTitle": "Crest Showcase",
+    "rankShowcaseAria": "{rank} – open crest showcase",
+    "rankStatusHint": "9:16 status image for WhatsApp",
+    "shareSummaryText": "{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro",
+    "shareBadgeText": "{title} ({tier}) – {desc} · EMOM Pro",
+    "shareRankText": "{rank} · {range} – EMOM Pro",
+    "metricXp": "XP",
+    "metricLevel": "Level",
+    "metricStreak": "Streak",
+    "statusUnlocked": "Unlocked",
+    "statusLocked": "Locked",
+    "rankMotto": {
+      "r0": [
+        "Every minute counts.",
+        "First rep sets the tone.",
+        "Start clean. Stay sharp."
+      ],
+      "r1": [
+        "Hold the pace.",
+        "Clean rhythm. Zero drift.",
+        "You set the tempo."
+      ],
+      "r2": [
+        "Precision under pressure.",
+        "Built like clockwork.",
+        "Strong every round."
+      ],
+      "r3": [
+        "Zero excuses.",
+        "Nothing slows you down.",
+        "Pressure sharpens steel."
+      ],
+      "r4": [
+        "Breathe deep. Keep driving.",
+        "More engine. More grit.",
+        "When others stop, you go."
+      ],
+      "r5": [
+        "Forged minute by minute.",
+        "Consistency beats hype.",
+        "Earned through discipline."
+      ]
+    }
   }
 }

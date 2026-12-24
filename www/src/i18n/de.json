@@ -924,5 +924,69 @@
     "s5Title": "Backup & Auto-Erinnerung",
     "s5b1": "<b>.json-Export/-Import:</b> Sichert Workouts, Gamification-Daten (XP, Level, Streak), externe Aktivitäten, Erfolge sowie Einstellungen.",
     "s5b2": "<b>Auto-Erinnerung:</b> Erscheint dezent direkt an der Backup-Karte erst ab mindestens <b>7 Tagen</b> seit dem letzten Export und mindestens <b>3 neuen oder geänderten Einträgen</b> – ohne Popups oder automatische Downloads."
+  },
+  "share": {
+    "action": "Teilen",
+    "title": "Teilen",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "save": "Speichern",
+    "more": "Mehr",
+    "previewAlt": "Vorschau der Share-Karte",
+    "rendering": "Grafik wird erstellt…",
+    "saved": "Als PNG gespeichert",
+    "savedAttachHint": "Bild gespeichert – jetzt in {app} anhängen",
+    "shared": "Geteilt",
+    "copiedAndSaved": "Bild gespeichert & Text kopiert",
+    "error": "Grafik konnte nicht erstellt werden",
+    "openApp": "{app} öffnen",
+    "summaryKicker": "Training abgeschlossen",
+    "summaryRankUpKicker": "Rangaufstieg",
+    "summaryLevelUpKicker": "Levelaufstieg",
+    "badgeKicker": "Auszeichnung",
+    "rankKicker": "Stufen-Wappen",
+    "rankShowcaseTitle": "Wappen-Ansicht",
+    "rankShowcaseAria": "{rank} – Wappen-Ansicht öffnen",
+    "rankStatusHint": "9:16 Status-Bild für WhatsApp",
+    "shareSummaryText": "{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro",
+    "shareBadgeText": "{title} ({tier}) – {desc} · EMOM Pro",
+    "shareRankText": "{rank} · {range} – EMOM Pro",
+    "metricXp": "XP",
+    "metricLevel": "Level",
+    "metricStreak": "Streak",
+    "statusUnlocked": "Freigeschaltet",
+    "statusLocked": "Noch offen",
+    "rankMotto": {
+      "r0": [
+        "Jede Minute zählt.",
+        "Der erste Takt steht.",
+        "Einfach anfangen. Dranbleiben."
+      ],
+      "r1": [
+        "Halte den Takt.",
+        "Sauberer Rhythmus.",
+        "Du gibst das Tempo vor."
+      ],
+      "r2": [
+        "Präzision unter Druck.",
+        "Läuft wie ein Uhrwerk.",
+        "Stark in jeder Runde."
+      ],
+      "r3": [
+        "Keine Ausreden.",
+        "Nicht zu bremsen.",
+        "Druck macht dich schärfer."
+      ],
+      "r4": [
+        "Tief atmen. Weiterziehen.",
+        "Mehr Luft. Mehr Biss.",
+        "Wenn andere stoppen, gehst du."
+      ],
+      "r5": [
+        "Geschmiedet in Minuten.",
+        "Konstanz schlägt Hype.",
+        "Spitze durch Disziplin."
+      ]
+    }
   }
 }
