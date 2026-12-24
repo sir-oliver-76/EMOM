@@ -656,7 +656,10 @@
     "dotmatrixdepthShort": "Dot Depth",
     "ringmatrix": "Ring Matrix Mix",
     "ringmatrixSub": "Ring, dot grid & ticks",
-    "ringmatrixShort": "Ring Matrix"
+    "ringmatrixShort": "Ring Matrix",
+    "warp": "Warp / Vortex",
+    "warpSub": "Twisted tunnel & vortex rings",
+    "warpShort": "Warp"
   },
   "num": {
     "bold": "Bold",
