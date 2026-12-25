@@ -2091,6 +2091,38 @@ button.wdel svg{width:16px;height:16px}
   box-sizing:border-box;
 }
 #run.done #tw{margin:auto 0}
+@media (orientation:portrait), (min-height:521px){
+  #run:not([hidden]):not(.done){
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto auto;
+    grid-template-areas:
+      "topbar"
+      "excard"
+      "timer"
+      "meta"
+      "plus"
+      "ctl";
+    justify-items:center;
+    align-items:center;
+    gap:clamp(6px,1.2dvh,12px);
+  }
+  #run:not([hidden]):not(.done):not(:has(#plus:not([hidden]))){
+    grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto;
+    grid-template-areas:
+      "topbar"
+      "excard"
+      "timer"
+      "meta"
+      "ctl";
+  }
+  #run:not([hidden]):not(.done) > .run-topbar{grid-area:topbar;align-self:start;margin:0}
+  #run:not([hidden]):not(.done) > .run-ex-card{grid-area:excard;align-self:center;margin:0}
+  #run:not([hidden]):not(.done) > #tw{grid-area:timer;align-self:center;margin:0 !important}
+  #run:not([hidden]):not(.done) > .run-meta{grid-area:meta;align-self:center;margin:0}
+  #run:not([hidden]):not(.done) > #plus{grid-area:plus;margin:0}
+  #run:not([hidden]):not(.done) > .ctl{grid-area:ctl;margin:0}
+}
 #ring{display:none;overflow:visible}
 #ring circle{fill:none;stroke-width:4.0}
 #ring .rb{stroke:rgba(255,255,255,.22)}
@@ -5521,8 +5553,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .share-grid{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
   margin-bottom:8px;
 }
 .share-opt{
@@ -11206,8 +11238,6 @@ const EmomShare=(()=>{
   let renderSeq=0;
 
   const ICONS={
-    whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9.4 9.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.4.8 1.2 1.6 2 2l.6-.5c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.7.4-3.3-.4-1.6-.8-2.9-2.2-3.6-3.8-.6-1.4-.5-2.4-.2-2.9z"/></svg>',
-    sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>',
     save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
     more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
   };
@@ -11631,6 +11661,36 @@ const EmomShare=(()=>{
     }catch(_){return false;}
   }
 
+  // Capacitor Photos/Media save hook (falls back cleanly to browser download)
+  async function tryCapacitorSave(asset){
+    if(!asset||!asset.dataUrl)return false;
+    try{
+      const cap=window.Capacitor;
+      const isNative=cap&&(typeof cap.isNativePlatform==='function'?cap.isNativePlatform():false);
+      if(!isNative)return false;
+      const mediaPlugin=cap.Plugins&&cap.Plugins.Media;
+      const fsPlugin=cap.Plugins&&cap.Plugins.Filesystem;
+      const b64=asset.dataUrl.split(',')[1]||'';
+      const fileName=asset.fileName||'emom-pro-share.png';
+      if(mediaPlugin&&typeof mediaPlugin.savePhoto==='function'){
+        let path=asset.dataUrl;
+        if(fsPlugin&&typeof fsPlugin.writeFile==='function'){
+          try{
+            const written=await fsPlugin.writeFile({path:fileName,data:b64,directory:'CACHE'});
+            if(written&&written.uri)path=written.uri;
+          }catch(_){}
+        }
+        await mediaPlugin.savePhoto({path});
+        return true;
+      }
+      if(fsPlugin&&typeof fsPlugin.writeFile==='function'){
+        await fsPlugin.writeFile({path:fileName,data:b64,directory:'DOCUMENTS'});
+        return true;
+      }
+    }catch(_){}
+    return false;
+  }
+
   async function tryCopyText(text){
     try{
       if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -11698,27 +11758,9 @@ const EmomShare=(()=>{
     const text=currentPayload.shareText||'EMOM Pro';
 
     if(ch==='save'){
-      const ok=triggerDownload(currentAsset);
+      const capSaved=await tryCapacitorSave(currentAsset);
+      const ok=capSaved||triggerDownload(currentAsset);
       setStatus(ok?t('share.saved',undefined,'Als PNG gespeichert'):t('share.error',undefined,'Grafik konnte nicht erstellt werden'));
-      return;
-    }
-
-    if(ch==='whatsapp'||ch==='sms'){
-      const appName=ch==='whatsapp'?t('share.whatsapp',undefined,'WhatsApp'):t('share.sms',undefined,'SMS');
-      const capRes=await tryCapacitorShare(currentAsset,currentPayload);
-      if(capRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
-      if(capRes==='cancelled')return;
-
-      const webRes=await tryWebShare(currentAsset,currentPayload,true);
-      if(webRes===true){setStatus(t('share.shared',undefined,'Geteilt'));return;}
-      if(webRes==='cancelled')return;
-
-      triggerDownload(currentAsset);
-      await tryCopyText(text);
-      const url=ch==='whatsapp'
-        ?`https://wa.me/?text=${encodeURIComponent(text)}`
-        :`sms:?body=${encodeURIComponent(text)}`;
-      setStatus(t('share.savedAttachHint',{app:appName},`Bild gespeichert – jetzt in ${appName} anhängen`),url,appName);
       return;
     }
 
@@ -11762,14 +11804,6 @@ const EmomShare=(()=>{
         <span class="share-loading">${esc(t('share.rendering',undefined,'Grafik wird erstellt…'))}</span>
       </div>
       <div class="share-grid">
-        <button type="button" class="share-opt" data-share-ch="whatsapp" disabled>
-          <span class="share-opt-ico">${ICONS.whatsapp}</span>
-          <span>${esc(t('share.whatsapp',undefined,'WhatsApp'))}</span>
-        </button>
-        <button type="button" class="share-opt" data-share-ch="sms" disabled>
-          <span class="share-opt-ico">${ICONS.sms}</span>
-          <span>${esc(t('share.sms',undefined,'SMS'))}</span>
-        </button>
         <button type="button" class="share-opt" data-share-ch="save" disabled>
           <span class="share-opt-ico">${ICONS.save}</span>
           <span>${esc(t('share.save',undefined,'Speichern'))}</span>
