@@ -8943,6 +8943,31 @@ const GamificationEngine=(()=>{
     '/assets/ranks/rank_4_eisenlunge.webp',
     '/assets/ranks/rank_5_emom_legende.webp'
   ];
+  function buildRankFallbackSvg(rank,size,aura){
+    const s=Math.max(18,Math.round(Number(size)||48));
+    const col=(rank&&rank.color)||'#94a3b8';
+    return `<svg class="rank-emblem${aura}" width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#181c24" stroke="${esc(col)}" stroke-width="3.2" stroke-linejoin="round"/><polygon points="32,12 49,22 49,42 32,52 15,42 15,22" fill="#232833" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/><path d="M22 28l10 10 10-10" stroke="${esc(col)}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  if(typeof window!=='undefined'&&!window.__emomRankImgFallback){
+    window.__emomRankImgFallback=function(img){
+      if(!img)return;
+      const cur=img.getAttribute('src')||'';
+      if(!img.dataset.retried&&cur.startsWith('/')){
+        img.dataset.retried='1';
+        img.setAttribute('src',cur.slice(1));
+        return;
+      }
+      img.onerror=null;
+      const idx=Number(img.dataset.rankIdx)||0;
+      const sz=Number(img.dataset.rankSize)||48;
+      const r=RANKS[idx]||RANKS[0];
+      const aura=img.classList.contains('rank-aura-legend')?' rank-aura-legend':'';
+      const wrap=document.createElement('span');
+      wrap.innerHTML=buildRankFallbackSvg(r,sz,aura);
+      const svg=wrap.firstElementChild;
+      if(svg&&img.parentNode)img.parentNode.replaceChild(svg,img);
+    };
+  }
   function getRankBadgeSVG(rankOrIdx,size=48,scope='em',allowAura=true){
     const r=typeof rankOrIdx==='number'?(RANKS[rankOrIdx]||RANKS[0]):(rankOrIdx||RANKS[0]);
     const idx=typeof r.idx==='number'?r.idx:RANKS.findIndex(x=>x.name===r.name);
@@ -8950,7 +8975,7 @@ const GamificationEngine=(()=>{
     const aura=allowAura&&safeIdx===5?' rank-aura-legend':'';
     const s=Math.max(18,Math.round(Number(size)||48));
     const sz=`width="${s}" height="${s}"`;
-    return `<img class="rank-emblem${aura}" ${sz} src="${RANK_BADGE_URIS[safeIdx]}" alt="${esc(rankNameLabel(r))}" draggable="false" decoding="async" referrerpolicy="no-referrer">`;
+    return `<img class="rank-emblem${aura}" ${sz} src="${RANK_BADGE_URIS[safeIdx]}" data-rank-idx="${safeIdx}" data-rank-size="${s}" alt="${esc(rankNameLabel(r))}" draggable="false" decoding="async" referrerpolicy="no-referrer" onerror="window.__emomRankImgFallback&&window.__emomRankImgFallback(this)">`;
   }
 
   function getRankEmblemSvg(rankOrIdx,size=48,scope='em',allowAura=true){
@@ -11178,6 +11203,38 @@ function buildCrestBannerOverlaySvg(def,unlocked=true,scope='grid'){
   defs+='</defs>';
   return `<svg class="ach-crest-banner-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" overflow="hidden" aria-hidden="true">${defs}${body}</svg>`;
 }
+if(typeof window!=='undefined'&&!window.__emomAchImgFallback){
+  window.__emomAchImgFallback=function(img){
+    if(!img)return;
+    const cur=img.getAttribute('src')||'';
+    if(!img.dataset.retried&&cur.startsWith('/')){
+      img.dataset.retried='1';
+      img.setAttribute('src',cur.slice(1));
+      return;
+    }
+    img.onerror=null;
+    const id=img.dataset.achId||'';
+    const unlocked=img.dataset.achUnlocked==='1';
+    const sz=Math.max(48,Math.round(Number(img.dataset.achSize)||96));
+    const scope=img.dataset.achScope||'grid';
+    const def=(typeof ACH_DEFS!=='undefined'?ACH_DEFS.find(d=>d.id===id):null)||null;
+    const svgHtml=def
+      ?getAchievementCrestSvg(def,unlocked,sz,scope)
+      :`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6L54 16v18c0 13-9.2 21.8-22 26C19.2 55.8 10 47 10 34V16L32 6z" fill="#181c24" stroke="#64748b" stroke-width="3"/><path d="M24 32l6 6 12-13" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const host=img.closest('.ach-crest-wrap');
+    if(host&&host.parentNode){
+      const tmp=document.createElement('span');
+      tmp.innerHTML=svgHtml;
+      const el=tmp.firstElementChild;
+      if(el)host.parentNode.replaceChild(el,host);
+    }else if(img.parentNode){
+      const tmp=document.createElement('span');
+      tmp.innerHTML=svgHtml;
+      const el=tmp.firstElementChild;
+      if(el)img.parentNode.replaceChild(el,img);
+    }
+  };
+}
 function getAchievementCrestHtml(def,unlocked,sizePx=96,scope='grid'){
   const id=def&&def.id?def.id:'';
   const imgSrc=(id&&ACH_CREST_IMAGES[id])||'';
@@ -11185,7 +11242,7 @@ function getAchievementCrestHtml(def,unlocked,sizePx=96,scope='grid'){
     const sz=Math.max(48,Math.round(Number(sizePx)||96));
     const alt=(def.secret&&!unlocked)?t('ach.secretTitle'):(achTitleLabel(def)||'EMOM Pro');
     const overlay=buildCrestBannerOverlaySvg(def,unlocked,scope);
-    return `<span class="ach-crest-wrap"><img class="ach-crest-img${unlocked?'':' is-locked'}" src="${imgSrc}" width="${sz}" height="${sz}" alt="${esc(alt)}" decoding="async" referrerpolicy="no-referrer">${overlay}</span>`;
+    return `<span class="ach-crest-wrap"><img class="ach-crest-img${unlocked?'':' is-locked'}" src="${imgSrc}" width="${sz}" height="${sz}" data-ach-id="${esc(id)}" data-ach-unlocked="${unlocked?'1':'0'}" data-ach-size="${sz}" data-ach-scope="${esc(scope)}" alt="${esc(alt)}" decoding="async" referrerpolicy="no-referrer" onerror="window.__emomAchImgFallback&&window.__emomAchImgFallback(this)">${overlay}</span>`;
   }
   return getAchievementCrestSvg(def,unlocked,sizePx,scope);
 }

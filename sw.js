@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emom-pro-static-v0.9.4';
+const CACHE_NAME = 'emom-pro-static-v1.0.0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -9,7 +9,27 @@ const STATIC_ASSETS = [
   '/apple-touch-icon.png',
   '/src/i18n/index.js',
   '/src/i18n/de.json',
-  '/src/i18n/en.json'
+  '/src/i18n/en.json',
+  '/assets/ranks/rank_0_einsteiger.webp',
+  '/assets/ranks/rank_1_taktgeber.webp',
+  '/assets/ranks/rank_2_maschine.webp',
+  '/assets/ranks/rank_3_unaufhaltsam.webp',
+  '/assets/ranks/rank_4_eisenlunge.webp',
+  '/assets/ranks/rank_5_emom_legende.webp',
+  '/assets/badges/erster_start_bronze.webp',
+  '/assets/badges/im_rhythmus_silber.webp',
+  '/assets/badges/dauerbrenner_gold.webp',
+  '/assets/badges/zenturio_platin.webp',
+  '/assets/badges/dreier_serie_bronze.webp',
+  '/assets/badges/7_tage_serie_silber.webp',
+  '/assets/badges/monats_serie_gold.webp',
+  '/assets/badges/erste_stunde_bronze.webp',
+  '/assets/badges/ausdauer_motor_silber.webp',
+  '/assets/badges/volumen_meister_gold.webp',
+  '/assets/badges/abwechslung_bronze.webp',
+  '/assets/badges/allrounder_silber.webp',
+  '/assets/badges/fruehaufsteher_gold.webp',
+  '/assets/badges/doppelschicht_platin.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -51,13 +71,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets: cache-first with background refresh
+  const isAssetPath = url.pathname.startsWith('/assets/');
+  const isStaticListed = STATIC_ASSETS.includes(url.pathname);
+
+  // Same-origin static assets & /assets/* images: cache-first with background refresh
   event.respondWith(
     caches.match(req).then((cached) => {
       const netFetch = fetch(req).then((res) => {
-        if (res && res.ok && STATIC_ASSETS.includes(url.pathname)) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        if (res && res.ok) {
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          const canCacheImage = isAssetPath && ct.startsWith('image/');
+          const canCacheStatic = !isAssetPath && isStaticListed;
+          if (canCacheImage || canCacheStatic) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
         }
         return res;
       }).catch(() => cached);

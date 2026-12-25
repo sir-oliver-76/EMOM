@@ -10,7 +10,13 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.static(__dirname));
 
-app.use((_req, res) => {
+const STATIC_EXT_RE = /\.(?:webp|png|jpe?g|svg|json|js)$/i;
+
+app.use((req, res) => {
+  if (req.path.startsWith('/assets/') || STATIC_EXT_RE.test(req.path)) {
+    res.status(404).type('text/plain').send('Not Found');
+    return;
+  }
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 

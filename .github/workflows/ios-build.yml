@@ -20,7 +20,7 @@ jobs:
       - name: Abhängigkeiten installieren & Web-App bauen
         run: |
           npm install --legacy-peer-deps
-          npm run build || (mkdir -p www && cp index.html www/index.html)
+          npm run build
 
       - name: Capacitor iOS-Projekt erzeugen & synchronisieren
         run: |
