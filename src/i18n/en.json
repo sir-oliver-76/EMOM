@@ -430,59 +430,87 @@
     "items": {
       "sess_1": {
         "title": "First Start",
-        "desc": "Complete 1 app workout"
+        "desc": "Complete 1 app workout",
+        "descDone": "Completed 1 app workout",
+        "banner": "FIRST START"
       },
       "sess_10": {
         "title": "In Rhythm",
-        "desc": "Complete 10 app workouts"
+        "desc": "Complete 10 app workouts",
+        "descDone": "Completed 10 app workouts",
+        "banner": "IN RHYTHM"
       },
       "sess_50": {
         "title": "Iron Horse",
-        "desc": "Complete 50 app workouts"
+        "desc": "Complete 50 app workouts",
+        "descDone": "Completed 50 app workouts",
+        "banner": "IRON HORSE"
       },
       "sess_100": {
         "title": "Centurion",
-        "desc": "Complete 100 app workouts"
+        "desc": "Complete 100 app workouts",
+        "descDone": "Completed 100 app workouts",
+        "banner": "CENTURION"
       },
       "streak_3": {
         "title": "Triple Run",
-        "desc": "Reach a 3-day streak"
+        "desc": "Reach a 3-day streak",
+        "descDone": "Reached a 3-day streak",
+        "banner": "3-DAY STREAK"
       },
       "streak_7": {
         "title": "Week Streak",
-        "desc": "Reach a 7-day streak"
+        "desc": "Reach a 7-day streak",
+        "descDone": "Reached a 7-day streak",
+        "banner": "7-DAY STREAK"
       },
       "streak_30": {
         "title": "Month Streak",
-        "desc": "Reach a 30-day streak"
+        "desc": "Reach a 30-day streak",
+        "descDone": "Reached a 30-day streak",
+        "banner": "MONTH STREAK"
       },
       "min_60": {
         "title": "First Hour",
-        "desc": "60 total min of app training"
+        "desc": "60 total min of app training",
+        "descDone": "Logged 60 min of app training",
+        "banner": "FIRST HOUR"
       },
       "min_300": {
         "title": "Endurance Engine",
-        "desc": "300 total min of app training"
+        "desc": "300 total min of app training",
+        "descDone": "Logged 300 min of app training",
+        "banner": "ENDURANCE"
       },
       "min_1500": {
         "title": "Volume Master",
-        "desc": "1,500 total min of app training"
+        "desc": "1,500 total min of app training",
+        "descDone": "Logged 1,500 min of app training",
+        "banner": "VOLUME MASTER"
       },
       "modes_2": {
         "title": "Variety",
-        "desc": "Complete 2 timer modes"
+        "desc": "Complete 2 timer modes",
+        "descDone": "Completed 2 timer modes",
+        "banner": "VARIETY"
       },
       "modes_3": {
         "title": "All-Rounder",
-        "desc": "Try EMOM, Interval & AMRAP"
+        "desc": "Try EMOM, Interval & AMRAP",
+        "descDone": "Tested EMOM, Interval & AMRAP",
+        "banner": "ALL-ROUNDER"
       },
       "sec_early": {
         "title": "Early Bird",
-        "desc": "Finish an app workout before 07:30"
+        "desc": "Finish an app workout before 07:30",
+        "descDone": "Finished an app workout before 07:30",
+        "banner": "EARLY BIRD"
       },
       "sec_double": {
         "title": "Double Shift",
-        "desc": "2 app workouts on the same day"
+        "desc": "2 app workouts on the same day",
+        "descDone": "Completed 2 app workouts in one day",
+        "banner": "DOUBLE SHIFT"
       }
     },
     "status": "Status",
@@ -950,7 +978,7 @@
     "rankKicker": "Rank Crest",
     "rankShowcaseTitle": "Crest Showcase",
     "rankShowcaseAria": "{rank} – open crest showcase",
-    "rankStatusHint": "9:16 status image for WhatsApp",
+    "rankStatusHint": "PNG share card (4:5)",
     "shareSummaryText": "{title} · {sub} · {xp} XP · Level {lv} ({rank}) – EMOM Pro",
     "shareBadgeText": "{title} ({tier}) – {desc} · EMOM Pro",
     "shareRankText": "{rank} · {range} – EMOM Pro",

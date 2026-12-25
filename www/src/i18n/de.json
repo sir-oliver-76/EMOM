@@ -430,59 +430,87 @@
     "items": {
       "sess_1": {
         "title": "Erster Start",
-        "desc": "1 App-Workout abschließen"
+        "desc": "1 App-Workout abschließen",
+        "descDone": "1 App-Workout abgeschlossen",
+        "banner": "ERSTER START"
       },
       "sess_10": {
         "title": "Im Rhythmus",
-        "desc": "10 App-Workouts abschließen"
+        "desc": "10 App-Workouts abschließen",
+        "descDone": "10 App-Workouts abgeschlossen",
+        "banner": "IM RHYTHMUS"
       },
       "sess_50": {
         "title": "Dauerbrenner",
-        "desc": "50 App-Workouts abschließen"
+        "desc": "50 App-Workouts abschließen",
+        "descDone": "50 App-Workouts abgeschlossen",
+        "banner": "DAUERBRENNER"
       },
       "sess_100": {
         "title": "Zenturio",
-        "desc": "100 App-Workouts abschließen"
+        "desc": "100 App-Workouts abschließen",
+        "descDone": "100 App-Workouts abgeschlossen",
+        "banner": "ZENTURIO"
       },
       "streak_3": {
         "title": "Dreier-Serie",
-        "desc": "3 Tage Streak erreichen"
+        "desc": "3 Tage Streak erreichen",
+        "descDone": "3-Tage-Streak erreicht",
+        "banner": "3 TAGE SERIE"
       },
       "streak_7": {
         "title": "Wochen-Serie",
-        "desc": "7 Tage Streak erreichen"
+        "desc": "7 Tage Streak erreichen",
+        "descDone": "7-Tage-Streak erreicht",
+        "banner": "7 TAGE SERIE"
       },
       "streak_30": {
         "title": "Monats-Serie",
-        "desc": "30 Tage Streak erreichen"
+        "desc": "30 Tage Streak erreichen",
+        "descDone": "30-Tage-Streak erreicht",
+        "banner": "MONATS-SERIE"
       },
       "min_60": {
         "title": "Erste Stunde",
-        "desc": "60 Min. App-Training gesamt"
+        "desc": "60 Min. App-Training gesamt",
+        "descDone": "60 Min. App-Training erreicht",
+        "banner": "ERSTE STUNDE"
       },
       "min_300": {
         "title": "Ausdauer-Motor",
-        "desc": "300 Min. App-Training gesamt"
+        "desc": "300 Min. App-Training gesamt",
+        "descDone": "300 Min. App-Training erreicht",
+        "banner": "AUSDAUER-MOTOR"
       },
       "min_1500": {
         "title": "Volumen-Meister",
-        "desc": "1.500 Min. App-Training gesamt"
+        "desc": "1.500 Min. App-Training gesamt",
+        "descDone": "1.500 Min. App-Training erreicht",
+        "banner": "VOLUMEN-MEISTER"
       },
       "modes_2": {
         "title": "Abwechslung",
-        "desc": "2 Timer-Modi abschließen"
+        "desc": "2 Timer-Modi abschließen",
+        "descDone": "2 Timer-Modi abgeschlossen",
+        "banner": "ABWECHSLUNG"
       },
       "modes_3": {
         "title": "Allrounder",
-        "desc": "EMOM, Intervall & AMRAP testen"
+        "desc": "EMOM, Intervall & AMRAP testen",
+        "descDone": "EMOM, Intervall & AMRAP getestet",
+        "banner": "ALLROUNDER"
       },
       "sec_early": {
         "title": "Frühaufsteher",
-        "desc": "Vor 07:30 Uhr ein App-Workout beendet"
+        "desc": "Vor 07:30 Uhr ein App-Workout beendet",
+        "descDone": "App-Workout vor 07:30 Uhr beendet",
+        "banner": "FRÜHAUFSTEHER"
       },
       "sec_double": {
         "title": "Doppelschicht",
-        "desc": "2 App-Workouts am selben Kalendertag"
+        "desc": "2 App-Workouts am selben Kalendertag",
+        "descDone": "2 App-Workouts an einem Tag beendet",
+        "banner": "DOPPELSCHICHT"
       }
     },
     "status": "Status",
