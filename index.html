@@ -4182,7 +4182,16 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   display:flex;
   align-items:center;
   justify-content:center;
+  overscroll-behavior:contain;
   padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
+}
+body.emom-modal-open{
+  overflow:hidden !important;
+  position:fixed !important;
+  width:100% !important;
+  left:0;
+  right:0;
+  overscroll-behavior:none;
 }
 #hist-modal{z-index:10035}
 #stat-modal{z-index:10036}
@@ -5173,6 +5182,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   max-height:90dvh;
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
   background:radial-gradient(115% 52% at 50% 0%,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card) 60%);
   border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);
   color:var(--fg);
@@ -5337,6 +5347,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   flex-direction:column;
   gap:8px;
   margin-bottom:0;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
 }
 .rank-gal-item{
   width:100%;
@@ -5450,6 +5462,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   max-height:92dvh;
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
   background:var(--card);
   color:var(--fg);
   border-radius:26px 26px 0 0;
@@ -5543,6 +5556,9 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
 }
 #share-msheet .emom-logo-lockup{
+  position:relative;
+  z-index:2;
+  flex-shrink:0;
   margin-top:10px;
 }
 :root[data-theme="light"] .emom-logo-main{
@@ -7331,6 +7347,30 @@ function makeAppIcon(){
     if(a)a.href=url;
     if(f)f.href=url;
   }catch(e){}
+}
+
+const MODAL_SCROLL_LOCK_IDS=['rank-modal','rank-show-modal','ach-modal','share-modal'];
+let _modalScrollLocked=false;
+let _modalSavedScrollY=0;
+function syncModalScrollLock(){
+  try{
+    const anyOpen=MODAL_SCROLL_LOCK_IDS.some(id=>{
+      const el=document.getElementById(id);
+      return Boolean(el&&!el.hidden);
+    });
+    if(anyOpen&&!_modalScrollLocked){
+      _modalSavedScrollY=window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0;
+      _modalScrollLocked=true;
+      document.body.style.top=`-${_modalSavedScrollY}px`;
+      document.body.classList.add('emom-modal-open');
+    }else if(!anyOpen&&_modalScrollLocked){
+      const y=_modalSavedScrollY;
+      _modalScrollLocked=false;
+      document.body.classList.remove('emom-modal-open');
+      document.body.style.top='';
+      try{window.scrollTo({top:y,left:0,behavior:'instant'});}catch(_){window.scrollTo(0,y);}
+    }
+  }catch(_){}
 }
 
 const toLocalDayKey=(v=Date.now())=>{
@@ -9601,12 +9641,13 @@ const GamificationEngine=(()=>{
       </div>
       <div class="rank-gal-list">${listHtml}</div>`;
     modal.hidden=false;
+    syncModalScrollLock();
     triggerHaptic('tick');
   }
 
   function closeRankModal(){
     const modal=$('#rank-modal');
-    if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+    if(modal&&!modal.hidden){modal.hidden=true;syncModalScrollLock();triggerHaptic('medium');}
   }
 
   function openRankShowcaseModal(rankIdx){
@@ -9652,12 +9693,13 @@ const GamificationEngine=(()=>{
       <button type="button" class="rank-show-cta" id="rank-show-share-cta" style="--rc:${r.color}">${shareIco}<span>${esc(t('share.action',undefined,'Teilen'))}</span></button>
       <div class="emom-logo-lockup" aria-label="EMOM Pro"><span class="emom-logo-main">EMOM</span><span class="pro-badge">PRO</span></div>`;
     modal.hidden=false;
+    syncModalScrollLock();
     triggerHaptic('tick');
   }
 
   function closeRankShowcaseModal(){
     const modal=$('#rank-show-modal');
-    if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+    if(modal&&!modal.hidden){modal.hidden=true;syncModalScrollLock();triggerHaptic('medium');}
   }
 
   function getActiveShowcaseRankShareData(){
@@ -11643,11 +11685,12 @@ function openAchievementModal(achId){
     ${statusBoxHtml}
     <div class="emom-logo-lockup" aria-label="EMOM Pro"><span class="emom-logo-main">EMOM</span><span class="pro-badge">PRO</span></div>`;
   modal.hidden=false;
+  syncModalScrollLock();
   triggerHaptic('tick');
 }
 function closeAchievementModal(){
   const modal=$('#ach-modal');
-  if(modal&&!modal.hidden){modal.hidden=true;triggerHaptic('medium');}
+  if(modal&&!modal.hidden){modal.hidden=true;syncModalScrollLock();triggerHaptic('medium');}
 }
 
 /* Wiederverwendbarer Canvas/PNG Share-Card-Renderer & Bottom-Sheet (Zusammenfassung, Abzeichen, Rang-Wappen) */
@@ -11662,14 +11705,44 @@ const EmomShare=(()=>{
     more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
   };
 
-  function loadImage(src){
+  async function ensureShareFontsReady(){
+    try{
+      if(typeof document==='undefined'||!document.fonts)return;
+      const loaders=[
+        document.fonts.load("italic 900 42px 'Space Grotesk'").catch(()=>null),
+        document.fonts.load("800 13px 'Space Grotesk'").catch(()=>null),
+        document.fonts.load("800 78px 'Space Grotesk'").catch(()=>null),
+        document.fonts.ready.catch(()=>null)
+      ];
+      await Promise.race([
+        Promise.all(loaders),
+        new Promise(res=>setTimeout(res,900))
+      ]);
+    }catch(_){}
+  }
+
+  function loadImageSingle(src){
     return new Promise((resolve,reject)=>{
       const img=new Image();
       img.decoding='async';
-      img.onload=()=>resolve(img);
+      img.onload=async()=>{
+        try{if(typeof img.decode==='function')await img.decode();}catch(_){}
+        resolve(img);
+      };
       img.onerror=()=>reject(new Error('Image load failed'));
       img.src=src;
     });
+  }
+
+  async function loadImage(src){
+    try{
+      return await loadImageSingle(src);
+    }catch(err){
+      if(typeof src==='string'&&src.startsWith('/')){
+        return await loadImageSingle(src.slice(1));
+      }
+      throw err;
+    }
   }
 
   function loadSvgAsImage(svgMarkup){
@@ -11804,7 +11877,15 @@ const EmomShare=(()=>{
     const pillH=24;
     const fam="'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
 
+    // Dedicated top-most logo layer (reset blend/alpha/shadow/filter to prevent clipping or dimming)
     ctx.save();
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='source-over';
+    ctx.shadowColor='transparent';
+    ctx.shadowBlur=0;
+    ctx.shadowOffsetX=0;
+    ctx.shadowOffsetY=0;
+    if('filter' in ctx)ctx.filter='none';
     ctx.strokeStyle='rgba(255,255,255,0.08)';
     ctx.lineWidth=1.5;
     ctx.beginPath();
@@ -11863,6 +11944,7 @@ const EmomShare=(()=>{
   }
 
   async function renderCard(payload){
+    await ensureShareFontsReady();
     const W=1080;
     const H=1350;
     const canvas=document.createElement('canvas');
@@ -11933,7 +12015,6 @@ const EmomShare=(()=>{
       ctx.fillStyle=hexAlpha(accent,0.92);
       ctx.font='700 30px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
       ctx.fillText(String(payload.rankName||''),W/2,1104);
-      drawWordmark(ctx,W,H);
     }else if(payload.kind==='badge'){
       ctx.textAlign='center';
       ctx.fillStyle='rgba(203,213,225,0.72)';
@@ -12022,7 +12103,6 @@ const EmomShare=(()=>{
         ctx.fillStyle=hexAlpha(accent,payload.unlocked?0.92:0.55);
         ctx.fill();
       }
-      drawWordmark(ctx,W,H);
     }else{
       // Neutral messenger-independent Rank Showcase card (1080×1350 / 4:5)
       ctx.textAlign='center';
@@ -12060,9 +12140,10 @@ const EmomShare=(()=>{
       ctx.fillStyle='rgba(203,213,225,0.78)';
       ctx.font="600 34px 'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
       ctx.fillText(String(payload.levelRange||''),W/2,1084);
-
-      drawWordmark(ctx,W,H);
     }
+
+    // Always draw the decoupled EMOM PRO wordmark as the final unclipped top layer
+    drawWordmark(ctx,W,H);
 
     const dataUrl=canvas.toDataURL('image/png');
     const blob=await new Promise(res=>canvas.toBlob(b=>res(b),'image/png'));
@@ -12249,6 +12330,7 @@ const EmomShare=(()=>{
       <div class="share-fallback-wrap" id="share-fallback"></div>
       <div class="emom-logo-lockup" aria-label="EMOM Pro"><span class="emom-logo-main">EMOM</span><span class="pro-badge">PRO</span></div>`;
     modal.hidden=false;
+    syncModalScrollLock();
     triggerHaptic('tick');
 
     try{
@@ -12271,6 +12353,7 @@ const EmomShare=(()=>{
     const modal=$('#share-modal');
     if(modal&&!modal.hidden){
       modal.hidden=true;
+      syncModalScrollLock();
       renderSeq++;
       triggerHaptic('medium');
     }
